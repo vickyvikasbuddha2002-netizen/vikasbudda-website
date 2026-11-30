@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className='js'</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#110e0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<meta property="og:image:width" content="1200"><link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>Why ± on a hole location quietly costs you 57% | Vikas Budda</title>
+<meta name="description" content="±0.005 in X and Y gives you a square tolerance zone. Position gives you a round one. Same limits, more usable area, and it matches how the hole is actually gauged.">
+<link rel="canonical" href="https://buddavikasportfolio.com/notes/why-on-a-hole-location-quietly-costs-you-57.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Why ± on a hole location quietly costs you 57%">
+<meta property="og:description" content="±0.005 in X and Y gives you a square tolerance zone. Position gives you a round one. Same limits, more usable area, and it matches how the hole is actually gauged.">
+<meta property="og:url" content="https://buddavikasportfolio.com/notes/why-on-a-hole-location-quietly-costs-you-57.html">
+<meta property="article:published_time" content="2026-03-04T09:00:00+00:00">
+<meta property="og:image" content="https://buddavikasportfolio.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="has-dock">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav"><div class="bar">
+  <a class="brand" href="../index.html">Vikas Budda</a>
+  <nav class="links" aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#practice">CAD practice</a><a href="../index.html#experience">Experience</a><a href="../notes.html">Notes</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="btn sm pri" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+<div class="menu" id="menu"><a href="../index.html#work">Work</a><a href="../index.html#practice">CAD practice</a><a href="../index.html#experience">Experience</a><a href="../notes.html">Notes</a><a href="../index.html#contact">Contact</a><a class="small" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<main id="main" class="page"><div class="wrap">
+  <article class="article" id="note" data-static="">
+    <a class="back" href="../notes.html">All notes</a>
+    <p class="tp mono">GD&amp;T</p>
+    <h1 class="d">Why ± on a hole location quietly costs you 57%</h1>
+    <p class="by mono">4 March 2026, 4 min read</p>
+    <div class="body"><p>Coordinate tolerancing a hole, ±0.005 in X and ±0.005 in Y, produces a square zone 0.010 across. The hole centre is accepted anywhere inside that square.</p><p>The trouble is that the square has no functional meaning. A bolt does not care whether the error was in X or in Y. It cares about total radial deviation, which is round.</p><figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 640 250" role="img" aria-label="A square tolerance zone compared with a cylindrical tolerance zone">
+  <text class="ink" x="60" y="34">±0.005 IN X AND Y</text>
+  <text class="ink" x="380" y="34">POSITION ⌀0.014</text>
+
+  <rect class="ln dash" x="90" y="70" width="120" height="120"></rect>
+  <circle class="accf" cx="150" cy="130" r="3"></circle>
+  <line class="ln" x1="90" y1="205" x2="210" y2="205"></line>
+  <text x="112" y="222">0.010 SQUARE</text>
+  <text x="90" y="243">Area 0.000100 in²</text>
+
+  <g>
+    <circle class="ghost" cx="470" cy="130" r="85"></circle>
+    <rect class="fillp" x="410" y="70" width="120" height="120" opacity="0.9"></rect>
+    <circle class="acc" cx="470" cy="130" r="85"></circle>
+    <rect class="ln dash" x="410" y="70" width="120" height="120"></rect>
+    <circle class="accf pulse" cx="470" cy="130" r="3"></circle>
+    <line class="acc" x1="470" y1="130" x2="530" y2="70"></line>
+  </g>
+  <text class="hi" x="536" y="66">⌀0.0141</text>
+  <text x="410" y="222">SAME CORNERS, PLUS THE SHADED AREA</text>
+  <text class="hi" x="410" y="243">Area 0.000157 in², 57% more</text>
+</svg></div><figcaption><b>Square zone vs cylindrical zone</b>+57% usable area, same limits</figcaption></figure><h2>Where the 57% comes from</h2><p>The corners of that square sit 0.00707 from the centre, half the diagonal. A part with the hole at the corner is accepted. So the real limit you are already living with is a circle of ⌀0.0141.</p><ul><li>Square zone area: 0.010 × 0.010 = 0.000100 in²</li><li>Cylindrical zone of the same diagonal: 0.000157 in²</li></ul><p>That is 57% more area, describing exactly the same functional limit. Parts you were scrapping under coordinate tolerancing are parts that would have assembled perfectly.</p><h2>What changes on the drawing</h2><p>Replace the ± dimensions with basic dimensions, boxed and untoleranced, locating the theoretically exact position, then a feature control frame:</p><p><code>⌀0.014 Ⓜ | A | B | C</code></p><p>The basic dimensions carry no tolerance because all the tolerance now lives in the frame. This is also why you should not double up: a basic dimension with a ± beside it is a contradiction, and inspection will pick a side.</p><h2>The second win</h2><p>Position uses a datum reference frame, so the tolerance is now stated relative to how the part is held. Coordinate dimensions leave that ambiguous. Measured from which edge, seated which way?</p><p>And once you write position, the Ⓜ modifier becomes available, which hands back more tolerance again as the hole grows. That is a separate note.</p><h2>When ± is still fine</h2><p>Coordinate tolerancing is not wrong everywhere. For a non-critical clearance slot, a cosmetic cutout, or a stock item you are not gauging, ± is faster to read and nobody is measuring it anyway. Save position for features that locate something.</p></div>
+    <a class="nextn" href="../notes/what-a-datum-reference-frame-is-actually-doing.html"><span class="mono">Next note</span><b>What a datum reference frame is actually doing</b></a>
+  </article>
+</div></main>
+<footer>
+  <div class="tblock" data-line>
+    <div><dl><dt>Drawn by</dt><dd>Vikas Budda, Bengaluru</dd></dl></div>
+    <div><dl><dt>Title</dt><dd>Notes</dd></dl></div>
+    <div><dl><dt>Contact</dt><dd><a href="mailto:vickyvikasbuddha2002@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/vikas-budda" target="_blank" rel="noopener">LinkedIn</a></dd></dl></div>
+    <div><dl><dt>Rev</dt><dd>E</dd></dl></div>
+    <div><dl><dt>Date</dt><dd><time datetime="2026-11-30">30 Nov 2026</time></dd></dl></div>
+    <div><dl><dt>Sheet</dt><dd>1 of 1</dd></dl></div>
+  </div>
+</footer>
+<nav class="dock" aria-label="Quick contact">
+  <a class="btn" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="btn pri" href="https://wa.me/916303375509?text=Hi%20Vikas%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<script src="../js/data.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>

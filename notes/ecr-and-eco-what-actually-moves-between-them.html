@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className='js'</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#110e0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<meta property="og:image:width" content="1200"><link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>ECR and ECO: what actually moves between them | Vikas Budda</title>
+<meta name="description" content="A change request asks a question. A change order answers it with parts, revisions and a date it starts. Most delays live in the gap between the two.">
+<link rel="canonical" href="https://buddavikasportfolio.com/notes/ecr-and-eco-what-actually-moves-between-them.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ECR and ECO: what actually moves between them">
+<meta property="og:description" content="A change request asks a question. A change order answers it with parts, revisions and a date it starts. Most delays live in the gap between the two.">
+<meta property="og:url" content="https://buddavikasportfolio.com/notes/ecr-and-eco-what-actually-moves-between-them.html">
+<meta property="article:published_time" content="2026-05-06T09:00:00+00:00">
+<meta property="og:image" content="https://buddavikasportfolio.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="has-dock">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav"><div class="bar">
+  <a class="brand" href="../index.html">Vikas Budda</a>
+  <nav class="links" aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#practice">CAD practice</a><a href="../index.html#experience">Experience</a><a href="../notes.html">Notes</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="btn sm pri" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+<div class="menu" id="menu"><a href="../index.html#work">Work</a><a href="../index.html#practice">CAD practice</a><a href="../index.html#experience">Experience</a><a href="../notes.html">Notes</a><a href="../index.html#contact">Contact</a><a class="small" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<main id="main" class="page"><div class="wrap">
+  <article class="article" id="note" data-static="">
+    <a class="back" href="../notes.html">All notes</a>
+    <p class="tp mono">PLM</p>
+    <h1 class="d">ECR and ECO: what actually moves between them</h1>
+    <p class="by mono">6 May 2026, 5 min read</p>
+    <div class="body"><p>Change control looks like bureaucracy until the first time a supplier builds 400 parts to a superseded revision. The paperwork exists to answer one question: from which unit does the new design apply?</p><figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 640 210" role="img" aria-label="An engineering change moving from request to release">
+  <line class="ln" x1="90" y1="90" x2="560" y2="90"></line>
+
+  <g class="step"><rect class="ln-2 fillp" x="60" y="60" width="118" height="60"></rect><text class="ink" x="76" y="86">ECR</text><text x="76" y="104">problem stated</text></g>
+  <g class="step"><rect class="ln-2 fillp" x="212" y="60" width="118" height="60"></rect><text class="ink" x="228" y="86">REVIEW</text><text x="228" y="104">cost, stock, risk</text></g>
+  <g class="step"><rect class="ln-2 fillp" x="364" y="60" width="118" height="60"></rect><text class="ink" x="380" y="86">ECO</text><text x="380" y="104">what changes</text></g>
+  <g class="step"><rect class="acc fillp" x="500" y="60" width="90" height="60"></rect><text class="hi" x="516" y="86">RELEASE</text><text x="516" y="104">new rev</text></g>
+
+  <circle class="bead" r="4" style="--path:path('M 178 90 L 212 90 M 330 90 L 364 90 M 482 90 L 500 90')"></circle>
+
+  <text x="60" y="164">An ECR asks a question. An ECO answers it with parts, revisions and an effectivity date.</text>
+  <text class="hi" x="60" y="184">If you cannot say which serial number it starts on, the ECO is not finished.</text>
+</svg></div><figcaption><b>Change flow</b>request → review → order → release</figcaption></figure><h2>The request</h2><p>An ECR states a problem, not a solution. A good one contains:</p><ul><li>What is wrong, with evidence: a failure, a fit issue, a supplier constraint, a cost target</li><li>Which part numbers and revisions are affected</li><li>What happens if nothing changes</li><li>A proposed direction, clearly marked as proposed</li></ul><p>If an ECR arrives already containing the redesign, the review is being skipped.</p><h2>The review</h2><p>Someone, whether a board, a lead or a meeting, decides whether the change is worth its cost. That cost is rarely the CAD work. It is retooling, requalification, obsolete stock, documentation, and the test campaign the change invalidates.</p><p>The review's output is a decision, and it is allowed to be no.</p><h2>The order</h2><p>An ECO is the instruction. It has to say:</p><ul><li>Exactly which items change, from which revision to which</li><li>What happens to material already in stock and in transit: use as is, rework, or scrap</li><li>Effectivity: the date or serial number where the change begins</li><li>What downstream documents follow: drawings, data sheets, work instructions, service manuals</li></ul><p>Effectivity is the field people leave vague, and it is the one that costs money. "Immediately" means different things to a machine shop with a queue and a warehouse with 6,000 pieces on a shelf.</p><h2>Practical habits</h2><ul><li><strong>One problem per ECR.</strong> Bundled changes get held up by the weakest item in the bundle.</li><li><strong>Write the reason in the record, not in an email.</strong> Two years later, the record is all anyone can find.</li><li><strong>Check where else the part is used</strong> before releasing. A shared bracket on four assemblies means four qualification questions, not one.</li><li><strong>Close the loop.</strong> An ECO with no confirmation that drawings, BOM and data sheets were actually updated is an open change wearing a closed label.</li></ul></div>
+    <a class="nextn" href="../notes/flat-patterns-bend-allowance-and-why-a-b-is-wrong.html"><span class="mono">Next note</span><b>Flat patterns: bend allowance and why A + B is wrong</b></a>
+  </article>
+</div></main>
+<footer>
+  <div class="tblock" data-line>
+    <div><dl><dt>Drawn by</dt><dd>Vikas Budda, Bengaluru</dd></dl></div>
+    <div><dl><dt>Title</dt><dd>Notes</dd></dl></div>
+    <div><dl><dt>Contact</dt><dd><a href="mailto:vickyvikasbuddha2002@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/vikas-budda" target="_blank" rel="noopener">LinkedIn</a></dd></dl></div>
+    <div><dl><dt>Rev</dt><dd>E</dd></dl></div>
+    <div><dl><dt>Date</dt><dd><time datetime="2026-11-30">30 Nov 2026</time></dd></dl></div>
+    <div><dl><dt>Sheet</dt><dd>1 of 1</dd></dl></div>
+  </div>
+</footer>
+<nav class="dock" aria-label="Quick contact">
+  <a class="btn" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="btn pri" href="https://wa.me/916303375509?text=Hi%20Vikas%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<script src="../js/data.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className='js'</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#110e0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<meta property="og:image:width" content="1200"><link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>What a datum reference frame is actually doing | Vikas Budda</title>
+<meta name="description" content="Datums are not labels you sprinkle on a drawing. A, B and C are an instruction for how the part is held, and the order changes the measurement.">
+<link rel="canonical" href="https://buddavikasportfolio.com/notes/what-a-datum-reference-frame-is-actually-doing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What a datum reference frame is actually doing">
+<meta property="og:description" content="Datums are not labels you sprinkle on a drawing. A, B and C are an instruction for how the part is held, and the order changes the measurement.">
+<meta property="og:url" content="https://buddavikasportfolio.com/notes/what-a-datum-reference-frame-is-actually-doing.html">
+<meta property="article:published_time" content="2026-02-11T09:00:00+00:00">
+<meta property="og:image" content="https://buddavikasportfolio.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="has-dock">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav"><div class="bar">
+  <a class="brand" href="../index.html">Vikas Budda</a>
+  <nav class="links" aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#practice">CAD practice</a><a href="../index.html#experience">Experience</a><a href="../notes.html">Notes</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="btn sm pri" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+<div class="menu" id="menu"><a href="../index.html#work">Work</a><a href="../index.html#practice">CAD practice</a><a href="../index.html#experience">Experience</a><a href="../notes.html">Notes</a><a href="../index.html#contact">Contact</a><a class="small" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<main id="main" class="page"><div class="wrap">
+  <article class="article" id="note" data-static="">
+    <a class="back" href="../notes.html">All notes</a>
+    <p class="tp mono">GD&amp;T</p>
+    <h1 class="d">What a datum reference frame is actually doing</h1>
+    <p class="by mono">11 February 2026, 5 min read</p>
+    <div class="body"><p>A datum reference frame does one job: it takes a part that can move six ways in space and pins all six down, in a stated order. Everything measured afterwards is measured from that arrangement.</p><figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 640 250" role="img" aria-label="A part seating against three datum features">
+  <line class="ln-2" x1="70" y1="200" x2="560" y2="200"></line>
+  <g class="ln"><line x1="74" y1="200" x2="64" y2="212"></line><line x1="104" y1="200" x2="94" y2="212"></line><line x1="134" y1="200" x2="124" y2="212"></line><line x1="164" y1="200" x2="154" y2="212"></line><line x1="194" y1="200" x2="184" y2="212"></line><line x1="224" y1="200" x2="214" y2="212"></line><line x1="254" y1="200" x2="244" y2="212"></line><line x1="284" y1="200" x2="274" y2="212"></line><line x1="314" y1="200" x2="304" y2="212"></line><line x1="344" y1="200" x2="334" y2="212"></line><line x1="374" y1="200" x2="364" y2="212"></line><line x1="404" y1="200" x2="394" y2="212"></line><line x1="434" y1="200" x2="424" y2="212"></line><line x1="464" y1="200" x2="454" y2="212"></line><line x1="494" y1="200" x2="484" y2="212"></line><line x1="524" y1="200" x2="514" y2="212"></line><line x1="554" y1="200" x2="544" y2="212"></line></g>
+  <line class="ln-2" x1="120" y1="40" x2="120" y2="200"></line>
+  <g class="ln"><line x1="120" y1="50" x2="108" y2="40"></line><line x1="120" y1="76" x2="108" y2="66"></line><line x1="120" y1="102" x2="108" y2="92"></line><line x1="120" y1="128" x2="108" y2="118"></line><line x1="120" y1="154" x2="108" y2="144"></line><line x1="120" y1="180" x2="108" y2="170"></line></g>
+
+  <g class="seatB"><g class="seatA">
+    <rect class="fillp ln-2" x="140" y="80" width="230" height="120"></rect>
+    <circle class="acc" cx="255" cy="140" r="26"></circle>
+    <line class="acc dash" x1="255" y1="105" x2="255" y2="175"></line>
+    <line class="acc dash" x1="220" y1="140" x2="290" y2="140"></line>
+  </g></g>
+
+  <g class="seatC">
+    <line class="acc dash" x1="255" y1="60" x2="255" y2="86"></line>
+    <text class="hi" x="262" y="66">C locks the last rotation</text>
+  </g>
+
+  <rect class="ln fillp" x="300" y="212" width="18" height="16"></rect>
+  <text class="ink" x="306" y="224">A</text>
+  <text x="326" y="224">primary: 1 translation + 2 rotations</text>
+
+  <rect class="ln fillp" x="76" y="46" width="18" height="16"></rect>
+  <text class="ink" x="82" y="58">B</text>
+  <text x="404" y="100">B secondary: 1 translation + 1 rotation</text>
+  <text x="404" y="118">A + B + C = all 6 degrees of freedom</text>
+  <text class="hi" x="404" y="146">Order is not decoration.</text>
+  <text x="404" y="164">It is the order the part is held in</text>
+  <text x="404" y="182">on the fixture and on the CMM.</text>
+</svg></div><figcaption><b>Datum reference frame</b>primary seats 3 · secondary 2 · tertiary 1</figcaption></figure><h2>The 3-2-1 rule</h2><p>A rigid part has six degrees of freedom: three translations and three rotations.</p><ul><li>The primary datum, usually a plane, takes three: one translation and two rotations. Think three points of contact.</li><li>The secondary takes two more: one translation and one rotation. Two points.</li><li>The tertiary takes the last one. One point.</li></ul><p>Three, then two, then one. That is the whole idea, and it maps directly onto how a fixture actually holds the part.</p><h2>Order is the part most people skip</h2><p><code>A B C</code> and <code>B A C</code> are different instructions. In the first, the part seats flat on A and then slides against B. In the second it seats on B first, and the flatness of A no longer governs how it sits.</p><p>Change the order and you change which surface absorbs the rocking, which changes the numbers a CMM reports. Two inspectors following two different orders will disagree, and both will be right.</p><p>So the order should match reality: seat the part the way the fixture holds it, and the way the assembly locates it.</p><h2>Choosing datum features</h2><p>Pick features that are:</p><ul><li><strong>Functional.</strong> The surface that mates in the assembly, not the one that is convenient to touch.</li><li><strong>Accessible.</strong> If the inspector cannot reach it with the part in that orientation, the scheme fails on the shop floor.</li><li><strong>Large and stable.</strong> A wide flat face makes a better primary than a narrow edge, because small features amplify rocking into angular error.</li></ul><h2>Common mistakes</h2><ul><li><strong>Over-datuming.</strong> Calling out A, B and C when the feature only needs A and B. Every extra reference tightens the part for no functional reason.</li><li><strong>Datums on the wrong side of the tolerance chain.</strong> If your datum is three features away from the mating surface, you are stacking tolerance you did not have to.</li><li><strong>Reusing a scheme from another part.</strong> The scheme belongs to the function, not to the drawing template.</li></ul><p>A good check before you release: can you describe, in one sentence, how a machinist would hold this part to make the datums real? If you cannot, the frame is not finished.</p></div>
+    <a class="nextn" href="../notes/a-drawing-checklist-before-it-leaves-your-desk.html"><span class="mono">Next note</span><b>A drawing checklist before it leaves your desk</b></a>
+  </article>
+</div></main>
+<footer>
+  <div class="tblock" data-line>
+    <div><dl><dt>Drawn by</dt><dd>Vikas Budda, Bengaluru</dd></dl></div>
+    <div><dl><dt>Title</dt><dd>Notes</dd></dl></div>
+    <div><dl><dt>Contact</dt><dd><a href="mailto:vickyvikasbuddha2002@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/vikas-budda" target="_blank" rel="noopener">LinkedIn</a></dd></dl></div>
+    <div><dl><dt>Rev</dt><dd>E</dd></dl></div>
+    <div><dl><dt>Date</dt><dd><time datetime="2026-11-30">30 Nov 2026</time></dd></dl></div>
+    <div><dl><dt>Sheet</dt><dd>1 of 1</dd></dl></div>
+  </div>
+</footer>
+<nav class="dock" aria-label="Quick contact">
+  <a class="btn" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="btn pri" href="https://wa.me/916303375509?text=Hi%20Vikas%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<script src="../js/data.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>

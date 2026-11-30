@@ -2,182 +2,216 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#110e0c">
+<script>document.documentElement.className='js'</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vikas Budda">
 <meta property="og:title" content="Vikas Budda, Mechanical Design Engineer">
-<meta property="og:description" content="Mechanical design engineer in Bengaluru. Siemens NX, PMI and MBD, GD&T. Projects: VIX the desk robot and the Hydration Puck.">
+<meta property="og:description" content="I turn concepts into release-ready NX models and drawings. Parametric modelling, PMI and MBD, GD&T. Bengaluru.">
 <meta property="og:url" content="https://buddavikasportfolio.com/">
 <meta property="og:image" content="https://buddavikasportfolio.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VIX the robot next to the name Vikas Budda">
+<meta property="og:image:alt" content="Vikas Budda, mechanical design engineer, with a line drawing of the Hydration Puck">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://buddavikasportfolio.com/assets/og.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<script>try{if(sessionStorage.getItem('vbs'))document.documentElement.classList.add('ready','quick')}catch(e){}</script>
+<link rel="canonical" href="https://buddavikasportfolio.com/">
 <title>Vikas Budda, Mechanical Design Engineer</title>
-<meta name="description" content="Mechanical design engineer in Bengaluru. Siemens NX, PMI and MBD, GD&T, manufacturing drawings. Projects: VIX desk robot and Hydration Puck.">
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+<meta name="description" content="Mechanical design engineer in Bengaluru. I turn concepts into release-ready Siemens NX models and drawings: parametric modelling, PMI and MBD, GD&T.">
 </head>
-<body>
-<div class="loader" aria-hidden="true"><div class="in"><div class="nm"><span>Vikas Budda</span><span>0%</span></div><div class="bar"><i></i></div></div></div>
+<body class="has-dock">
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div><div class="eyecur" aria-hidden="true"><i></i><i></i></div><div class="cglow" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
 <header class="nav"><div class="bar">
-  <a class="brand" href="index.html">Vikas Budda</a>
-  <nav class="links" aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#cad">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a></nav>
+  <a class="brand" href="#top">Vikas Budda</a>
+  <nav class="links" aria-label="Main"><a href="#work">Work</a><a href="#practice">CAD practice</a><a href="#experience">Experience</a><a href="notes.html">Notes</a><a href="#contact">Contact</a></nav>
   <a class="btn sm pri" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </div></header>
-<div class="menu" id="menu"><a href="index.html#projects">Projects</a><a href="index.html#cad">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a><a class="small" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<div class="menu" id="menu"><a href="#work">Work</a><a href="#practice">CAD practice</a><a href="#experience">Experience</a><a href="notes.html">Notes</a><a href="#contact">Contact</a><a class="small" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
 <main id="main">
 
 <section class="hero" id="top">
-  <div class="grain"></div>
-  <div class="copy">
-    <h1 class="d split">Vikas Budda</h1>
-    <p class="tag" data-r style="--dl:.35s">Mechanical design engineer. Siemens NX, PMI and MBD, GD&amp;T.</p>
-    <div class="actions" data-r style="--dl:.5s">
-      <a class="btn pri" href="#projects">View projects <span class="ar">&rarr;</span></a>
-      <a class="btn" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a>
-    </div>
-  </div>
-  <div class="stage" data-r="scale" style="--dl:.25s">
-    <div class="bubble" aria-live="polite"><span class="rm"></span><span class="en"></span></div>
-    <div class="halo"></div><canvas id="hero3d" aria-label="VIX, a small desk robot, in 3D"></canvas><div class="floor"></div>
-  </div>
-  <a class="cue" href="#projects" aria-label="Scroll to projects">SCROLL<i></i></a>
-</section>
-
-<div class="marquee" aria-hidden="true"><div class="t">
-  <span>Siemens NX</span><span>PMI and MBD</span><span>GD&amp;T</span><span>Manufacturing drawings</span><span>Teamcenter</span><span>CATIA V5</span><span>SolidWorks</span><span>3D printing</span>
-  <span>Siemens NX</span><span>PMI and MBD</span><span>GD&amp;T</span><span>Manufacturing drawings</span><span>Teamcenter</span><span>CATIA V5</span><span>SolidWorks</span><span>3D printing</span>
-</div></div>
-
-<section class="puck roamp" id="projects" aria-label="Project 01, VIX">
-  <div class="wrap">
-    <div>
-      <p class="kicker" data-r>Project 01</p>
-      <h2 class="d h2 split">VIX</h2>
-      <p class="sub" data-r style="--dl:.15s">A desk companion robot that knows its owner. Its head turns and tilts to look at you, it comes when you knock, and it guards your desk while you are away.</p>
-      <span class="chip" data-r style="--dl:.25s"><i></i>Build in progress</span>
-      <div class="swatches" data-r style="--dl:.3s" role="group" aria-label="Colour"><button type="button" class="sw on" data-col="terracotta" aria-pressed="true"><i style="background:#B4522A"></i>Terracotta</button><button type="button" class="sw" data-col="sage" aria-pressed="false"><i style="background:#A8B596"></i>Sage green</button></div>
-      <div class="feats" data-stagger=".1">
-        <div><b data-count="37">0</b><span>Behaviours it can perform</span></div>
-        <div><b>Roamish</b><span>Its own language, with English captions</span></div>
-        <div><b>Knows you</b><span>Greets its owner by name, and misses them</span></div>
-      </div>
-      <div class="actions" data-r style="--dl:.2s">
-        <a class="btn pri" href="vix.html">Play with VIX <span class="ar">&rarr;</span></a>
-        <a class="btn" href="model.html">Turn it in 3D</a>
-      </div>
-    </div>
-    <a class="view rview" href="vix.html" data-r="right" aria-label="Play with VIX">
-      <canvas id="roam3d" aria-label="VIX in 3D"></canvas>
-      <span class="tapme">Tap to play</span>
-      <div class="bubble" aria-live="polite"><span class="rm"></span><span class="en"></span></div>
-    </a>
-  </div>
-</section>
-
-<section class="blog" id="build" aria-label="VIX build log">
-  <div class="wrap">
-    <div class="bhead">
-      <p class="kicker" data-r>VIX build log</p>
-      <h2 class="d h2 split">Now building.</h2>
-      <p class="sub" data-r style="--dl:.15s">VIX is a real robot I am building at my desk. This is where it stands today.</p>
-    </div>
-    <ol class="log"></ol>
-  </div>
-</section>
-
-<section class="puck story" id="puck" aria-label="Project 02, Hydration Puck">
-  <div class="wrap">
-    <div class="stick"><div class="view">
-      <canvas id="puckmv" data-src="assets/hydration-puck.glb" camera-orbit="-60deg 62deg auto" aria-label="3D model of the Hydration Puck. Drag to turn it."></canvas>
-    </div></div>
-    <div class="chap">
-      <div class="intro">
-        <p class="kicker" data-r>Project 02</p>
-        <h2 class="d h2 split">Hydration Puck</h2>
-        <p class="sub" data-r style="--dl:.15s">A smart hydration tracker, designed in Siemens NX, wired and built by hand.</p>
-      </div>
-      <div class="pstep" data-orbit="-60deg 62deg auto"><span class="n">The problem</span><h3>People forget to drink water.</h3><p>Apps and wearables ask for too much. Most people already keep a bottle on the desk.</p></div>
-      <div class="pstep" data-orbit="25deg 72deg auto"><span class="n">The idea</span><h3>Turn any bottle into a smart one.</h3><p>Put the bottle on the puck. That is the whole setup.</p></div>
-      <div class="pstep" data-orbit="110deg 52deg auto"><span class="n">How it works</span><h3>Lift, sip, set it down.</h3><p>The puck weighs the bottle before and after. Lighter means a sip. Heavier means a refill, so nothing is counted.</p></div>
-      <div class="pstep" data-orbit="190deg 76deg auto"><span class="n">The build</span><h3>Designed in Siemens NX. Printed on a Bambu Lab A1. Wired by hand.</h3><p>Every enclosure part and internal mount was modelled for fit and printing, then assembled and tested.</p></div>
-      <div class="pstep" data-orbit="270deg 64deg auto"><span class="n">The result</span><h3>Every sip, logged.</h3><p>Daily intake, sips and achievements on its own screen, plus a phone dashboard over its own Wi-Fi.</p></div>
-      <div class="outro">
-        <div class="feats" data-stagger=".1">
-          <div><b>Siemens NX</b><span>Enclosure designed for fit and DFM</span></div>
-          <div><b>Electronics</b><span>Sensor and display integrated</span></div>
-          <div><b>Prototypes</b><span>Several 3D-printed rounds</span></div>
-        </div>
-        <div class="actions" data-r style="--dl:.2s">
-          <button class="btn pri" type="button" data-open-model="assets/hydration-puck.glb" data-title="Hydration Puck">Explore in 3D <span class="ar">&rarr;</span></button>
-          <a class="btn" href="assets/hydration-puck.pdf" target="_blank" rel="noopener">Read the case study</a>
+  <div class="sheet">
+    <div class="frame" aria-hidden="true"><i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i></div>
+    <div class="zones top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span class="x">5</span><span class="x">6</span></div>
+    <div class="zones side" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+    <div class="hero-grid">
+      <div class="copy">
+        <p class="who">Vikas Budda<span class="mono">Mechanical design engineer, Bengaluru</span></p>
+        <h1>I turn concepts into release&#8209;ready NX models and drawings.</h1>
+        <p class="lede">Three years of parametric parts and assemblies, PMI for model-based definition, and GD&amp;T drawings released to the shop. Siemens NX first, with CATIA V5 and SolidWorks when a project calls for them.</p>
+        <div class="actions">
+          <a class="btn pri" href="#work">See the work</a>
+          <a class="btn" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a>
         </div>
       </div>
+      <figure class="iso-fig">
+        <svg class="iso" viewBox="-33 93 769 594" role="img" aria-labelledby="isoT"><title id="isoT">Isometric line drawing of the Hydration Puck, 90 by 90 by 48 millimetres</title><g class="part"><path d="M562.3 437.0L561.6 436.7M479.5 481.4L480.2 481.7L564.2 437.7L561.4 436.6M479.5 403.3L480.2 403.6L480.2 481.7M563.5 359.3L564.2 359.6L564.2 437.7M480.2 403.6L564.2 359.6M603.6 438.3L624.2 399.4L624.2 306.9L431.8 407.7L420.1 429.6L420.1 534.4L603.6 438.3L602.3 437.8M587.1 399.7L591.2 400.6L587.8 400.0L585.0 397.7L583.3 394.0L582.7 389.1L583.3 383.6L585.0 378.0L587.8 372.9L591.2 368.7L595.0 365.9L598.8 364.7L602.3 365.3L603.9 366.7M445.5 476.9L442.1 476.3L439.4 474.0L437.6 470.3L437.0 465.4L437.6 459.9L439.4 454.4L442.1 449.2L445.5 445.0L449.3 442.2L453.2 441.0L456.6 441.6L457.7 442.5M420.1 429.6L414.5 427.4L414.5 532.2L420.1 534.4M414.5 532.2L415.1 531.8M624.2 399.4L623.6 399.2M624.2 306.9L618.6 304.6L426.1 405.5L431.8 407.7M414.5 427.4L426.1 405.5M602.3 365.3L600.9 364.8M442.1 476.3L441.4 476.1M456.6 441.6L455.9 441.4M454.6 440.8L453.2 440.3M411.5 544.9L610.3 440.7L626.8 409.7L626.8 293.7M411.3 549.6L411.9 549.9L411.9 429.3L411.3 429.1M411.9 549.9L616.0 442.9L610.3 440.7M626.8 409.7L632.5 412.0L632.5 291.4L631.8 291.2M632.5 291.4L428.4 398.4L427.7 398.1M616.0 442.9L632.5 412.0M411.9 429.3L428.4 398.4M651.7 261.0L650.9 266.4L647.2 271.5L640.7 275.9L403.7 400.1L394.8 403.7L384.3 406.1L372.7 407.1L361.0 406.8L349.8 405.1L340.0 402.2L67.4 294.2L59.6 290.1L54.3 285.3L52.0 280.1L52.0 445.3L53.1 452.0L56.7 459.9L62.3 466.6L69.3 471.6L74.2 473.9L346.8 581.9L358.5 585.1L369.1 586.1L379.7 585.3L392.1 582.0L396.5 580.0L633.6 455.8L640.6 450.9L643.7 448.1L648.5 441.1L650.3 436.5L651.8 428.0L651.4 260.3M52.0 280.1L52.7 275.5L55.1 280.8L60.3 285.6L68.1 289.6L340.7 397.6L350.5 400.5L361.7 402.2L373.5 402.6L385.0 401.5L395.6 399.1L404.4 395.5L641.4 271.4L647.9 266.9L651.7 261.8L652.4 256.4L651.8 255.1M218.7 508.2L148.8 337.6L169.5 345.8L239.4 516.4L218.7 508.2L223.7 505.6L237.5 511.1M158.2 484.2L88.2 313.6L108.9 321.8L178.9 492.4L158.2 484.2L163.1 481.6L176.9 487.1M88.0 456.4L76.9 452.0L76.9 429.2L88.0 456.4L88.6 456.1M118.3 468.4L97.6 460.2L76.9 409.6L76.9 367.3L118.3 468.4L118.9 468.1M209.4 361.6L230.1 369.8L300.0 540.4L279.3 532.2L209.4 361.6L210.0 361.2M209.3 380.9L269.7 528.4L249.0 520.2L179.1 349.6L199.8 357.8L209.3 380.9M330.5 491.0L330.5 533.3L269.9 385.6L290.6 393.8L330.5 491.0M330.5 471.4L330.5 429.1L320.9 405.8L300.2 397.6L330.5 471.4L331.1 471.1M260.4 381.8L330.3 552.4L309.6 544.2L239.7 373.6L260.4 381.8L261.0 381.4M88.1 332.9L148.6 480.4L127.9 472.2L76.9 347.8L76.9 309.1L78.6 309.8L88.1 332.9M148.7 356.9L209.2 504.4L188.4 496.2L118.5 325.6L139.2 333.8L148.7 356.9M300.2 397.6L300.8 397.2M320.9 405.8L321.5 405.4M330.5 429.1L331.1 428.8M307.1 399.8L330.6 457.1M76.9 367.3L77.5 367.0M81.8 378.8L81.8 407.0L102.5 457.6L97.6 460.2M116.3 463.1L102.5 457.6M76.9 429.2L77.5 428.9M81.8 440.6L81.8 449.4L76.9 452.0M81.8 449.4L86.0 451.1M230.1 369.8L230.7 369.4M300.0 540.4L300.6 540.1M279.3 532.2L284.2 529.6L298.0 535.1M216.3 363.8L284.2 529.6M199.8 357.8L200.4 357.4M179.1 349.6L179.7 349.2M269.7 528.4L270.3 528.1M249.0 520.2L254.0 517.6L267.8 523.1M186.0 351.8L254.0 517.6M269.9 385.6L270.6 385.2M290.6 393.8L291.3 393.4M330.5 533.3L331.1 533.0M276.9 387.8L330.6 518.9M239.7 373.6L240.3 373.2M330.3 552.4L330.9 552.1M309.6 544.2L314.5 541.6L328.3 547.1M246.6 375.8L314.5 541.6M88.2 313.6L88.8 313.3M108.9 321.8L109.5 321.5M178.9 492.4L179.5 492.1M95.1 315.8L163.1 481.6M76.9 309.1L77.5 308.8M81.8 316.9L81.8 345.2L132.8 469.6L146.6 475.1M78.6 309.8L79.3 309.5M148.6 480.4L149.2 480.1M127.9 472.2L132.8 469.6M148.8 337.6L149.4 337.2M169.5 345.8L170.1 345.5M239.4 516.4L240.1 516.1M155.7 339.8L223.7 505.6M118.5 325.6L119.1 325.3M139.2 333.8L139.8 333.5M209.2 504.4L209.8 504.1M188.4 496.2L193.4 493.6L207.2 499.1M125.4 327.8L193.4 493.6M395.6 376.8L404.4 373.2L641.4 249.0L647.9 244.6L651.7 239.5L652.4 234.1L650.1 228.8L644.8 224.0L637.0 220.0L364.4 112.0L354.6 109.1L343.4 107.3L331.6 107.0L320.1 108.1L309.5 110.5L300.7 114.0L63.7 238.2L57.2 242.7L53.4 247.8L52.7 253.2L55.1 258.4L60.3 263.2L68.1 267.3L340.7 375.2L350.5 378.2L361.7 379.9L373.5 380.2L385.0 379.2L395.6 376.8M652.4 256.4L652.4 234.1M52.7 275.5L52.7 253.2M467.3 463.7L468.6 455.5L468.0 450.7L466.3 447.0L463.6 444.8L460.3 444.2L456.5 445.4L452.8 448.2L448.0 454.7L445.0 462.8L444.6 470.6L445.7 474.9L448.0 477.9L451.0 479.3L454.6 479.0L458.4 477.0L463.6 471.4L465.1 468.8M444.2 476.5L442.1 476.2L439.4 473.9L437.7 470.2L437.1 465.4L437.7 459.9L439.4 454.4L442.1 449.3L445.6 445.1L449.3 442.3L453.1 441.2L456.6 441.7L465.1 445.7M442.1 476.2L450.4 479.3L452.8 479.4M456.6 441.7L457.6 442.6M602.4 401.7L598.7 402.9L595.4 402.3L592.8 400.1L591.1 396.5L590.5 391.8L591.8 383.8L595.4 376.2L600.5 370.6L604.3 368.6L607.8 368.3L610.8 369.7L612.8 372.2L610.3 369.0L602.2 365.4L598.8 364.8L595.0 366.0L591.2 368.8L587.8 373.0L585.1 378.1L583.4 383.6L582.8 389.1L583.4 393.9L585.1 397.6L587.8 399.9L596.4 403.1L600.0 402.8L604.3 400.6L609.4 395.0L613.0 387.3L614.3 379.3L613.8 374.6L613.0 372.7M602.2 365.4L602.8 365.9"/></g><g class="dim d1"><path class="ext" d="M24.5 472.9L-3.8 487.8M365.2 607.9L336.9 622.8"/><path class="dl" pathLength="1" d="M3.3 484.1L344.0 619.1"/><path class="ah" d="M3.3 484.1L10.7 489.8L12.6 485.0ZM344.0 619.1L334.7 618.2L336.6 613.4Z"/><text x="162.1" y="557.6" transform="rotate(21.6 162.1 557.6)" text-anchor="middle" dominant-baseline="middle">90</text></g><g class="dim d2"><path class="ext" d="M383.4 607.0L413.1 618.8M679.7 451.7L709.4 463.5"/><path class="dl" pathLength="1" d="M405.7 615.8L702.0 460.5"/><path class="ah" d="M405.7 615.8L414.9 613.9L412.5 609.3ZM702.0 460.5L695.2 467.0L692.8 462.4Z"/><text x="565.9" y="543.0" transform="rotate(-27.7 565.9 543.0)" text-anchor="middle" dominant-baseline="middle">90</text></g><g class="dim d3"><path class="ext" d="M679.3 443.4L704.1 430.4M679.3 229.1L704.1 216.1"/><path class="dl" pathLength="1" d="M697.0 434.1L697.0 219.8"/><path class="ah" d="M697.0 434.1L699.6 425.1L694.4 425.1ZM697.0 219.8L699.6 228.8L694.4 228.8Z"/><text x="708.5" y="320.9" transform="rotate(-90.0 708.5 320.9)" text-anchor="middle" dominant-baseline="middle">48</text></g></svg>
+        <figcaption class="mono">Hydration Puck, isometric. Body 90 × 90 × 48 mm, from my NX model.</figcaption>
+      </figure>
+    </div>
+    <div class="tools"><span class="mono">Tools</span>
+      <ul class="chips" aria-label="Tools"><li>Siemens NX</li><li>PMI and MBD</li><li>GD&amp;T, ASME Y14.5</li><li>Manufacturing drawings</li><li>Teamcenter</li><li>CATIA V5</li><li>SolidWorks</li><li>3D printing</li></ul>
     </div>
   </div>
 </section>
 
-<section class="practice" id="cad">
+<section class="sec" id="work" aria-labelledby="workT">
   <div class="wrap">
-    <div class="shead"><div><p class="kicker" data-r>Practice</p><h2 class="d h2 split">CAD practice</h2></div><p class="sub" data-r style="margin:0;max-width:30ch">Parts and assemblies I model to sharpen my skills. Drag to explore, tap to open in 3D.</p></div>
-    <div class="track" id="track"></div>
-    <div class="trackbar"><i></i></div>
+    <div class="sec-head"><h2 id="workT">Work</h2><p class="mono">Each case study runs problem, constraints, design decisions, iterations, result.</p></div>
+    <article class="case" aria-labelledby="puckT">
+      <div class="stick">
+        <div class="cv" id="puckview">
+          <img class="poster a" src="assets/posters/puck.webp" alt="" width="900" height="900">
+          <img class="poster x" src="assets/posters/puck-exploded.webp" alt="" width="900" height="900" loading="lazy">
+          <canvas id="puck3d" data-src="assets/hydration-puck.glb" aria-label="3D model of the Hydration Puck. Drag sideways to turn it."></canvas>
+          <span class="badge mono">Hydration Puck, NX model</span>
+          <div class="cvbar">
+            <span class="mono state" aria-live="polite">Assembled</span>
+            <label class="cut">Section <input type="range" min="0" max="100" value="0" aria-label="Section cut through the Puck"></label>
+            <button class="btn sm tap" type="button">Tap to rotate</button>
+          </div>
+        </div>
+      </div>
+      <div class="steps">
+        <header class="intro">
+          <h3 id="puckT">Hydration Puck</h3>
+          <span class="mono">Personal project, Sep to Oct 2025. Siemens NX, PLA on a Bambu Lab A1, ESP32.</span>
+          <p class="sub">A puck that sits under any bottle and logs every sip by weight. I designed the enclosure in NX, printed it, wired the electronics and tested it.</p>
+        </header>
+        <div class="cstep" data-orbit="45deg 62deg" data-explode="0">
+          <p class="n">1 Problem</p>
+          <h4>People forget to drink water.</h4>
+          <p>Apps and wearables ask for too much. Most people already keep a bottle on the desk, so the bottle is the place to start.</p>
+        </div>
+        <div class="cstep" data-orbit="80deg 70deg" data-explode="0">
+          <p class="n">2 Constraints</p>
+          <h4>Any bottle, no phone needed, printable at home.</h4>
+          <ul>
+            <li>Work with any bottle, with nothing added to it.</li>
+            <li>House an ESP32, a load cell with an HX711 amplifier, an OLED, two buttons and a buzzer, on USB 5 V.</li>
+            <li>Work at the desk without a phone and without any cloud service.</li>
+            <li>Print every part in PLA on a Bambu Lab A1.</li>
+          </ul>
+        </div>
+        <div class="cstep" data-orbit="35deg 56deg" data-explode="1">
+          <p class="n">3 Design decisions</p>
+          <h4>Weigh the bottle instead of changing it.</h4>
+          <ul>
+            <li>Lift and set it down: lighter means a sip, heavier means a refill, so refills are never counted.</li>
+            <li>Screen and both buttons on one face, so daily use needs no phone.</li>
+            <li>The ESP32 serves its own Wi-Fi dashboard, so there is no app and no account.</li>
+            <li>Mounting features for every board modelled in NX, not improvised after printing.</li>
+            <li>Calibration, totals and a 7-day history kept in flash, so they survive power loss.</li>
+          </ul>
+        </div>
+        <div class="cstep" data-orbit="-30deg 60deg" data-explode="0.55">
+          <p class="n">4 Iterations</p>
+          <h4>Several printed rounds, tuned to real print fit.</h4>
+          <ul>
+            <li>Each round checked assembly fit, ergonomics and appearance.</li>
+            <li>Tolerances adjusted to how the parts actually printed, then button and screen alignment rechecked.</li>
+            <li>Readings drifted when the bottle touched a cable or the case edge, so the bottle has to rest on the load cell alone.</li>
+          </ul>
+        </div>
+        <div class="cstep" data-orbit="45deg 64deg" data-explode="0">
+          <p class="n">5 Result</p>
+          <h4>Every sip, logged.</h4>
+          <p>Daily intake, sips, bottle level and achievements on its own screen, plus a phone dashboard over its own Wi-Fi.</p>
+          <div class="figs" style="margin-top:22px">
+            <div><b>90 × 90</b><span>Footprint in mm, 48 mm tall, from the NX model</span></div>
+            <div><b>7 days</b><span>History kept through power loss</span></div>
+            <div><b>3,000 ml</b><span>Daily target, reset at midnight</span></div>
+          </div>
+          <div class="actions">
+            <button class="btn pri" type="button" data-open-model="assets/hydration-puck.glb" data-title="Hydration Puck">Explore in 3D</button>
+            <a class="btn" href="assets/hydration-puck.pdf" target="_blank" rel="noopener">Read the documentation (PDF)</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="vixlink">
+      <img src="assets/drawings/vix.svg" alt="" width="150" height="150" loading="lazy">
+      <div>
+        <h3>VIX, a desk robot in progress</h3>
+        <p>A faceted 80 mm head with a 2.8-inch face display, wheels set into arched side pockets and no visible screws. Electronics are ordered; first assembly is next.</p>
+      </div>
+      <a class="link" href="vix.html">See VIX</a>
+    </article>
+  </div>
+</section>
+
+<section class="sec slot" id="drawings" aria-labelledby="drwT" hidden>
+  <div class="wrap">
+    <div class="sec-head"><h2 id="drwT">Drawings</h2><p class="mono">Manufacturing drawings with full GD&amp;T. Drag to pan, scroll or pinch to zoom.</p></div>
+    <div class="sheetview" id="sheetview"><div class="sv-tools"><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-z="-1" aria-label="Zoom out">&minus;</button><button type="button" data-z="0" aria-label="Fit sheet">&#8634;</button></div></div>
+    <div class="sheetlist" id="sheetlist"><!--pre:sheetlist--><!--/pre--></div>
+  </div>
+</section>
+
+<section class="sec slot" id="pmi" aria-labelledby="pmiT" hidden>
+  <div class="wrap">
+    <div class="sec-head"><h2 id="pmiT">PMI and MBD</h2><p class="mono">The same model with its product manufacturing information shown and hidden.</p></div>
+    <div id="pmilist"><!--pre:pmilist--><!--/pre--></div>
+  </div>
+</section>
+
+<section class="sec slot" id="remaster" aria-labelledby="remT" hidden>
+  <div class="wrap">
+    <div class="sec-head"><h2 id="remT">From STEP to parametric</h2><p class="mono">A dumb imported solid next to the clean feature tree I rebuilt in NX. Drag to compare.</p></div>
+    <div id="remlist"><!--pre:remlist--><!--/pre--></div>
+  </div>
+</section>
+
+<section class="sec" id="practice" aria-labelledby="pracT">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="pracT">CAD practice</h2><p class="mono">Parts and assemblies I model to sharpen one skill at a time. Open any model to turn it in 3D.</p></div>
+    <div class="pgrid" id="pgrid"><!--pre:practice--><article class="pcard dimmed" data-r="" style="--dl: 0s;"><span class="dimline" aria-hidden="true"><i></i><em>110 × 119 × 65 mm</em></span><div class="pv ph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v36M6 24h36"></path><circle cx="24" cy="24" r="11"></circle></svg><span class="mono">3D model</span></div><div class="pm"><h3>Gear speed reduction</h3><p class="mono">Siemens NX, assembly</p><p class="skill">Assembly constraints: input, middle and output shafts with their gears located in one housing.</p><button class="btn sm" type="button" data-open-model="assets/gear-speed-reduction.glb" data-title="Gear speed reduction">Rotate in 3D</button></div></article><article class="pcard dimmed" data-r="" style="--dl: 0.05s;"><span class="dimline" aria-hidden="true"><i></i><em>207 × 200 × 252 mm</em></span><div class="pv"><img src="assets/drawings/gate-valve.svg" alt="Line drawing of the Gate valve" loading="lazy" width="300" height="300"></div><div class="pm"><h3>Gate valve</h3><p class="mono">SolidWorks 2025, part and assembly</p><p class="skill">Flanged body with bolt-hole patterns, a ball and lever handle, mated with standard cap screws.</p><button class="btn sm" type="button" data-open-model="assets/gate-valve-design.glb" data-title="Gate valve">Rotate in 3D</button></div></article><article class="pcard dimmed" data-r="" style="--dl: 0.1s;"><span class="dimline" aria-hidden="true"><i></i><em>7.8 × 11.9 × 11.4 mm</em></span><div class="pv"><img src="assets/drawings/pcb-connector.svg" alt="Line drawing of the 2-pin right-angle PCB connector" loading="lazy" width="300" height="300"></div><div class="pm"><h3>2-pin right-angle PCB connector</h3><p class="mono">Molex KK 396 inspired</p><p class="skill">Small moulded-part detail: two pin cavities at 3.96 mm pitch, latch ramp and PCB legs.</p><button class="btn sm" type="button" data-open-model="assets/molex-inspired-connector.glb" data-title="2-pin right-angle PCB connector">Rotate in 3D</button></div></article><article class="pcard dimmed" data-r="" style="--dl: 0s;"><span class="dimline" aria-hidden="true"><i></i><em>20.6 × 8.6 × 6.0 mm</em></span><div class="pv ph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v36M6 24h36"></path><circle cx="24" cy="24" r="11"></circle></svg><span class="mono">3D model</span></div><div class="pm"><h3>Pin and socket receptacle housing</h3><p class="mono">Siemens NX, Molex inspired</p><p class="skill">Cavities sized for 1.57 mm pins in a compact two-circuit housing.</p><button class="btn sm" type="button" data-open-model="assets/molex-inspired-connector-housing.gltf" data-title="Pin and socket receptacle housing">Rotate in 3D</button></div></article><article class="pcard dimmed" data-r="" style="--dl: 0.05s;"><span class="dimline" aria-hidden="true"><i></i><em>19.1 × 18.8 × 15.2 mm</em></span><div class="pv ph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v36M6 24h36"></path><circle cx="24" cy="24" r="11"></circle></svg><span class="mono">3D model</span></div><div class="pm"><h3>12-circuit plug housing</h3><p class="mono">Siemens NX, Molex inspired</p><p class="skill">Patterned pin cavities and a latch window in a 12-circuit shell.</p><button class="btn sm" type="button" data-open-model="assets/molex-inspired-pin-and-socket-plug-housing.gltf" data-title="12-circuit plug housing">Rotate in 3D</button></div></article><article class="pcard dimmed" data-r="" style="--dl: 0.1s;"><span class="dimline" aria-hidden="true"><i></i><em>5 pages</em></span><div class="pv ph"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v36M6 24h36"></path><circle cx="24" cy="24" r="11"></circle></svg><span class="mono">PDF, 5 pages</span></div><div class="pm"><h3>CAD across three tools</h3><p class="mono">NX, CATIA V5, SolidWorks</p><p class="skill">The same modelling habits carried across three CAD systems. Five pages of snapshots.</p><a class="btn sm" href="assets/cad-modelling-softwares.pdf" target="_blank" rel="noopener">Open PDF</a></div></article><!--/pre--></div>
     <p class="legal">Shown to demonstrate personal skill. Rights to original components, concepts and proprietary data remain with their owners.</p>
   </div>
 </section>
 
-<section class="xp" id="experience">
+<section class="sec xp" id="experience" aria-labelledby="xpT">
   <div class="wrap">
     <div>
-      <p class="kicker" data-r>Career</p>
-      <h2 class="d h2 split" style="font-size:clamp(40px,5vw,72px)">Experience</h2>
-      <div class="tl">
-        <div class="rail"></div><div class="fill"></div>
-        <div class="job" data-r>
-          <h3>Mechanical Engineer</h3>
-          <p class="when">Dec 2025 to present</p>
-          <p class="org">Source Engineering Services and Technology, Bengaluru</p>
-          <ul>
-            <li>1:1 parametric parts and assemblies in Siemens NX, true to design intent.</li>
-            <li>PMI in NX for model-based definition: 3D dimensions, GD&amp;T, datums, finish.</li>
-            <li>Manufacturing drawings with full GD&amp;T and BOM tables, released to the shop.</li>
-            <li>Customer STEP files remastered into native parametric NX models.</li>
-            <li>BOM and DiaBOM updates, ECRs and ECNs with full traceability.</li>
-            <li>Special purpose machine taken from concept to layout in SolidWorks.</li>
-          </ul>
-          <div class="tags"><span>Siemens NX</span><span>PMI / MBD</span><span>GD&amp;T</span><span>Teamcenter</span><span>ECR / ECN</span></div>
-        </div>
-        <div class="job" data-r>
-          <h3>Design Engineer</h3>
-          <p class="when">Jun 2023 to Sep 2025</p>
-          <p class="org">Taal Tech, Bengaluru</p>
-          <ul>
-            <li>Aircraft interior components in CATIA V5 and SolidWorks, fit-checked to FAA standards.</li>
-            <li>Sheet metal and machined parts in Part Design and Generative Sheet Metal.</li>
-            <li>Manufacturing and assembly drawings with GD&amp;T for production.</li>
-            <li>Part data, revisions and configuration in Enovia SmarTeam.</li>
-            <li>Material, additive manufacturing and fire containment reports for FAA flammability.</li>
-            <li>Excel VBA automation that cut documentation time by 30%.</li>
-          </ul>
-          <div class="tags"><span>CATIA V5</span><span>SolidWorks</span><span>Sheet metal</span><span>SmarTeam</span><span>Excel VBA</span></div>
-        </div>
+      <div class="sec-head"><h2 id="xpT">Experience</h2></div>
+      <div class="job" data-r>
+        <h3>Mechanical Engineer</h3>
+        <p class="meta mono">Source Engineering Services and Technology, Bengaluru. Dec 2025 to present</p>
+        <ul>
+          <li>1:1 parametric parts and assemblies in Siemens NX, true to design intent.</li>
+          <li>PMI in NX for model-based definition: 3D dimensions, GD&amp;T, datums, finish.</li>
+          <li>Manufacturing drawings with full GD&amp;T and BOM tables, released to the shop.</li>
+          <li>Customer STEP files remastered into native parametric NX models.</li>
+          <li>BOM and DiaBOM updates, ECRs and ECNs with full traceability.</li>
+          <li>Special purpose machine taken from concept to layout in SolidWorks.</li>
+        </ul>
+        <div class="tags"><span>Siemens NX</span><span>PMI / MBD</span><span>GD&amp;T</span><span>Teamcenter</span><span>ECR / ECN</span></div>
+      </div>
+      <div class="job" data-r>
+        <h3>Design Engineer</h3>
+        <p class="meta mono">Taal Tech, Bengaluru. Jun 2023 to Sep 2025</p>
+        <ul>
+          <li>Aircraft interior components in CATIA V5 and SolidWorks, fit-checked to FAA standards.</li>
+          <li>Sheet metal and machined parts in Part Design and Generative Sheet Metal.</li>
+          <li>Manufacturing and assembly drawings with GD&amp;T for production.</li>
+          <li>Part data, revisions and configuration in Enovia SmarTeam.</li>
+          <li>Material, additive manufacturing and fire containment reports for FAA flammability.</li>
+          <li>Excel VBA automation that cut documentation time by <b>30%</b>.</li>
+        </ul>
+        <div class="tags"><span>CATIA V5</span><span>SolidWorks</span><span>Sheet metal</span><span>SmarTeam</span><span>Excel VBA</span></div>
       </div>
     </div>
     <div>
-      <p class="kicker" data-r>Toolkit</p>
-      <h2 class="d h2 split" style="font-size:clamp(40px,5vw,72px)">Skills</h2>
-      <dl class="spec" data-stagger=".06">
+      <div class="sec-head"><h2>Skills</h2></div>
+      <dl class="spec">
         <div><dt>Primary CAD</dt><dd>Siemens NX: parametric parts, assemblies, drafting, PMI</dd></div>
         <div><dt>Other CAD</dt><dd>SolidWorks, CATIA V5, AutoCAD, Blender</dd></div>
         <div><dt>MBD and drawings</dt><dd>PMI, model-based definition, GD&amp;T to ASME Y14.5</dd></div>
@@ -185,55 +219,61 @@
         <div><dt>Manufacturing</dt><dd>DFM, 3D printing on a Bambu Lab A1, ANSYS structural</dd></div>
         <div><dt>Automation</dt><dd>NX macros, CATIA VBA, Excel VBA</dd></div>
       </dl>
-      <div class="edu" data-r>
+      <div class="edu">
         <h4>Education</h4>
         <ul>
           <li><span>B.Tech, Mechanical Engineering, NSRIT Visakhapatnam</span><span>2020 to 2023</span></li>
           <li><span>Diploma, Mechanical Engineering, Sai Ganapathi Polytechnic</span><span>2017 to 2020</span></li>
         </ul>
       </div>
-      <div class="edu" data-r>
+      <div class="edu">
         <h4>Certificates</h4>
-        <ul id="certs"></ul>
+        <ul id="certs"><!--pre:certs--><li><span>Certified SolidWorks Associate (CSWA), Dassault Systèmes <a href="assets/certified-solidworks-associate-cswa.pdf" target="_blank" rel="noopener" aria-label="View certificate: Certified SolidWorks Associate (CSWA)">View</a></span><span>Nov 2025</span></li><li><span>SolidWorks, Guvi <a href="assets/solidworks-certifications.png" target="_blank" rel="noopener" aria-label="View certificate: SolidWorks">View</a></span><span>Nov 2025</span></li><li><span>Python Essentials, Cisco Networking Academy </span><span>Dec 2023</span></li><li><span>AutoCAD, IGIAT </span><span>May 2017</span></li><!--/pre--></ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="notes" id="notes">
+<section class="sec" id="notes" aria-labelledby="notesT">
   <div class="wrap">
-    <div class="shead"><div><p class="kicker" data-r>Writing</p><h2 class="d h2 split">Notes</h2></div><a class="link" href="notes.html" data-r>View all notes <span class="ar">&rarr;</span></a></div>
-    <div class="ngrid" id="ngrid" data-limit="3"></div>
+    <div class="sec-head"><h2 id="notesT">Notes</h2><a class="link" href="notes.html">All notes</a></div>
+    <div class="ngrid" id="ngrid" data-limit="3"><!--pre:notes--><a class="ncard" href="notes/a-drawing-checklist-before-it-leaves-your-desk.html" data-r="" style="--dl: 0s;"><span class="tp">Documentation</span><h3>A drawing checklist before it leaves your desk</h3><p>The last ten minutes before release catch most of the errors that otherwise come back as a change order weeks later.</p><div class="ft"><span>4 min read</span><b>Read</b></div></a><a class="ncard" href="notes/print-orientation-decides-whether-the-part-survives.html" data-r="" style="--dl: 0.05s;"><span class="tp">Prototyping</span><h3>Print orientation decides whether the part survives</h3><p>A printed part is not isotropic. The same geometry, rotated 90°, can be twice as strong or half as strong, before you touch a single setting.</p><div class="ft"><span>5 min read</span><b>Read</b></div></a><a class="ncard" href="notes/threads-and-clearance-holes-numbers-worth-memorising.html" data-r="" style="--dl: 0.1s;"><span class="tp">Design</span><h3>Threads and clearance holes: numbers worth memorising</h3><p>Tap drill, engagement depth and clearance hole class. Three small decisions that decide whether a joint holds or strips.</p><div class="ft"><span>4 min read</span><b>Read</b></div></a><!--/pre--></div>
   </div>
 </section>
 
-<section class="cta" id="contact">
+<section class="sec cta" id="contact" aria-labelledby="ctaT">
   <div class="wrap">
-    <h2 class="d h2 split">Let's build something.</h2>
-    <a class="mail" href="mailto:vickyvikasbuddha2002@gmail.com" data-r>vickyvikasbuddha2002@gmail.com</a>
-    <p class="sub hsub" data-r>Open to mechanical design roles. Pick whatever is easiest for you.</p>
-    <div class="hire" data-stagger=".08">
+    <h2 id="ctaT">Open to mechanical design roles.</h2>
+    <a class="mail" href="mailto:vickyvikasbuddha2002@gmail.com">vickyvikasbuddha2002@gmail.com</a>
+    <div class="hire">
       <button class="hcard" type="button" data-copy="vickyvikasbuddha2002@gmail.com"><b>Copy email</b><span>vickyvikasbuddha2002@gmail.com</span></button>
-      <a class="hcard" href="assets/vikas-budda-resume.pdf" download="Vikas-Budda-Resume.pdf"><b>Download resume</b><span>One page PDF</span></a>
+      <a class="hcard" href="assets/vikas-budda-resume.pdf" download="Vikas-Budda-Resume.pdf"><b>Download resume</b><span>One page, PDF</span></a>
       <a class="hcard" href="https://wa.me/916303375509?text=Hi%20Vikas%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener"><b>WhatsApp</b><span>+91 63033 75509</span></a>
       <a class="hcard" href="https://www.linkedin.com/in/vikas-budda" target="_blank" rel="noopener"><b>LinkedIn</b><span>in/vikas-budda</span></a>
     </div>
   </div>
-  <div class="horizon" aria-hidden="true"></div>
 </section>
 </main>
 <div class="toast" role="status" aria-live="polite"></div>
-<footer><div class="wrap"><span><b>Vikas Budda</b></span><span>Mechanical design engineer, Bengaluru</span><span>© <span id="year">2026</span> Vikas Budda</span></div></footer>
+<footer>
+  <div class="tblock" data-line>
+    <div><dl><dt>Drawn by</dt><dd>Vikas Budda, Bengaluru</dd></dl></div>
+    <div><dl><dt>Title</dt><dd>Mechanical design portfolio</dd></dl></div>
+    <div><dl><dt>Contact</dt><dd><a href="mailto:vickyvikasbuddha2002@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/vikas-budda" target="_blank" rel="noopener">LinkedIn</a></dd></dl></div>
+    <div><dl><dt>Rev</dt><dd>E</dd></dl></div>
+    <div><dl><dt>Date</dt><dd><time datetime="2026-11-30">30 Nov 2026</time></dd></dl></div>
+    <div><dl><dt>Sheet</dt><dd>1 of 1</dd></dl></div>
+  </div>
+</footer>
+<nav class="dock" aria-label="Quick contact">
+  <a class="btn" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="btn pri" href="https://wa.me/916303375509?text=Hi%20Vikas%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
 <dialog class="viewer" id="viewer" aria-label="3D model viewer">
   <header><h3></h3><button class="btn sm close" type="button">Close</button></header>
-  <model-viewer camera-controls auto-rotate rotation-per-second="12deg" environment-image="neutral" exposure="1.1" shadow-intensity="1"></model-viewer>
-  <span class="hint">Drag to rotate. Pinch or scroll to zoom.</span>
+  <p class="status mono">Loading the 3D model</p>
+  <span class="hint mono">Drag to rotate. Pinch or scroll to zoom.</span>
 </dialog>
-<script src="js/roam-model.js"></script>
-<script src="js/face.js"></script>
-<script src="js/robot.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="js/puck3d.js"></script>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 </body>

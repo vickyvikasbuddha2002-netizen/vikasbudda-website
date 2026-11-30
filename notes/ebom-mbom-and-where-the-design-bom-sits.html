@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className='js'</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#110e0c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<meta property="og:image:width" content="1200"><link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<title>EBOM, MBOM, and where the design BOM sits | Vikas Budda</title>
+<meta name="description" content="The same product has two legitimate structures: one for how it is designed, one for how it is built. Confusing them is where the shortages come from.">
+<link rel="canonical" href="https://buddavikasportfolio.com/notes/ebom-mbom-and-where-the-design-bom-sits.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="EBOM, MBOM, and where the design BOM sits">
+<meta property="og:description" content="The same product has two legitimate structures: one for how it is designed, one for how it is built. Confusing them is where the shortages come from.">
+<meta property="og:url" content="https://buddavikasportfolio.com/notes/ebom-mbom-and-where-the-design-bom-sits.html">
+<meta property="article:published_time" content="2026-05-28T09:00:00+00:00">
+<meta property="og:image" content="https://buddavikasportfolio.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="has-dock">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="nav"><div class="bar">
+  <a class="brand" href="../index.html">Vikas Budda</a>
+  <nav class="links" aria-label="Main"><a href="../index.html#work">Work</a><a href="../index.html#practice">CAD practice</a><a href="../index.html#experience">Experience</a><a href="../notes.html">Notes</a><a href="../index.html#contact">Contact</a></nav>
+  <a class="btn sm pri" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+<div class="menu" id="menu"><a href="../index.html#work">Work</a><a href="../index.html#practice">CAD practice</a><a href="../index.html#experience">Experience</a><a href="../notes.html">Notes</a><a href="../index.html#contact">Contact</a><a class="small" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<main id="main" class="page"><div class="wrap">
+  <article class="article" id="note" data-static="">
+    <a class="back" href="../notes.html">All notes</a>
+    <p class="tp mono">PLM</p>
+    <h1 class="d">EBOM, MBOM, and where the design BOM sits</h1>
+    <p class="by mono">28 May 2026, 5 min read</p>
+    <div class="body"><p>Ask engineering for the bill of materials and you get a functional tree. Ask manufacturing and you get a different one. Neither is wrong.</p><figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 640 250" role="img" aria-label="An engineering bill of materials compared with a manufacturing bill of materials">
+  <text class="ink" x="60" y="30">EBOM / HOW IT IS DESIGNED</text>
+  <g class="fade">
+    <line class="ln" x1="72" y1="46" x2="72" y2="196"></line>
+    <line class="ln" x1="72" y1="70" x2="96" y2="70"></line><text x="104" y="74">Housing assembly</text>
+    <line class="ln" x1="72" y1="106" x2="96" y2="106"></line><text x="104" y="110">Cover, machined</text>
+    <line class="ln" x1="72" y1="142" x2="96" y2="142"></line><text x="104" y="146">Seal</text>
+    <line class="ln" x1="72" y1="178" x2="96" y2="178"></line><text x="104" y="182">Fastener kit</text>
+  </g>
+
+  <line class="ln dash" x1="320" y1="20" x2="320" y2="230"></line>
+
+  <text class="ink" x="360" y="30">MBOM / HOW IT IS BUILT</text>
+  <g class="fade">
+    <line class="ln" x1="372" y1="46" x2="372" y2="214"></line>
+    <line class="ln" x1="372" y1="70" x2="396" y2="70"></line><text x="404" y="74">Sub-assembly, station 1</text>
+    <line class="ln" x1="372" y1="106" x2="396" y2="106"></line><text x="404" y="110">Cover + seal, pressed</text>
+    <line class="ln" x1="372" y1="142" x2="396" y2="142"></line><text class="hi" x="404" y="146">Adhesive, 12 g</text>
+    <line class="ln" x1="372" y1="178" x2="396" y2="178"></line><text class="hi" x="404" y="182">Screws, loose issue ×8</text>
+    <line class="ln" x1="372" y1="214" x2="396" y2="214"></line><text class="hi" x="404" y="218">Packaging</text>
+  </g>
+  <text x="360" y="246">Orange rows exist only in manufacturing.</text>
+</svg></div><figcaption><b>EBOM vs MBOM</b>same product, two different trees</figcaption></figure><h2>EBOM, how it is designed</h2><p>The engineering BOM comes out of CAD. It mirrors the assembly structure: housing, cover, seal, fastener kit. It is organised by function, because that is how the product was thought about.</p><p>It generally does not contain adhesive by the gram, packaging, or the fact that two parts get pressed together at station 1 before anything else happens.</p><h2>MBOM, how it is built</h2><p>The manufacturing BOM reorganises the same product into the order it is assembled, and adds everything the process consumes:</p><ul><li>Consumables: adhesive, thread lock, lubricant, solder</li><li>Packaging and labels</li><li>Sub-assemblies that exist only as work-in-progress</li><li>Loose-issue hardware that gets picked as a kit</li><li>Process aids and phantom levels used for scheduling</li></ul><p>An MBOM built by hand from an EBOM in a spreadsheet is a shortage waiting to happen, because nothing ties the two together when a revision moves.</p><h2>Where the design BOM fits</h2><p>The design BOM is the structure that gets released from CAD into PLM. It is the controlled version of the EBOM, with part numbers, revisions and states attached. It is the handover point. Everything downstream, including the MBOM, references it.</p><p>That is why it matters that it is released rather than exported. An exported list is a photograph. A released structure is a link that stays connected when the next ECO lands.</p><h2>Where things go wrong</h2><ul><li><strong>A part number that means two things.</strong> The same number reused for a slightly different part, with the difference living only in someone's memory.</li><li><strong>Quantities carried as text.</strong> "2 (see note)" cannot be planned against.</li><li><strong>Phantom levels that are invisible to engineering.</strong> Manufacturing adds structure for scheduling, then engineering changes the design underneath it.</li><li><strong>Substitutes recorded nowhere.</strong> If purchasing has been quietly buying an alternate resistor for a year, the BOM is fiction.</li></ul><p>The test for a healthy structure: change one part's revision and see how many people have to be told by hand. The answer should be zero.</p></div>
+    <a class="nextn" href="../notes/ecr-and-eco-what-actually-moves-between-them.html"><span class="mono">Next note</span><b>ECR and ECO: what actually moves between them</b></a>
+  </article>
+</div></main>
+<footer>
+  <div class="tblock" data-line>
+    <div><dl><dt>Drawn by</dt><dd>Vikas Budda, Bengaluru</dd></dl></div>
+    <div><dl><dt>Title</dt><dd>Notes</dd></dl></div>
+    <div><dl><dt>Contact</dt><dd><a href="mailto:vickyvikasbuddha2002@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/vikas-budda" target="_blank" rel="noopener">LinkedIn</a></dd></dl></div>
+    <div><dl><dt>Rev</dt><dd>E</dd></dl></div>
+    <div><dl><dt>Date</dt><dd><time datetime="2026-11-30">30 Nov 2026</time></dd></dl></div>
+    <div><dl><dt>Sheet</dt><dd>1 of 1</dd></dl></div>
+  </div>
+</footer>
+<nav class="dock" aria-label="Quick contact">
+  <a class="btn" href="../assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="btn pri" href="https://wa.me/916303375509?text=Hi%20Vikas%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<script src="../js/data.js"></script>
+<script src="../js/site.js"></script>
+</body>
+</html>
