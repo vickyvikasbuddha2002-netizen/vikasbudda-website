@@ -59,8 +59,9 @@ with sync_playwright() as p:
         page = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{d}">', page, count=1)
         meta = (f'<link rel="canonical" href="{url}">\n<meta property="og:type" content="article">\n<meta property="og:title" content="{t}">\n'
                 f'<meta property="og:description" content="{d}">\n<meta property="og:url" content="{url}">\n<meta property="article:published_time" content="{n["createdAt"]}">\n'
-                f'<meta property="og:image" content="{SITE}/assets/og.png">\n<meta name="twitter:card" content="summary_large_image">\n')
-        page = re.sub(r'<meta property="og:[^>]*>\n|<meta name="twitter:[^>]*>\n|<link rel="canonical"[^>]*>\n', '', page)
+                f'<meta property="og:image" content="{SITE}/assets/og.png">\n<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n')
+        page = re.sub(r'<meta property="og:[^>]*>|<meta name="twitter:[^>]*>|<link rel="canonical"[^>]*>', '', page)
+        page = re.sub(r'\n\s*\n', '\n', page)
         page = page.replace('</head>', meta + '</head>', 1)
         page = page.replace('<script src="js/figures.js"></script>\n', '').replace('<meta name="robots" content="noindex">\n', '')
         page = page.replace("<html lang=\"en\">", '<html lang="en" data-root="../">', 1)

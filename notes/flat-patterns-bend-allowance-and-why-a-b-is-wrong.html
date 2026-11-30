@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/site.css">
-<meta property="og:image:width" content="1200"><link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <title>Flat patterns: bend allowance and why A + B is wrong | Vikas Budda</title>
 <meta name="description" content="Metal stretches on the outside of a bend and compresses on the inside. The flat blank is shorter than the sum of the legs, and the K-factor is what tells you by how much.">
@@ -19,6 +19,7 @@
 <meta property="og:url" content="https://buddavikasportfolio.com/notes/flat-patterns-bend-allowance-and-why-a-b-is-wrong.html">
 <meta property="article:published_time" content="2026-04-15T09:00:00+00:00">
 <meta property="og:image" content="https://buddavikasportfolio.com/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="has-dock">
@@ -43,16 +44,13 @@
   </g>
   <rect class="fillq ln-2" x="190" y="162" width="180" height="16"></rect>
   <path class="acc" d="M190 162 A 8 8 0 0 0 182 170"></path>
-
   <line class="acc dash" x1="186" y1="70" x2="186" y2="166"></line>
   <line class="acc dash" x1="190" y1="170" x2="370" y2="170"></line>
   <text class="hi" x="376" y="174">neutral axis at K · T</text>
-
   <line class="ln" x1="182" y1="60" x2="198" y2="60"></line>
   <text x="204" y="62">T = material thickness</text>
   <text x="204" y="82">R = inside bend radius</text>
   <text x="204" y="102">A = bend angle</text>
-
   <line class="ln" x1="70" y1="200" x2="570" y2="200"></line>
   <text class="ink" x="70" y="228">BA = (π / 180) × A × (R + K·T)</text>
   <text x="70" y="246">Flat = leg + leg + BA · K sits near 0.33–0.50, thinner and tighter pushes it down</text>
