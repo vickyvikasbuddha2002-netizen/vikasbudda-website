@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className='js'</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#110e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vikas Budda">
@@ -15,34 +14,36 @@
 <meta property="og:url" content="https://buddavikasportfolio.com/vix.html">
 <meta property="og:image" content="https://buddavikasportfolio.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vikas Budda, mechanical design engineer, with a line drawing of the Hydration Puck">
+<meta property="og:image:alt" content="VIX the robot next to the name Vikas Budda">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://buddavikasportfolio.com/assets/og.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>try{if(sessionStorage.getItem('vbs'))document.documentElement.classList.add('ready','quick')}catch(e){}</script>
 <title>Play with VIX | Vikas Budda</title>
 <meta name="description" content="VIX, a desk companion robot by Vikas Budda. Poke it, wave at it, clap, pick it up, and see how it reacts.">
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
 </head>
-<body class="has-dock">
+<body>
+<div class="loader" aria-hidden="true"><div class="in"><div class="nm"><span>Waking VIX</span><span>0%</span></div><div class="bar"><i></i></div></div></div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div><div class="eyecur" aria-hidden="true"><i></i><i></i></div>
+<div class="progress" aria-hidden="true"></div><div class="eyecur" aria-hidden="true"><i></i><i></i></div><div class="cglow" aria-hidden="true"></div>
 <header class="nav"><div class="bar">
   <a class="brand" href="index.html">Vikas Budda</a>
-  <nav class="links" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#practice">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a></nav>
+  <nav class="links" aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#cad">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a></nav>
   <a class="btn sm pri" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </div></header>
-<div class="menu" id="menu"><a href="index.html#work">Work</a><a href="index.html#practice">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a><a class="small" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<div class="menu" id="menu"><a href="index.html#projects">Projects</a><a href="index.html#cad">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a><a class="small" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
 
 <main id="main" class="play">
   <div class="wrap">
-    <a class="back" href="index.html#work">Back to work</a>
+    <a class="back" href="index.html#projects" data-r>&larr; Back to projects</a>
     <div class="top">
       <div>
-        <p class="kicker" style="margin-top:28px">Desk robot, in progress</p>
-        <h1 class="d">Play with VIX</h1>
+        <p class="kicker" data-r style="margin-top:28px">Project 01</p>
+        <h1 class="d split">Play with VIX</h1>
       </div>
       <p class="sub" data-r style="margin:0;max-width:32ch">Poke it, wave at it, pick it up. Every button shows one thing VIX can really do.</p>
     </div>
@@ -68,7 +69,7 @@
     <div class="learn">
       <div>
         <p class="kicker" data-r>What you just saw</p>
-        <h2 class="d">Real features, played for fun.</h2>
+        <h2 class="d split">Real features, played for fun.</h2>
         <p class="sub" data-r>Things you have discovered: <b class="count" style="color:var(--ink)">0 of 28</b></p>
         <div class="found" data-r></div>
       </div>
@@ -80,7 +81,7 @@
     </div>
     <section class="day" aria-label="A day with VIX">
       <p class="kicker" data-r>A day with VIX</p>
-      <h2 class="d">Always with you, never just sitting there.</h2>
+      <h2 class="d split">Always with you, never just sitting there.</h2>
       <p class="sub" data-r>VIX does not wait to be poked. It notices you, checks on you and keeps finding small ways to say hello.</p>
       <ol class="dlist" data-stagger=".08">
         <li data-glow><span class="tm">9:00 am</span><h3>You sit down</h3><p>It spots your face, says hello by name and rolls over to meet you.</p></li>
@@ -94,7 +95,7 @@
     <section class="office" aria-label="Made for the office">
       <div class="head">
         <p class="kicker" data-r>Made for the office</p>
-        <h2 class="d">A desk mate with real jobs.</h2>
+        <h2 class="d split">A desk mate with real jobs.</h2>
         <p class="sub" data-r>Most companion robots only play. VIX also helps you get through a working day, and every one of these is a button you can try above.</p>
       </div>
       <ol class="rows" data-stagger=".08">
@@ -114,7 +115,7 @@
     <section class="office acc" aria-label="Accessories">
       <div class="head">
         <p class="kicker" data-r>Accessories</p>
-        <h2 class="d">Snap one on, and VIX gets a new job.</h2>
+        <h2 class="d split">Snap one on, and VIX gets a new job.</h2>
         <p class="sub" data-r>Each accessory clicks onto the pad on top of VIX. VIX recognises which one it is wearing and changes what it does, and how it behaves.</p>
       </div>
       <ol class="rows" data-stagger=".08">
@@ -136,7 +137,7 @@
     <section class="made" aria-label="Designed like a product">
       <div class="head">
         <p class="kicker" data-r>Designed like a product</p>
-        <h2 class="d">Every detail on the outside is deliberate.</h2>
+        <h2 class="d split">Every detail on the outside is deliberate.</h2>
         <p class="sub" data-r>VIX is modelled to look like something you could buy, not a project held together with tape. Drag it around above and look closely.</p>
       </div>
       <ol class="rows" data-stagger=".08">
@@ -148,45 +149,9 @@
         <li><div><h3>Sound and power at the back</h3></div><p>Vents on the back of the head let its speaker breathe, and the USB-C port sits low on the back of the body.</p></li>
       </ol>
     </section>
-    <section class="made" aria-labelledby="vixcase">
-      <div class="head">
-        <p class="kicker">Case study</p>
-        <h2 class="d" id="vixcase">How VIX is designed.</h2>
-        <p class="sub">Problem, constraints, design decisions, iterations and where it stands today.</p>
-      </div>
-      <ol class="rows">
-        <li><div><h3>Problem</h3></div><p>Most desk robots only play, or only sit there. VIX should feel like a pet and still help through a working day.</p></li>
-        <li><div><h3>Constraints</h3></div><ul class="plain"><li>Head 80 × 60 mm, matched to the width of the ESP32 board behind the face.</li><li>A 2.8-inch capacitive touch display (Waveshare 27579) behind a 60 × 45 mm window.</li><li>No screws visible from outside.</li><li>Every part bought online, from as few vendors as possible, on a tight budget.</li></ul></li>
-        <li><div><h3>Design decisions</h3></div><ul class="plain"><li>Faceted, chamfered shell: the head reads as an octagon from the front, side and top.</li><li>Wheels set into arched side pockets, so the body frames them.</li><li>A turntable neck that turns and tilts the head to look at you.</li><li>Face content kept clear of the screen edges, so the panel's outline never shows.</li></ul></li>
-        <li><div><h3>Iterations</h3></div><ul class="plain"><li>Wheel pockets rebuilt after the first faceted body left the wheels outside it.</li><li>Head reduced to 80 × 60 mm to match the ESP32.</li><li>Eye size re-tuned against a reference face, and the eyes moved to cyan-to-lilac LED dots.</li><li>225 eye animations and 12 scenes prototyped on this site before any hardware.</li></ul></li>
-        <li><div><h3>Result so far</h3></div><p>Industrial design and face are done and every electronic part is ordered. Next: print the shell and make it drive across a desk on its own.</p></li>
-      </ol>
-    </section>
-
-    <section class="blog" id="build" aria-labelledby="buildT">
-      <div class="bhead">
-        <p class="kicker">Build log</p>
-        <h2 class="d h2" id="buildT">Now building.</h2>
-        <p class="sub">VIX is a real robot I am building at my desk. This is where it stands today.</p>
-      </div>
-      <ol class="log"><!--pre:log--><li class="li done" data-r="" style="--dl: 0s;"><span class="st">Done</span><div><h3>Character and behaviours</h3><p>37 behaviours planned, from patting to sulking, plus its own sound language, Roamish.</p></div></li><li class="li done" data-r="" style="--dl: 0.05s;"><span class="st">Done</span><div><h3>Industrial design</h3><p>New design: a faceted terracotta head with chamfered edges and an octagonal screen, on a black turntable neck that turns and tilts, above a wider body with big wheels set into arched side pockets. No visible screws.</p></div></li><li class="li done" data-r="" style="--dl: 0.1s;"><span class="st">Done</span><div><h3>Face and personality</h3><p>225 eye animations and 12 full-screen colour scenes in an ice-blue to lilac glow, all kept clear of the screen edges, plus its own sound language, prototyped first right here on this site.</p></div></li><li class="li now" data-r="" style="--dl: 0.15000000000000002s;"><span class="st">In progress</span><div><h3>Electronics</h3><p>Every part chosen and ordered. Soldering and first power-on come next.</p></div></li><li class="li next" data-r="" style="--dl: 0s;"><span class="st">Next</span><div><h3>First assembly and drive test</h3><p>Print the shell, put it together and make it roll across a desk on its own.</p></div></li><li class="li next" data-r="" style="--dl: 0.05s;"><span class="st">Next</span><div><h3>Knows its owner</h3><p>Recognise its owner's face, greet them by name and keep checking on them through the day.</p></div></li><li class="li next" data-r="" style="--dl: 0.1s;"><span class="st">Next</span><div><h3>Desk guard</h3><p>Keep watch while its owner is away and report who stopped by. Counts and times only, no photos.</p></div></li><li class="li next" data-r="" style="--dl: 0.15000000000000002s;"><span class="st">Next</span><div><h3>Office jobs</h3><p>Focus shield, message keeper, the Hydration Puck link and an end of day recap.</p></div></li><li class="li next" data-r="" style="--dl: 0s;"><span class="st">Next</span><div><h3>Accessories</h3><p>Plant pod, phone dock, desk flag and note tray. VIX recognises each one and takes on a new job.</p></div></li><li class="li next" data-r="" style="--dl: 0.05s;"><span class="st">Next</span><div><h3>Quiet-office behaviours</h3><p>Comes when you knock, posture mirror, volume reminder and rubber-duck mode.</p></div></li><li class="li next" data-r="" style="--dl: 0.1s;"><span class="st">Next</span><div><h3>Learning over time</h3><p>Teach it to remember routines and slowly grow its own personality.</p></div></li><!--/pre--></ol>
-    </section>
   </div>
 </main>
-<footer>
-  <div class="tblock" data-line>
-    <div><dl><dt>Drawn by</dt><dd>Vikas Budda, Bengaluru</dd></dl></div>
-    <div><dl><dt>Title</dt><dd>VIX, desk robot</dd></dl></div>
-    <div><dl><dt>Contact</dt><dd><a href="mailto:vickyvikasbuddha2002@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/vikas-budda" target="_blank" rel="noopener">LinkedIn</a></dd></dl></div>
-    <div><dl><dt>Rev</dt><dd>E</dd></dl></div>
-    <div><dl><dt>Date</dt><dd><time datetime="2026-11-30">30 Nov 2026</time></dd></dl></div>
-    <div><dl><dt>Sheet</dt><dd>1 of 1</dd></dl></div>
-  </div>
-</footer>
-<nav class="dock" aria-label="Quick contact">
-  <a class="btn" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
-  <a class="btn pri" href="https://wa.me/916303375509?text=Hi%20Vikas%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
-</nav>
+<footer><div class="wrap"><span><b>Vikas Budda</b></span><span>Mechanical design engineer, Bengaluru</span><span>© <span id="year">2026</span> Vikas Budda</span></div></footer>
 <script src="js/roam-model.js"></script>
 <script src="js/face.js"></script>
 <script src="js/robot.js"></script>

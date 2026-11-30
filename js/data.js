@@ -1,58 +1,43 @@
-/* Site content. Edit here to update the site, then run: python3 tools/prerender.py
-   drawings: [{ "title": "...", "src": "assets/drawings/sheet.png", "w": 4961, "h": 3508, "note": "..." }]  zoomable sheets
-   pmi:      [{ "title": "...", "on": "assets/pmi/on.png", "off": "assets/pmi/off.png", "note": "..." }]   PMI shown or hidden
-   remaster: [{ "title": "...", "before": "assets/remaster/step.png", "after": "assets/remaster/tree.png", "note": "..." }]
-   Leave a list empty and its section stays hidden. */
+/* Site content. Edit here to update the site. */
 window.DATA = {
  "practice": [
   {
    "title": "Gear speed reduction",
-   "tool": "Siemens NX, assembly",
-   "skill": "Assembly constraints: input, middle and output shafts with their gears located in one housing.",
-   "dims": "110 × 119 × 65 mm",
+   "tool": "Siemens NX",
+   "sub": "Assembly",
    "model": "assets/gear-speed-reduction.glb"
   },
   {
    "title": "Gate valve",
-   "tool": "SolidWorks 2025, part and assembly",
-   "skill": "Flanged body with bolt-hole patterns, a ball and lever handle, mated with standard cap screws.",
-   "dims": "207 × 200 × 252 mm",
-   "drawing": "assets/drawings/gate-valve.svg",
+   "tool": "SolidWorks 2025",
+   "sub": "Part and assembly",
    "model": "assets/gate-valve-design.glb"
   },
   {
    "title": "2-pin right-angle PCB connector",
    "tool": "Molex KK 396 inspired",
-   "skill": "Small moulded-part detail: two pin cavities at 3.96 mm pitch, latch ramp and PCB legs.",
-   "dims": "7.8 × 11.9 × 11.4 mm",
-   "drawing": "assets/drawings/pcb-connector.svg",
+   "sub": "2 circuits, tin plated",
    "model": "assets/molex-inspired-connector.glb"
   },
   {
    "title": "Pin and socket receptacle housing",
-   "tool": "Siemens NX, Molex inspired",
-   "skill": "Cavities sized for 1.57 mm pins in a compact two-circuit housing.",
-   "dims": "20.6 × 8.6 × 6.0 mm",
+   "tool": "Molex inspired",
+   "sub": "1.57 mm pins, 2 circuits",
    "model": "assets/molex-inspired-connector-housing.gltf"
   },
   {
    "title": "12-circuit plug housing",
-   "tool": "Siemens NX, Molex inspired",
-   "skill": "Patterned pin cavities and a latch window in a 12-circuit shell.",
-   "dims": "19.1 × 18.8 × 15.2 mm",
+   "tool": "Molex inspired",
+   "sub": "1.57 mm pins, 12 circuits",
    "model": "assets/molex-inspired-pin-and-socket-plug-housing.gltf"
   },
   {
    "title": "CAD across three tools",
    "tool": "NX, CATIA V5, SolidWorks",
-   "skill": "The same modelling habits carried across three CAD systems. Five pages of snapshots.",
-   "dims": "5 pages",
+   "sub": "Snapshots, PDF",
    "doc": "assets/cad-modelling-softwares.pdf"
   }
  ],
- "drawings": [],
- "pmi": [],
- "remaster": [],
  "certs": [
   {
    "title": "Certified SolidWorks Associate (CSWA)",

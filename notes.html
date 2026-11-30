@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className='js'</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#110e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vikas Budda">
@@ -15,46 +14,36 @@
 <meta property="og:url" content="https://buddavikasportfolio.com/notes.html">
 <meta property="og:image" content="https://buddavikasportfolio.com/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vikas Budda, mechanical design engineer, with a line drawing of the Hydration Puck">
+<meta property="og:image:alt" content="VIX the robot next to the name Vikas Budda">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://buddavikasportfolio.com/assets/og.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>try{if(sessionStorage.getItem('vbs'))document.documentElement.classList.add('ready','quick')}catch(e){}</script>
 <title>Notes | Vikas Budda</title>
 <meta name="description" content="Engineering notes on CAD, drawings, GD&T and design.">
 </head>
-<body class="has-dock">
+<body>
+<div class="loader" aria-hidden="true"><div class="in"><div class="nm"><span>Vikas Budda</span><span>0%</span></div><div class="bar"><i></i></div></div></div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div><div class="eyecur" aria-hidden="true"><i></i><i></i></div><div class="cglow" aria-hidden="true"></div>
 <header class="nav"><div class="bar">
   <a class="brand" href="index.html">Vikas Budda</a>
-  <nav class="links" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#practice">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a></nav>
+  <nav class="links" aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#cad">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a></nav>
   <a class="btn sm pri" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </div></header>
-<div class="menu" id="menu"><a href="index.html#work">Work</a><a href="index.html#practice">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a><a class="small" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
-<main id="main" class="page">
+<div class="menu" id="menu"><a href="index.html#projects">Projects</a><a href="index.html#cad">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a><a class="small" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<main id="main" class="page" style="padding-top:150px">
   <div class="wrap" style="max-width:1320px">
-    <h1 class="d h2" style="margin-bottom:12px">Notes</h1>
+    <p class="kicker" data-r>Writing</p>
+    <h1 class="d h2 split" style="margin-bottom:30px">Notes</h1>
     <p class="sub" data-r style="margin:0 0 40px">Write-ups on GD&amp;T, PLM, sheet metal, prototyping and the habits that keep drawings right.</p>
     <div class="tabs" id="tabs" data-r></div>
-    <div class="ngrid" id="ngrid"><!--pre:notesall--><a class="ncard" href="notes/a-drawing-checklist-before-it-leaves-your-desk.html" data-r="" style="--dl: 0s;"><span class="tp">Documentation</span><h3>A drawing checklist before it leaves your desk</h3><p>The last ten minutes before release catch most of the errors that otherwise come back as a change order weeks later.</p><div class="ft"><span>4 min read</span><b>Read</b></div></a><a class="ncard" href="notes/print-orientation-decides-whether-the-part-survives.html" data-r="" style="--dl: 0.05s;"><span class="tp">Prototyping</span><h3>Print orientation decides whether the part survives</h3><p>A printed part is not isotropic. The same geometry, rotated 90°, can be twice as strong or half as strong, before you touch a single setting.</p><div class="ft"><span>5 min read</span><b>Read</b></div></a><a class="ncard" href="notes/threads-and-clearance-holes-numbers-worth-memorising.html" data-r="" style="--dl: 0.1s;"><span class="tp">Design</span><h3>Threads and clearance holes: numbers worth memorising</h3><p>Tap drill, engagement depth and clearance hole class. Three small decisions that decide whether a joint holds or strips.</p><div class="ft"><span>4 min read</span><b>Read</b></div></a><a class="ncard" href="notes/ebom-mbom-and-where-the-design-bom-sits.html" data-r="" style="--dl: 0s;"><span class="tp">PLM</span><h3>EBOM, MBOM, and where the design BOM sits</h3><p>The same product has two legitimate structures: one for how it is designed, one for how it is built. Confusing them is where the shortages come from.</p><div class="ft"><span>5 min read</span><b>Read</b></div></a><a class="ncard" href="notes/ecr-and-eco-what-actually-moves-between-them.html" data-r="" style="--dl: 0.05s;"><span class="tp">PLM</span><h3>ECR and ECO: what actually moves between them</h3><p>A change request asks a question. A change order answers it with parts, revisions and a date it starts. Most delays live in the gap between the two.</p><div class="ft"><span>5 min read</span><b>Read</b></div></a><a class="ncard" href="notes/flat-patterns-bend-allowance-and-why-a-b-is-wrong.html" data-r="" style="--dl: 0.1s;"><span class="tp">Sheet metal</span><h3>Flat patterns: bend allowance and why A + B is wrong</h3><p>Metal stretches on the outside of a bend and compresses on the inside. The flat blank is shorter than the sum of the legs, and the K-factor is what tells you by how much.</p><div class="ft"><span>6 min read</span><b>Read</b></div></a><a class="ncard" href="notes/bonus-tolerance-free-tolerance-most-drawings-never-claim.html" data-r="" style="--dl: 0s;"><span class="tp">GD&amp;T</span><h3>Bonus tolerance: free tolerance most drawings never claim</h3><p>The Ⓜ modifier means the tolerance zone grows as the hole grows. It is already yours under the standard. It just has to be written down.</p><div class="ft"><span>5 min read</span><b>Read</b></div></a><a class="ncard" href="notes/why-on-a-hole-location-quietly-costs-you-57.html" data-r="" style="--dl: 0.05s;"><span class="tp">GD&amp;T</span><h3>Why ± on a hole location quietly costs you 57%</h3><p>±0.005 in X and Y gives you a square tolerance zone. Position gives you a round one. Same limits, more usable area, and it matches how the hole is actually gauged.</p><div class="ft"><span>4 min read</span><b>Read</b></div></a><a class="ncard" href="notes/what-a-datum-reference-frame-is-actually-doing.html" data-r="" style="--dl: 0.1s;"><span class="tp">GD&amp;T</span><h3>What a datum reference frame is actually doing</h3><p>Datums are not labels you sprinkle on a drawing. A, B and C are an instruction for how the part is held, and the order changes the measurement.</p><div class="ft"><span>5 min read</span><b>Read</b></div></a><!--/pre--></div>
+    <div class="ngrid" id="ngrid"></div>
   </div>
 </main>
-<footer>
-  <div class="tblock" data-line>
-    <div><dl><dt>Drawn by</dt><dd>Vikas Budda, Bengaluru</dd></dl></div>
-    <div><dl><dt>Title</dt><dd>Notes</dd></dl></div>
-    <div><dl><dt>Contact</dt><dd><a href="mailto:vickyvikasbuddha2002@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/vikas-budda" target="_blank" rel="noopener">LinkedIn</a></dd></dl></div>
-    <div><dl><dt>Rev</dt><dd>E</dd></dl></div>
-    <div><dl><dt>Date</dt><dd><time datetime="2026-11-30">30 Nov 2026</time></dd></dl></div>
-    <div><dl><dt>Sheet</dt><dd>1 of 1</dd></dl></div>
-  </div>
-</footer>
-<nav class="dock" aria-label="Quick contact">
-  <a class="btn" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
-  <a class="btn pri" href="https://wa.me/916303375509?text=Hi%20Vikas%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
-</nav>
+<footer><div class="wrap"><span><b>Vikas Budda</b></span><span>Mechanical design engineer, Bengaluru</span><span>© <span id="year">2026</span> Vikas Budda</span></div></footer>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
 </body>

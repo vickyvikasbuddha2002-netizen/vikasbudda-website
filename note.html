@@ -2,12 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className='js'</script>
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#110e0c">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vikas Budda">
@@ -21,43 +19,32 @@
 <meta name="twitter:image" content="https://buddavikasportfolio.com/assets/og.png">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>try{if(sessionStorage.getItem('vbs'))document.documentElement.classList.add('ready','quick')}catch(e){}</script>
 <title>Note | Vikas Budda</title>
 <meta name="description" content="Engineering notes on CAD, drawings, GD&T and design.">
 </head>
-<body class="has-dock">
+<body>
+<div class="loader" aria-hidden="true"><div class="in"><div class="nm"><span>Vikas Budda</span><span>0%</span></div><div class="bar"><i></i></div></div></div>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div><div class="eyecur" aria-hidden="true"><i></i><i></i></div><div class="cglow" aria-hidden="true"></div>
 <header class="nav"><div class="bar">
   <a class="brand" href="index.html">Vikas Budda</a>
-  <nav class="links" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#practice">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a></nav>
+  <nav class="links" aria-label="Main"><a href="index.html#projects">Projects</a><a href="index.html#cad">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a></nav>
   <a class="btn sm pri" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </div></header>
-<div class="menu" id="menu"><a href="index.html#work">Work</a><a href="index.html#practice">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a><a class="small" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
+<div class="menu" id="menu"><a href="index.html#projects">Projects</a><a href="index.html#cad">CAD practice</a><a href="index.html#experience">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a><a class="small" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Download resume</a></div>
 <main id="main" class="page"><div class="wrap">
   <article class="article" id="note">
-    <a class="back" href="notes.html">All notes</a>
-    <p class="tp mono"></p>
+    <a class="back" href="notes.html">&larr; All notes</a>
+    <br><span class="tp"></span>
     <h1 class="d"></h1>
-    <p class="by mono"></p>
+    <p class="by"></p>
     <div class="body"></div>
-    <a class="nextn" href="notes.html"><span class="mono">Next note</span><b></b></a>
+    <a class="nextn" href="notes.html"><span>Next note</span><b></b></a>
   </article>
 </div></main>
-<footer>
-  <div class="tblock" data-line>
-    <div><dl><dt>Drawn by</dt><dd>Vikas Budda, Bengaluru</dd></dl></div>
-    <div><dl><dt>Title</dt><dd>Notes</dd></dl></div>
-    <div><dl><dt>Contact</dt><dd><a href="mailto:vickyvikasbuddha2002@gmail.com">Email</a>, <a href="https://www.linkedin.com/in/vikas-budda" target="_blank" rel="noopener">LinkedIn</a></dd></dl></div>
-    <div><dl><dt>Rev</dt><dd>E</dd></dl></div>
-    <div><dl><dt>Date</dt><dd><time datetime="2026-11-30">30 Nov 2026</time></dd></dl></div>
-    <div><dl><dt>Sheet</dt><dd>1 of 1</dd></dl></div>
-  </div>
-</footer>
-<nav class="dock" aria-label="Quick contact">
-  <a class="btn" href="assets/vikas-budda-resume.pdf" target="_blank" rel="noopener">Resume</a>
-  <a class="btn pri" href="https://wa.me/916303375509?text=Hi%20Vikas%2C%20I%20saw%20your%20portfolio." target="_blank" rel="noopener">WhatsApp</a>
-</nav>
+<footer><div class="wrap"><span><b>Vikas Budda</b></span><span>Mechanical design engineer, Bengaluru</span><span>© <span id="year">2026</span> Vikas Budda</span></div></footer>
 <script src="js/figures.js"></script>
 <script src="js/data.js"></script>
 <script src="js/site.js"></script>
