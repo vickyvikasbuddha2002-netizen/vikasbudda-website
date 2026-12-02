@@ -1,4 +1,4 @@
-/* VIX, built from the packaging study (ROAMB), rendered with three.js. Two stages: hero and exploded. */
+/* VIX v4, the production design in real millimetres, rendered with three.js. Hero and exploded views. */
 window.RoamStage = (function () {
   var THREE = window.THREE;
   function unb64(s, T) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); }
@@ -39,24 +39,42 @@ window.RoamStage = (function () {
     var rim = new THREE.PointLight(0xff9a5e, 2.6, 900, 1.5); rim.position.set(120, 140, -220); scene.add(rim);
     var rim2 = new THREE.PointLight(0xffc29a, 1.1, 700, 1.6); rim2.position.set(-200, 60, -160); scene.add(rim2);
 
-    /* VIX v3: a faceted head on a black turntable neck, above a tapered body with big side wheels.
-       Built from flat planes so every edge is a crisp chamfer. Units are millimetres, head 100 wide. */
-    var PAL = { terracotta: 0xAE4B22, sage: 0xA8B596 };
-    var mShell = new THREE.MeshPhysicalMaterial({ color: PAL.terracotta, roughness: 0.7, metalness: 0, clearcoat: 0.06, clearcoatRoughness: 0.7, envMapIntensity: 0.22 });
-    var mTub = mShell; mShell.color.convertSRGBToLinear();
+    /* VIX v4, the production design, in real millimetres: ground at y 0, front towards +z.
+       Sized around the real parts: Waveshare 2.8" capacitive LCD (73.06 x 50.54) behind a 74 x 66 black glass,
+       Freenove ESP32-S3 CAM board, two MG90S servos, a 608ZZ turntable bearing, two N20 gearmotors,
+       one 18650 cell, a Pololu 3/8" ball caster. Every outside edge is a crisp chamfer; seams are real part splits. */
+    var PAL = { terracotta: 0xB04E26, sage: 0xA8B596 };
+    var mShell = new THREE.MeshPhysicalMaterial({ color: PAL.terracotta, roughness: 0.64, metalness: 0, clearcoat: 0.08, clearcoatRoughness: 0.6, envMapIntensity: 0.26 });
+    mShell.color.convertSRGBToLinear(); var mTub = mShell;
     var eye = document.createElement('canvas'); eye.width = 640; eye.height = 480; var FACE = window.RoamFace ? RoamFace.create(eye, 2) : null, eyeTex = new THREE.CanvasTexture(eye); eyeTex.encoding = THREE.sRGBEncoding;
-    var mVisor = new THREE.MeshPhysicalMaterial({ color: 0x030303, roughness: 0.05, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.1, emissive: 0xffffff, emissiveMap: eyeTex, emissiveIntensity: 1.0, toneMapped: false });
-    var mDark = new THREE.MeshPhysicalMaterial({ color: 0x0e0d0d, roughness: 0.62, clearcoat: 0, envMapIntensity: 0.1, side: THREE.DoubleSide });
-    var mRubber = new THREE.MeshPhysicalMaterial({ color: 0x0b0a0a, roughness: 0.72, metalness: 0, envMapIntensity: 0.1, side: THREE.DoubleSide });
-    var mFace = new THREE.MeshPhysicalMaterial({ color: 0x0d0c0c, roughness: 0.5, clearcoat: 0.25, clearcoatRoughness: 0.4, envMapIntensity: 0.14, side: THREE.DoubleSide });
+    var mVisor = new THREE.MeshPhysicalMaterial({ color: 0x020202, roughness: 0.04, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 1.15, emissive: 0xffffff, emissiveMap: eyeTex, emissiveIntensity: 1.0, toneMapped: false });
+    function phys(c, r, o) { o = o || {}; o.color = c; o.roughness = r; return new THREE.MeshPhysicalMaterial(o); }
+    function deco(m) { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -2; return m; }
+    var mDark = phys(0x0d0c0c, 0.6, { clearcoat: 0.08, clearcoatRoughness: 0.5, envMapIntensity: 0.1 });
+    var mSatin = phys(0x121110, 0.42, { clearcoat: 0.3, clearcoatRoughness: 0.32, envMapIntensity: 0.2 });
+    var mHub = phys(0x1b1918, 0.46, { clearcoat: 0.2, clearcoatRoughness: 0.35, envMapIntensity: 0.2 });
+    var mRubber = phys(0x0d0c0c, 0.88, { envMapIntensity: 0.07 });
+    var mFace = phys(0x0d0c0c, 0.4, { clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 0.2 });
     var mGap = new THREE.MeshBasicMaterial({ color: 0x050403 });
-    var mGlow = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    var root = new THREE.Group(), GR = { base: new THREE.Group(), mid: new THREE.Group(), face: new THREE.Group(), shell: new THREE.Group(), glass: new THREE.Group() };
-    Object.keys(GR).forEach(function (k) { root.add(GR[k]); }); scene.add(root);
+    var mHole = deco(new THREE.MeshBasicMaterial({ color: 0x040303 }));
+    var mGlow = deco(new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    var mTick = deco(new THREE.MeshBasicMaterial({ color: 0x7d7873 }));
+    var mGold = phys(0xd8a650, 0.26, { metalness: 1, envMapIntensity: 1.1 });
+    var mSteel = phys(0xc3c0bc, 0.3, { metalness: 1, envMapIntensity: 1 });
+    var mNickel = phys(0x8d8b88, 0.35, { metalness: 1, envMapIntensity: 0.9 });
+    var mMag = deco(phys(0x2b2a2a, 0.3, { metalness: 0.7, envMapIntensity: 0.6 }));
+    var mLens = deco(phys(0x08080a, 0.05, { metalness: 0.4, clearcoat: 1, envMapIntensity: 1.2 }));
+    var mLensRing = deco(phys(0x1e1e21, 0.25, { metalness: 0.6, envMapIntensity: 0.8 }));
+    var mLed = deco(new THREE.MeshBasicMaterial({ color: 0x3a3530 }));
+    /* the parts inside */
+    var mPcbB = phys(0x14171b, 0.5), mPcbBlue = phys(0x1b467e, 0.45), mPcbRed = phys(0x9d2a2c, 0.45), mPcbPur = phys(0x4a2d78, 0.45), mPcbGrn = phys(0x1e5a3b, 0.45);
+    var mServo = phys(0x17181b, 0.5), mHorn = phys(0xe7e4dc, 0.55), mLabel = phys(0xd9d6cf, 0.6), mCell = phys(0x2c62a6, 0.35, { clearcoat: 0.6 }), mWhite = phys(0xefece6, 0.5);
+    var mPLA = phys(0x1a1918, 0.62), mCan = phys(0xb9bcbf, 0.28, { metalness: 1 }), mBrass = phys(0xc79a52, 0.3, { metalness: 1 }), mLcd = phys(0x25272a, 0.35, { metalness: 0.4 });
+
+    var KEYS = ['base', 'mid', 'face', 'shell', 'glass', 'body'];
+    var root = new THREE.Group(), GR = {}; KEYS.forEach(function (k) { GR[k] = new THREE.Group(); root.add(GR[k]); }); scene.add(root);
     function rrS(w, h, r) { var sh = new THREE.Shape(), x = -w / 2, y = -h / 2; r = Math.min(r, w / 2, h / 2); sh.moveTo(x + r, y); sh.lineTo(x + w - r, y); sh.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false); sh.lineTo(x + w, y + h - r); sh.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false); sh.lineTo(x + r, y + h); sh.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false); sh.lineTo(x, y + r); sh.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false); return sh; }
     function octS(w, h, c) { var sh = new THREE.Shape(), x = w / 2, y = h / 2; sh.moveTo(-x + c, -y); sh.lineTo(x - c, -y); sh.lineTo(x, -y + c); sh.lineTo(x, y - c); sh.lineTo(x - c, y); sh.lineTo(-x + c, y); sh.lineTo(-x, y - c); sh.lineTo(-x, -y + c); sh.closePath(); return sh; }
-    function rbox(w, h, d, r, inner) { var dd = Math.max(0.01, d - 2 * r); var g = new THREE.ExtrudeGeometry(rrS(w - 2 * r, h - 2 * r, inner || r * 0.6), { depth: dd, bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 4, curveSegments: 16 }); g.translate(0, 0, -dd / 2); return g; }
-    function arc(cx, cy, r, a0, a1, n) { var o = []; for (var i = 0; i <= n; i++) { var a = a0 + (a1 - a0) * i / n; o.push(new THREE.Vector2(cx + r * Math.cos(a), cy + r * Math.sin(a))); } return o; }
     /* a convex solid from half-spaces n.p <= d, drawn flat-shaded */
     function facet(planes) {
       var P = planes.map(function (q) { var l = Math.hypot(q[0], q[1], q[2]); return [q[0] / l, q[1] / l, q[2] / l, q[3] / l]; }), V = [], N = P.length, i, j, k;
@@ -76,105 +94,263 @@ window.RoamStage = (function () {
       });
       var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
     }
-    /* box from faces, every edge chamfered; ch(a, b) returns the chamfer between faces a and b (e.g. 'x+', 'z-') */
+    /* box from faces, every edge chamfered; ch(a, b) gives the chamfer between faces a and b (e.g. 'x+', 'z-') */
     function cbox(x0, x1, y0, y1, z0, z1, ch, extra) {
       var F = { 'x+': [1, 0, 0, x1], 'x-': [-1, 0, 0, -x0], 'y+': [0, 1, 0, y1], 'y-': [0, -1, 0, -y0], 'z+': [0, 0, 1, z1], 'z-': [0, 0, -1, -z0] }, K = Object.keys(F), pl = K.map(function (k) { return F[k]; });
+      if (typeof ch === 'number') { var cv = ch; ch = function () { return cv; }; }
       for (var i = 0; i < 6; i++) for (var j = i + 1; j < 6; j++) { var a = K[i], b = K[j]; if (a[0] === b[0]) continue; var c = ch(a, b); if (c > 0) pl.push([F[a][0] + F[b][0], F[a][1] + F[b][1], F[a][2] + F[b][2], F[a][3] + F[b][3] - c]); }
       return facet(pl.concat(extra || []));
     }
     function has(a, b, s) { return a === s || b === s; }
-    function onFace(mesh, x, y, z, ry, rx) { mesh.position.set(x, y, z); mesh.rotation.set(rx || 0, ry || 0, 0, 'YXZ'); return mesh; }
-
-    /* body: wider and deeper than the head, front and back lean in 12 degrees, black base tucked underneath */
-    var BX = 53, BZ = 60, BY0 = 13, BY1 = 80;
-    var BF = [0, 12, 56.5], BL = Math.hypot(BF[1], BF[2]), bn = [0, BF[1] / BL, BF[2] / BL], bd = bn[1] * BY0 + bn[2] * BZ;
+    function U(q) { var l = Math.hypot(q[0], q[1], q[2]); return [q[0] / l, q[1] / l, q[2] / l, q[3] / l]; }
     function chm(A, B, c) { return [A[0] + B[0], A[1] + B[1], A[2] + B[2], A[3] + B[3] - c]; }
-    function frontAt(y) { return BZ - (y - BY0) * BF[1] / BF[2]; }
-    var FR = [0, bn[1], bn[2], bd], BK = [0, bn[1], -bn[2], bd], XP = [1, 0, 0, BX], XN = [-1, 0, 0, BX], TP = [0, 1, 0, BY1], BT = [0, -1, 0, -BY0];
-    /* lower bevel front and back: 12 tall, 5 deep */
-    var lz = frontAt(BY0 + 12) - (BZ - 5), LF = [0, -lz, 12, -lz * BY0 + 12 * (BZ - 5)], LB = [0, -lz, -12, LF[3]];
-    var BP = [FR, BK, XP, XN, TP, BT, LF, LB, chm(XP, FR, 7), chm(XN, FR, 7), chm(XP, BK, 7), chm(XN, BK, 7), chm(TP, FR, 9), chm(TP, BK, 9), chm(TP, XP, 5), chm(TP, XN, 5), chm(BT, XP, 1), chm(BT, XN, 1)];
-    /* wheel pockets: each side is a frame (two legs, a top band, chamfered corners) around a recess, the wheel sits inside */
-    var XI = 38, WR = 35, WK = BF[1] / BF[2], W0 = WR + 2.5, PT = 2 * WR + 3, PC = 93;
     function neg(q) { return [-q[0], -q[1], -q[2], -q[3]]; }
-    var PF = [0, WK, 1, W0 + WR * WK], PB = [0, WK, -1, W0 + WR * WK];
-    function shellPart(extra) { var m = new THREE.Mesh(facet(BP.concat(extra)), mShell); GR.base.add(m); return m; }
-    var body = shellPart([[1, 0, 0, XI], [-1, 0, 0, XI]]);
-    var chB = function (a, b) { return a[0] === 'x' && b[0] === 'z' ? 9 : (has(a, b, 'y-') ? 2 : 0); };
-    function baseBox(extra) { GR.base.add(new THREE.Mesh(cbox(-BX + 2, BX - 2, 2.5, BY0 + 0.3, -(BZ - 7), BZ - 7, chB, extra), mDark)); }
-    baseBox([[1, 0, 0, XI], [-1, 0, 0, XI]]);
-    [-1, 1].forEach(function (sd) {
-      var SX = [-sd, 0, 0, -XI];
-      shellPart([SX, neg(PF)]); shellPart([SX, neg(PB)]); shellPart([SX, PF, PB, [0, -1, 0, -PT]]);
-      shellPart([SX, PF, PB, [0, 1, 0, PT], [0, -1, -1, -PC]]); shellPart([SX, PF, PB, [0, 1, 0, PT], [0, -1, 1, -PC]]);
-      baseBox([SX, neg(PF)]); baseBox([SX, neg(PB)]);
-      /* dark back wall of the pocket */
-      var zl = function (y) { return W0 + (WR - y) * WK; }, yc = (PC - W0 - WR * WK) / (1 - WK), ps = new THREE.Shape();
-      [[-zl(2.5), 2.5], [zl(2.5), 2.5], [zl(yc), yc], [PC - PT, PT], [PT - PC, PT], [-zl(yc), yc]].forEach(function (p, i) { if (i) ps.lineTo(p[0], p[1]); else ps.moveTo(p[0], p[1]); });
-      var pw = new THREE.Mesh(new THREE.ShapeGeometry(ps), mGap); pw.position.set(sd * (XI + 0.15), 0, 0); pw.rotation.y = sd * Math.PI / 2; GR.base.add(pw);
+    function add(par, geo, mat, x, y, z, rx, ry, rz, inner) { var m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); m.rotation.set(rx || 0, ry || 0, rz || 0); if (inner) m.userData.inner = 1; par.add(m); return m; }
+    function addI(par, geo, mat, x, y, z, rx, ry, rz) { return add(par, geo, mat, x, y, z, rx, ry, rz, true); }
+    function ax(g, axis) { if (axis === 'x') g.rotateZ(-Math.PI / 2); else if (axis === 'z') g.rotateX(Math.PI / 2); return g; }
+    function cylG(r, h, axis, seg, rTop) { return ax(new THREE.CylinderGeometry(rTop == null ? r : rTop, r, h, seg || 40), axis); }
+    function latheG(pts, axis, seg) { return ax(new THREE.LatheGeometry(pts.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), seg || 72), axis); }
+    function discG(r, h, c, axis, seg) { c = c || 0; return latheG([[0, -h / 2], [r - c, -h / 2], [r, -h / 2 + c], [r, h / 2 - c], [r - c, h / 2], [0, h / 2]], axis, seg); }
+    function ringG(r0, r1, h, c, axis, seg) { c = c || 0; return latheG([[r0, -h / 2], [r1 - c, -h / 2], [r1, -h / 2 + c], [r1, h / 2 - c], [r1 - c, h / 2], [r0, h / 2], [r0, -h / 2]], axis, seg); }
+    function plateG(shape, t, bev, seg) { if (!bev) return new THREE.ShapeGeometry(shape, seg || 6); var g = new THREE.ExtrudeGeometry(shape, { depth: t, bevelEnabled: !!bev, bevelThickness: bev || 0, bevelSize: bev || 0, bevelSegments: 2, curveSegments: seg || 14 }); g.translate(0, 0, -t / 2); return g; }
+    function boxG(w, h, d, c) { return c ? cbox(-w / 2, w / 2, -h / 2, h / 2, -d / 2, d / 2, c) : new THREE.BoxGeometry(w, h, d); }
+    function circG(r, seg) { return new THREE.CircleGeometry(r, seg || 18); }
+    /* flat details are made in XY facing +z, then turned onto a face whose outward normal is given */
+    var ORI = { 'z+': [0, 0], 'z-': [0, Math.PI], 'x+': [0, Math.PI / 2], 'x-': [0, -Math.PI / 2], 'y+': [-Math.PI / 2, 0], 'y-': [Math.PI / 2, 0] };
+    function onF(par, geo, mat, face, x, y, z, rz, inner) { var o = ORI[face], m = add(par, geo, mat, x, y, z, 0, 0, 0, inner); m.rotation.set(o[0], o[1], rz || 0, 'YXZ'); return m; }
+
+    /* ---------------- body ---------------- */
+    var A14 = 14 * Math.PI / 180, A8 = 8 * Math.PI / 180, S14 = Math.sin(A14), C14 = Math.cos(A14), S8 = Math.sin(A8), C8 = Math.cos(A8);
+    var BW = 47, BY0 = 15, BY1 = 76;
+    var FR = U([0, S14, C14, S14 * BY0 + C14 * 40]), BK = U([0, S8, -C8, S8 * BY0 + C8 * 52]);
+    var LF = U([0, -3.51, 10, -3.51 * BY0 + 10 * 34]), LB = U([0, -2.157, -6, -2.157 * BY0 + 6 * 49]);
+    var XP = [1, 0, 0, BW], XN = [-1, 0, 0, BW], TP = [0, 1, 0, BY1], BT = [0, -1, 0, -BY0];
+    function frontZ(y) { return 40 - (y - BY0) * Math.tan(A14); }
+    function rearZ(y) { return -52 + (y - BY0) * Math.tan(A8); }
+    var BODY = [FR, BK, LF, LB, XP, XN, TP, BT, chm(TP, FR, 10), chm(TP, BK, 5), chm(TP, XP, 6), chm(TP, XN, 6), chm(XP, FR, 7), chm(XN, FR, 7), chm(XP, BK, 5), chm(XN, BK, 5), chm(XP, LF, 2), chm(XN, LF, 2), chm(BT, XP, 0.8), chm(BT, XN, 0.8), chm(BT, LF, 0.6), chm(BT, LB, 0.6)];
+    /* wheel pockets: the wheel sits in a recess in each side, framed by a rear leg, a front pillar that follows the front face and a top band */
+    var PX = 30, WHL = { r: 27.5, w: 15, x: 39.5, y: 27.5, z: 1.5 }, PTOP = 58.5, PREAR = -30, PCH = 9, POFF = 5;
+    var PFin = [FR[0], FR[1], FR[2], FR[3] - POFF];
+    function shellPiece(planes) { return add(GR.body, facet(planes), mShell); }
+    shellPiece(BODY.concat([[1, 0, 0, PX], [-1, 0, 0, PX]]));
+    function pz(y) { return frontZ(y) - POFF / C14; }
+    function halfLine(y1, z1, y2, z2, yc, zc) { var a = z2 - z1, b = -(y2 - y1), c = a * y1 + b * z1; if (a * yc + b * zc < c) { a = -a; b = -b; c = -c; } return [0, -a, -b, -c]; }
+    [1, -1].forEach(function (s) {
+      var SX = [-s, 0, 0, -PX], INZ = [0, 0, -1, -PREAR], BELOW = [0, 1, 0, PTOP];
+      shellPiece(BODY.concat([SX, [0, 0, 1, PREAR]]));
+      shellPiece(BODY.concat([SX, neg(PFin)]));
+      shellPiece(BODY.concat([SX, INZ, PFin, [0, -1, 0, -PTOP]]));
+      shellPiece(BODY.concat([SX, INZ, PFin, BELOW, halfLine(PTOP - PCH, PREAR, PTOP, PREAR + PCH, PTOP, PREAR)]));
+      shellPiece(BODY.concat([SX, INZ, PFin, BELOW, halfLine(PTOP - PCH, pz(PTOP - PCH), PTOP, pz(PTOP) - PCH, PTOP, pz(PTOP))]));
     });
-    var slope = Math.atan2(bn[1], bn[2]);
-    var bar = onFace(new THREE.Mesh(new THREE.ShapeGeometry(rrS(30, 3.2, 1.6), 12), mGlow), 0, 44, frontAt(44) + 0.25, 0, -slope); GR.base.add(bar);
-    var gc = document.createElement('canvas'); gc.width = 128; gc.height = 32; var gx = gc.getContext('2d'), gg = gx.createRadialGradient(64, 16, 2, 64, 16, 64); gg.addColorStop(0, 'rgba(255,250,246,.16)'); gg.addColorStop(.25, 'rgba(255,236,224,.04)'); gg.addColorStop(1, 'rgba(255,200,170,0)'); gx.fillStyle = gg; gx.fillRect(0, 0, 128, 32);
-    var barGlow = onFace(new THREE.Mesh(new THREE.PlaneGeometry(38, 7), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })), 0, 44, frontAt(44) + 0.4, 0, -slope); GR.base.add(barGlow);
-    // USB-C on the back, low down in a dark pocket
-    var usbY = 33, usbZ = -frontAt(usbY);
-    var pocketS = rrS(46, 15, 5); pocketS.holes.push(rrS(44.4, 13.4, 4.2)); GR.base.add(onFace(new THREE.Mesh(new THREE.ShapeGeometry(pocketS, 12), mGap), 0, usbY, usbZ - 0.2, Math.PI, -slope));
-    GR.base.add(onFace(new THREE.Mesh(new THREE.ShapeGeometry(rrS(9.4, 3.4, 1.7), 10), new THREE.MeshPhysicalMaterial({ color: 0x8a8582, roughness: 0.3, metalness: 0.8 })), 0, usbY, usbZ - 0.35, Math.PI, -slope));
-    GR.base.add(onFace(new THREE.Mesh(new THREE.ShapeGeometry(rrS(7.6, 1.8, 0.9), 10), mGap), 0, usbY, usbZ - 0.45, Math.PI, -slope));
+    /* top cover: a raised plate that carries the neck, its own seam all round */
+    add(GR.body, cbox(-36, 36, BY1 - 0.4, BY1 + 1.3, -32, 10, function (a, b) { return has(a, b, 'y+') ? 1.1 : (has(a, b, 'y-') ? 0 : 3); }), mShell);
+    /* light bar, on the front face */
+    function onFR(geo, mat, x, y, out) { var o = out || 0; return add(GR.body, geo, mat, x, y + o * S14, frontZ(y) + o * C14, -A14, 0, 0); }
+    var barY = 38;
+    onFR(plateG(rrS(32.4, 5.2, 2.6), 0.2), mHole, 0, barY, 0.12);
+    onFR(plateG(rrS(30, 3.2, 1.6), 0.5, 0.2), mGlow, 0, barY, 0.35);
+    var gc = document.createElement('canvas'); gc.width = 256; gc.height = 64; var gx = gc.getContext('2d'), gg = gx.createRadialGradient(128, 32, 4, 128, 32, 120);
+    gg.addColorStop(0, 'rgba(255,248,240,0.55)'); gg.addColorStop(0.35, 'rgba(255,236,220,0.16)'); gg.addColorStop(1, 'rgba(255,230,210,0)'); gx.fillStyle = gg; gx.fillRect(0, 0, 256, 64);
+    var barGlow = onFR(new THREE.PlaneGeometry(48, 12), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), 0, barY, 0.9);
+    barGlow.userData.keep = 1; var bar = barGlow;
+    /* rear: speaker grille, USB-C charge port with its LED, power switch */
+    function onBK(geo, mat, x, y, out, inner) { var o = out || 0.06, z = rearZ(y) - o * C8, m = add(GR.body, geo, mat, x, y + o * S8, z, 0, 0, 0, inner); m.rotation.set(-A8, Math.PI, 0, 'YXZ'); return m; }
+    var spk = { x: 14, y: 61 };
+    for (var gy = -5; gy <= 5; gy++) for (var gxn = -5; gxn <= 5; gxn++) { var hx = gxn * 2.5 + (gy & 1 ? 1.25 : 0), hy = gy * 2.17; if (hx * hx + hy * hy <= 8.2 * 8.2) onBK(circG(0.62, 10), mHole, spk.x + hx, spk.y + hy); }
+    var usb = { x: -18, y: 51.4 };
+    onBK(plateG(rrS(10.6, 4.4, 2.2), 0.2), mHole, usb.x, usb.y, 0.05);
+    onBK(plateG(rrS(8.9, 3.2, 1.6), 0.2), mSteel, usb.x, usb.y, 0.09);
+    onBK(plateG(rrS(7.0, 1.9, 0.9), 0.2), mHole, usb.x, usb.y, 0.13);
+    onBK(plateG(rrS(5.4, 0.7, 0.3), 0.2), mDark, usb.x, usb.y, 0.17);
+    onBK(circG(0.55, 12), mLed, usb.x + 8.6, usb.y);
+    onBK(plateG(rrS(9, 3.6, 1), 0.2), mHole, -18, 29, 0.05);
+    onBK(boxG(3.2, 2.4, 2.2, 0.3), mDark, -19.6, 29, 0.8);
+    /* plinth: the black chassis, set back from the shell, with a shadow gap */
+    var PL0 = 5, PL1 = BY0 - 0.45;
+    function plch(a, b) { return has(a, b, 'y-') ? 1.6 : (has(a, b, 'y+') ? 0.3 : 3); }
+    add(GR.base, cbox(-31.4, 31.4, PL0, PL1, -48.4, 33.5, plch), mDark);
+    [1, -1].forEach(function (s) { add(GR.base, cbox(s > 0 ? 31.4 : -46.2, s > 0 ? 46.2 : -31.4, PL0, PL1, -48.4, PREAR - 0.6, plch), mDark); });
+    /* underside: ball caster sunk into the chassis, two gold dock contacts */
+    var CZ = -40;
+    add(GR.base, discG(7.2, 2.2, 0.6, 'y'), mDark, 0, PL0 - 1.0, CZ);
+    add(GR.base, new THREE.SphereGeometry(4.76, 28, 18), mSteel, 0, 4.76, CZ);
+    [-7, 7].forEach(function (x) { add(GR.base, discG(2.4, 0.5, 0.15, 'y', 24), mGold, x, PL0 - 0.15, -46.2); });
+    /* wheels: rubber tyre with two tread grooves, satin hub, recessed face ring, two index marks */
     var wheels = [];
-    [-1, 1].forEach(function (sd) {
-      var g = new THREE.Group(); g.position.set(sd * (BX + 6 - 9), 0, 0); GR.base.add(g);
-      var piv = new THREE.Group(); piv.position.set(0, WR, 0); g.add(piv); wheels.push(piv);
-      var R = WR, Wd = 18, tp = [new THREE.Vector2(20, -Wd / 2)].concat(arc(R - 3.2, -Wd / 2 + 3.2, 3.2, -Math.PI / 2, 0, 6), arc(R - 3.2, Wd / 2 - 3.2, 3.2, 0, Math.PI / 2, 6), [new THREE.Vector2(20, Wd / 2)]);
-      var ty = new THREE.Mesh(new THREE.LatheGeometry(tp, 72), mRubber); ty.rotation.z = Math.PI / 2; piv.add(ty);
-      var fp = [new THREE.Vector2(0, Wd / 2 + 0.9), new THREE.Vector2(20, Wd / 2 + 0.5), new THREE.Vector2(28, Wd / 2 - 0.2), new THREE.Vector2(30, Wd / 2 - 1.2)];
-      var fo = new THREE.Mesh(new THREE.LatheGeometry(fp, 72), mFace); fo.rotation.z = sd > 0 ? -Math.PI / 2 : Math.PI / 2; piv.add(fo);
-      var fi = new THREE.Mesh(new THREE.CylinderGeometry(29, 29, Wd - 2, 48), mRubber); fi.rotation.z = Math.PI / 2; piv.add(fi);
-      var ring = new THREE.Mesh(new THREE.TorusGeometry(27.8, 0.35, 6, 72), mGap); ring.rotation.y = Math.PI / 2; ring.position.x = sd * (Wd / 2 - 0.15); piv.add(ring);
-      [-1, 1].forEach(function (q) { var tk = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.9, 5), new THREE.MeshBasicMaterial({ color: 0x8c8784 })); tk.position.set(sd * (Wd / 2 + 0.7), 0, q * 21); piv.add(tk); });
-      var hub = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 0.6, 24), mDark); hub.rotation.z = Math.PI / 2; hub.position.x = sd * (Wd / 2 + 0.95); piv.add(hub);
-      var axle = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 4, 12), mDark); axle.rotation.z = Math.PI / 2; axle.position.x = -sd * 7; piv.add(axle);
+    [1, -1].forEach(function (s) {
+      var g = new THREE.Group(); g.position.set(s * WHL.x, WHL.y, WHL.z); g.name = 'wheel'; GR.base.add(g); wheels.push(g);
+      var R0 = WHL.r, HW = WHL.w / 2, tp = [[R0 - 6.2, -HW], [R0 - 2.3, -HW], [R0 - 1.0, -HW + 0.45], [R0 - 0.25, -HW + 1.4], [R0 - 0.02, -HW + 2.8], [R0, -2.9], [R0 - 0.45, -2.6], [R0 - 0.45, -1.9], [R0, -1.6], [R0, 1.6], [R0 - 0.45, 1.9], [R0 - 0.45, 2.6], [R0, 2.9], [R0 - 0.02, HW - 2.8], [R0 - 0.25, HW - 1.4], [R0 - 1.0, HW - 0.45], [R0 - 2.3, HW], [R0 - 6.2, HW]];
+      add(g, latheG(tp, 'x', 84), mRubber);
+      add(g, discG(R0 - 6, WHL.w - 2, 0.6, 'x', 72), mHub);
+      add(g, discG(R0 - 7.5, 0.6, 0.25, 'x', 72), mSatin, s * (HW - 0.8));
+      onF(g, ringG(R0 - 9.1, R0 - 8.6, 0.05, 0, 'z', 72), mHole, s > 0 ? 'x+' : 'x-', s * (HW - 0.48), 0, 0);
+      [0, Math.PI].forEach(function (a) { onF(g, plateG(rrS(3.6, 0.8, 0.4), 0.05), mTick, s > 0 ? 'x+' : 'x-', s * (HW - 0.44), (R0 - 12) * Math.sin(a), (R0 - 12) * Math.cos(a)); });
+      addI(g, cylG(5, 4, 'x', 24), mDark, -s * (HW + 0.5));
     });
-    // neck: black turntable in a dark collar
-    function lathe(pts, m) { return new THREE.Mesh(new THREE.LatheGeometry(pts.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 72), m); }
-    GR.mid.add(lathe([[0, 79.9], [39, 79.9], [39, 80.4], [0, 80.4]], mGap));
-    GR.mid.add(lathe([[0, 80], [36.5, 80], [37, 80.5], [37, 86.6], [36.4, 87.2], [0, 87.2]], mDark));
-    GR.mid.add(lathe([[0, 87], [35.2, 87], [35.2, 89.4], [34.6, 90], [0, 90]], mDark));
-    // head: wide faceted box; big chamfers on the edges that run front to back
-    function pivot(grp) { var hp = new THREE.Group(); hp.name = 'hp'; hp.position.set(0, 90, 0); grp.add(hp); return hp; }
-    var hpS = pivot(GR.shell), hpG = pivot(GR.glass), hpF = pivot(GR.face);
-    var headG = cbox(-50, 50, 0, 75, -46, 46, function (a, b) { var ax = a[0] + b[0]; if (ax === 'xy') return 9; if (has(a, b, 'z+')) return 4; return 9; });
-    var head = new THREE.Mesh(headG, mShell); hpS.add(head);
-    var HY = 37.5, SW = 75, SH = 56; /* CAD: head 80 x 60 mm, window 60 x 45 mm, lit area = 2.8 inch screen (57.6 x 43.2 mm) */
-    hpS.add(onFace(new THREE.Mesh(new THREE.ShapeGeometry(octS(SW + 2.6, SH + 2.6, 8.6)), mGap), 0, HY, 46.04));
-    var vg = new THREE.ExtrudeGeometry(octS(SW, SH, 8), { depth: 0.5, bevelEnabled: true, bevelThickness: 0.45, bevelSize: 0.45, bevelSegments: 2 });
-    var uv = vg.attributes.uv, vp = vg.attributes.position; for (var i = 0; i < uv.count; i++) uv.setXY(i, 0.5 + vp.getX(i) / 72, 0.5 + vp.getY(i) / 54);
-    var vis = new THREE.Mesh(vg, [mVisor, mFace]); vis.position.set(0, HY, 46.1 + 0.45); hpG.add(vis);
-    // side action button with its light line (robot's right side), mic slots on the left, vents at the back
-    var btn = new THREE.Mesh(new THREE.ExtrudeGeometry(rrS(20, 20, 3.4), { depth: 1.4, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.6, bevelSegments: 2 }), mDark);
-    btn.rotation.y = -Math.PI / 2; btn.position.set(-50.6, 40, 4); hpF.add(btn);
-    var led = new THREE.Mesh(new THREE.ShapeGeometry(rrS(9, 1.3, 0.65), 8), mGlow); led.rotation.y = -Math.PI / 2; led.position.set(-52.7, 36.5, 4); hpF.add(led);
-    [0, 1, 2].forEach(function (q) { var s = new THREE.Mesh(new THREE.ShapeGeometry(rrS(1.4, 7, 0.7), 6), mGap); s.rotation.y = Math.PI / 2; s.position.set(50.04, 41, 32 + q * 3.4); hpF.add(s); });
-    [0, 1, 2, 3, 4].forEach(function (q) { var s = new THREE.Mesh(new THREE.ShapeGeometry(rrS(38, 2.6, 1.3), 8), mGap); s.rotation.y = Math.PI; s.position.set(0, 47 - q * 5, -46.04); hpS.add(s); });
-    root.position.y = -53; Object.keys(GR).forEach(function (k) { GR[k].scale.setScalar(0.6); });
-    var HP = [hpS, hpG, hpF];
-    function outside(g) {
-      g.mid.visible = false; g.face.visible = false;
-      ['base', 'shell'].forEach(function (k) { g[k].children.forEach(function (c, i) { if (i === 0) return; var keep = false; c.traverse(function (o) { if (o.isGroup && o !== c && o.children.length > 6) keep = true; }); c.visible = keep; }); });
+    /* ---------------- neck: collar in the top cover, turntable that turns with the head ---------------- */
+    var NZ = -10, TT0 = BY1 + 1.3, HY0 = TT0 + 2.7 + 8.2 + 1.0, PIVY = HY0 + 24;
+    add(GR.mid, ringG(24, 31.6, 2.6, 0.4, 'y', 96), mDark, 0, TT0 + 1.3, NZ);
+    var tt = new THREE.Group(); tt.name = 'tt'; tt.position.set(0, 0, NZ); GR.mid.add(tt);
+    add(tt, discG(31.2, 8.2, 0.9, 'y', 96), mSatin, 0, TT0 + 2.7 + 4.1, 0);
+    add(tt, ringG(30.95, 31.22, 0.5, 0, 'y', 96), mGap, 0, TT0 + 2.7 + 4.6, 0);
+    add(tt, discG(29.6, 0.3, 0, 'y', 72), mDark, 0, TT0 + 2.7 + 8.2 + 0.1, 0);
+        [1, -1].forEach(function (s) { addI(tt, cbox(s * 30 - 1.5, s * 30 + 1.5, TT0 + 10, PIVY + 7.5, -7, 7, 0.6), mPLA); addI(tt, cylG(7, 3, 'x', 32), mPLA, s * 30, PIVY, 0); });
+    addI(tt, cylG(4, TT0 + 2.6 - 66.3, 'y', 32), mPLA, 0, (TT0 + 2.6 + 66.3) / 2, 0);
+    addI(GR.mid, ringG(4, 11, 7, 0.4, 'y', 48), mSteel, 0, BY1 - 5.7, NZ);
+    addI(GR.mid, ringG(5.2, 9.8, 7.06, 0, 'y', 48), mDark, 0, BY1 - 5.7, NZ);
+    addI(tt, discG(9.5, 3, 0.5, 'y', 40), mPLA, 0, 64.8, 0);
+
+    /* ---------------- head ---------------- */
+    var HX = 42, HY1 = HY0 + 74, HZF = 27, HZB = -47, HC = (HY0 + HY1) / 2, ZS = 17.5;
+    var PIV = new THREE.Vector3(0, PIVY, NZ);
+    function pivot(grp) { var hp = new THREE.Group(); hp.name = 'hp'; hp.position.copy(PIV); grp.add(hp); var o = new THREE.Group(); o.position.set(-PIV.x, -PIV.y, -PIV.z); hp.add(o); hp.off = o; return hp; }
+    var hpS = pivot(GR.shell), hpG = pivot(GR.glass), hpF = pivot(GR.face), HS = hpS.off, HG = hpG.off, HF = hpF.off;
+    function hch(zp, zm) { return function (a, b) { var k = a[0] + b[0]; if (k === 'xy') return 10; return has(a, b, 'z+') ? zp : zm; }; }
+    add(HS, cbox(-HX, HX, HY0, HY1, ZS + 0.25, HZF, hch(2.5, 0.35)), mShell);
+    add(HS, cbox(-HX, HX, HY0, HY1, HZB, ZS - 0.25, hch(0.35, 4)), mShell);
+    add(HS, cbox(-HX + 0.9, HX - 0.9, HY0 + 0.9, HY1 - 0.9, ZS - 0.7, ZS + 0.7, function (a, b) { return a[0] + b[0] === 'xy' ? 9.6 : 0; }), mGap);
+    /* black glass: dead-front cover over the LCD and the camera; eyes come through the lit area */
+    add(HG, plateG(octS(75.8, 65.8, 9.7), 0.3), mHole, 0, HC, HZF + 0.06);
+    var vg = new THREE.ExtrudeGeometry(octS(74, 64, 9), { depth: 0.9, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.35, bevelSegments: 3, curveSegments: 4 });
+    var DCY = -3.5, uv = vg.attributes.uv, vp = vg.attributes.position; for (var i = 0; i < uv.count; i++) uv.setXY(i, 0.5 + vp.getX(i) / 57.6, 0.5 + (vp.getY(i) - DCY) / 43.2);
+    var vis = new THREE.Mesh(vg, [mVisor, mFace]); vis.position.set(0, HC, HZF - 0.25); vis.userData.keep = 1; HG.add(vis);
+    var GZ = HZF + 1.0 + 0.04;
+    add(HG, ringG(1.5, 2.25, 0.02, 0, 'z', 40), mLensRing, 0, HC + 27, GZ);
+    add(HG, circG(1.45, 32), mLens, 0, HC + 27, GZ + 0.005);
+    add(HG, circG(0.42, 14), mLed, 4.2, HC + 27, GZ);
+    /* side button with its light line, mic holes, magnetic pogo pad on top, VIX and vents on the back */
+    var BTY = HC + 4, BTZ = -2;
+    onF(HF, plateG(rrS(17, 17, 3.9), 0.2), mHole, 'x-', -HX - 0.05, BTY, BTZ);
+    onF(HF, plateG(rrS(15, 15, 3.3), 1.7, 0.55), mSatin, 'x-', -HX - 1.2, BTY, BTZ);
+    onF(HF, plateG(rrS(7.2, 1.05, 0.52), 0.12), mGlow, 'x-', -HX - 2.68, BTY - 4.7, BTZ);
+    [-2.6, 0, 2.6].forEach(function (d) { onF(HF, circG(0.62, 12), mHole, 'x+', HX + 0.05, BTY + d, BTZ); });
+    [-1.3, 1.3].forEach(function (d) { onF(HF, circG(0.62, 12), mHole, 'x-', -HX - 0.05, HC - 12.5 + d, BTZ); });
+    onF(HS, plateG(rrS(35.6, 15.6, 3.8), 0.2), mHole, 'y+', 0, HY1 + 0.05, NZ);
+    onF(HS, plateG(rrS(34, 14, 3), 0.3, 0.12), mSatin, 'y+', 0, HY1 + 0.2, NZ);
+    onF(HS, circG(1.7, 20), mHole, 'y+', 0, HY1 + 0.99, NZ + 7.05);
+    [-5.25, -1.75, 1.75, 5.25].forEach(function (x) { add(HS, discG(0.95, 0.7, 0.2, 'y', 20), mGold, x, HY1 + 0.95, NZ); });
+    [-12.4, 12.4].forEach(function (x) { onF(HS, circG(3, 28), mMag, 'y+', x, HY1 + 0.99, NZ); });
+    function letter(bars, x0) { bars.forEach(function (b) { onF(HS, plateG(rrS(1.05, b[2], 0.5), 0.12), mHole, 'z-', x0 + b[0], HC + 15.5 + b[1], HZB - 0.05, b[3]); }); }
+    letter([[1.25, 0, 7.4, 0.33], [-1.25, 0, 7.4, -0.33]], 6.2);
+    letter([[0, 0, 7.0, 0]], 0);
+    letter([[0, 0, 7.8, 0.55], [0, 0, 7.8, -0.55]], -6);
+    for (var vi = 0; vi < 5; vi++) onF(HS, plateG(rrS(28, 1.3, 0.65), 0.12), mHole, 'z-', 0, HY0 + 12.5 + vi * 2.7, HZB - 0.05);
+
+    /* ---------------- inside the head ---------------- */
+    var DC = HC + DCY, DZ = HZF - 1.1;
+    addI(HF, boxG(73.06, 50.54, 1.1), mFace, 0, DC, DZ - 0.55);
+    addI(HF, boxG(70.2, 48.6, 2.7), mLcd, 0, DC, DZ - 2.45);
+    addI(HF, boxG(73.06, 50.54, 1.6), mPcbBlue, 0, DC, DZ - 4.6);
+    addI(HF, boxG(9.2, 4.2, 3), mWhite, 26, DC - 18, DZ - 6.9);
+    var EB = { y: HC + 1, z: DZ - 9.2 };
+    addI(HF, boxG(63.5, 25.4, 1.6), mPcbB, 0, EB.y, EB.z);
+    addI(HF, boxG(18, 25.5, 3.1), mSteel, -14, EB.y, EB.z + 2.35);
+    addI(HF, boxG(18, 6.4, 0.9), mPcbB, -14, EB.y + 9.5, EB.z + 4.3);
+    addI(HF, boxG(9, 3.3, 7.4), mSteel, 31.5, EB.y, EB.z + 0.9);
+    for (var pi2 = 0; pi2 < 20; pi2++) [-1, 1].forEach(function (s) { var px = -24.13 + pi2 * 2.54; addI(HF, boxG(2.5, 2.5, 2.5), mDark, px, EB.y + s * 11.43, EB.z - 2.05); addI(HF, boxG(0.64, 0.64, 8.5), mGold, px, EB.y + s * 11.43, EB.z - 4.4); });
+    addI(HF, boxG(8.5, 8.5, 1), mPcbB, 0, HC + 27, HZF - 6.8);
+    addI(HF, cylG(3.3, 4.6, 'z', 28), mDark, 0, HC + 27, HZF - 3.95);
+    addI(HF, boxG(8, 10, 0.3), mBrass, 0, HC + 21, HZF - 7.6);
+    /* tilt servo: shaft on the left arm, body towards the back */
+    function servo(par, place) {
+      var g = new THREE.Group(); par.add(g); place(g);
+      addI(g, boxG(22.8, 22.5, 12.2, 0.6), mServo, 0, 11.25, 0);
+      addI(g, boxG(32.2, 2.5, 12.2, 0.4), mServo, 0, 16.85, 0);
+      addI(g, cylG(5.9, 3, 'y', 32), mServo, -5.5, 24, 0);
+      addI(g, cylG(2.6, 3, 'y', 20), mServo, 0.4, 24, 0);
+      addI(g, cylG(2.4, 3, 'y', 18), mWhite, -5.5, 27, 0);
+      addI(g, discG(9, 1.8, 0.4, 'y', 32), mHorn, -5.5, 29.4, 0);
+      addI(g, boxG(14, 9, 0.2), mLabel, 0.8, 9, 6.2);
+      return g;
     }
+    servo(HF, function (g) { g.position.set(1.8, PIV.y + 5.5, PIV.z); g.rotation.set(0, 0, Math.PI / 2); });
+    addI(HF, cylG(4, 6.5, 'x', 24), mPLA, 36.4, PIV.y, PIV.z);
+    addI(HF, boxG(1.6, 14, 14), mPcbPur, 38.6, BTY, BTZ); addI(HF, boxG(1.6, 14, 14), mPcbPur, -38.6, HC - 12.5, BTZ);
+    addI(HF, boxG(3.5, 6, 6), mDark, -HX + 3.9, BTY, BTZ);
+    addI(HF, boxG(30, 1.2, 12), mPcbGrn, 0, HY1 - 3.6, NZ);
+    [-12.4, 12.4].forEach(function (x) { addI(HF, cylG(3, 2, 'y', 24), mNickel, x, HY1 - 2.1, NZ); });
+
+    /* ---------------- inside the body ---------------- */
+    /* chassis tub: floor 5 to 7.4, the caster sits in a pocket so the chassis underside there is 10.16 up */
+    var FL = 7.4;
+    [1, -1].forEach(function (s) {
+      addI(GR.base, boxG(9, 10, 12), mSteel, s * 23.3, WHL.y, WHL.z);
+      addI(GR.base, cylG(6, 15, 'x', 32), mCan, s * 11.3, WHL.y, WHL.z);
+      addI(GR.base, boxG(2, 10, 12), mDark, s * 2.8, WHL.y, WHL.z);
+      [-2.6, 2.6].forEach(function (d) { addI(GR.base, boxG(0.4, 3, 1.4), mBrass, s * 1.6, WHL.y + d, WHL.z); });
+      addI(GR.base, cylG(1.5, 11, 'x', 16), mSteel, s * 33.3, WHL.y, WHL.z);
+      addI(GR.base, cylG(2, 0.8, 'x', 16), mBrass, s * 28.2, WHL.y, WHL.z);
+      [-4.5, 4.5].forEach(function (d) { addI(GR.base, cylG(0.8, 4, 'x', 10), mSteel, s * 28.6, WHL.y, WHL.z + d); });
+    });
+    /* flat 1500 mAh LiPo (803450) on the floor, running under the motors */
+    addI(GR.base, cbox(-17, 17, FL, FL + 8, -32, 18, 1.2), mLabel);
+    addI(GR.base, boxG(10, 1.6, 4), mPcbGrn, 0, FL + 4, 19.6);
+    /* mid deck: carries the pan servo by its tabs and the boards; four posts to the floor */
+    var DK0 = 46.6, DK1 = 48.6;
+    addI(GR.base, cbox(-26.6, 26.6, DK0, DK1, -33, -27.6, 0.4), mPLA);
+    addI(GR.base, cbox(-26.6, 26.6, DK0, DK1, -3.9, 30, 0.4), mPLA);
+    [-1, 1].forEach(function (s) { addI(GR.base, cbox(s > 0 ? 6.3 : -26.6, s > 0 ? 26.6 : -6.3, DK0, DK1, -27.6, -4.3, 0.4), mPLA); });
+    [-1, 1].forEach(function (s) { addI(GR.base, cbox(s > 0 ? 6.3 : -26.6, s > 0 ? 26.6 : -9, DK0, DK1, -45.5, -33, 0.4), mPLA); });
+    [[-25, -31], [25, -31], [-25, 28], [25, 28]].forEach(function (p) { addI(GR.base, cylG(1.8, DK0 - FL, 'y', 16), mPLA, p[0], (FL + DK0) / 2, p[1]); });
+    /* pan servo hangs from the deck, long side front to back, shaft on the turntable axis */
+    servo(GR.base, function (g) { g.position.set(0, DK1 - 15.6, NZ - 5.5); g.rotation.set(0, Math.PI / 2, 0); });
+    /* charger on the rear tongue, USB-C through the back */
+    addI(GR.base, boxG(17.3, 1.2, 28), mPcbBlue, usb.x, DK1 + 0.6, -31.5);
+    addI(GR.base, boxG(8.9, 3.2, 7.4), mSteel, usb.x, usb.y, -43.2);
+    addI(GR.base, boxG(8.6, 3.5, 3.6), mDark, -18, 29, rearZ(29) + 4);
+    /* front boards on the deck: motor driver and body controller */
+    addI(GR.base, boxG(18.5, 1.2, 16.5), mPcbRed, -13, DK1 + 0.6, 18);
+    addI(GR.base, boxG(5, 1, 5), mDark, -13, DK1 + 1.6, 18);
+    addI(GR.base, boxG(17.8, 1, 21), mPcbBlue, 13, DK1 + 0.5, 18);
+    addI(GR.base, boxG(12.5, 2.4, 10.4), mSteel, 13, DK1 + 2.2, 17);
+    addI(GR.base, boxG(9, 3.2, 7.4), mSteel, 13, DK1 + 2.6, 28.2);
+    /* light bar LEDs behind the front face */
+    addI(GR.base, boxG(30, 4, 1.2), mPcbB, 0, barY, frontZ(barY) - 3.4);
+    /* speaker on the rear wall behind its grille, amplifier on the right wall */
+    var sg = new THREE.Group(); sg.position.set(spk.x, spk.y, rearZ(spk.y) + 4.3); sg.rotation.set(-A8, 0, 0); GR.base.add(sg);
+    addI(sg, discG(10, 4, 0.5, 'z', 40), mDark); addI(sg, ringG(7, 9.7, 4.2, 0, 'z', 40), mNickel);
+    addI(GR.base, boxG(19.4, 1.2, 17.6), mPcbPur, 16.5, DK1 + 0.6, -37.5);
+    /* ball caster housing and its mounting ears */
+    addI(GR.base, boxG(21, 1.6, 7), mDark, 0, 9.4, CZ);
+    /* merge each group by material so the detail costs few draw calls */
+    function merge(group) {
+      var buckets = {};
+      group.children.slice().forEach(function (m) {
+        if (!m.isMesh || m.userData.keep || Array.isArray(m.material)) return;
+        m.updateMatrix(); var g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone(); g.applyMatrix4(m.matrix);
+        if (!g.attributes.normal) g.computeVertexNormals();
+        var k = m.material.uuid + (m.userData.inner ? 'i' : 'o'); (buckets[k] = buckets[k] || { mat: m.material, inner: m.userData.inner, list: [] }).list.push(g); group.remove(m);
+      });
+      Object.keys(buckets).forEach(function (k) {
+        var b = buckets[k], n = 0, o = 0; b.list.forEach(function (g) { n += g.attributes.position.count; });
+        var pos = new Float32Array(n * 3), nor = new Float32Array(n * 3);
+        b.list.forEach(function (g) { pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count; });
+        var mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); mg.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+        var mesh = new THREE.Mesh(mg, b.mat); if (b.inner) mesh.userData.inner = 1; group.add(mesh);
+      });
+      group.children.forEach(function (c) { if (c.isGroup) merge(c); });
+    }
+    KEYS.forEach(function (k) { merge(GR[k]); });
+
+    var G_SCALE = 99 / HY1;
+    root.position.y = -53; KEYS.forEach(function (k) { GR[k].scale.setScalar(G_SCALE); });
+    var HP = [hpS, hpG, hpF];
     var sc = document.createElement('canvas'); sc.width = sc.height = 128; var sx = sc.getContext('2d'), sgr = sx.createRadialGradient(64, 64, 4, 64, 64, 64);
     sgr.addColorStop(0, 'rgba(0,0,0,0.75)'); sgr.addColorStop(0.45, 'rgba(0,0,0,0.42)'); sgr.addColorStop(1, 'rgba(0,0,0,0)'); sx.fillStyle = sgr; sx.fillRect(0, 0, 128, 128);
     var shadow = new THREE.Mesh(new THREE.PlaneGeometry(190, 170), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false, opacity: 0.9 }));
     shadow.rotation.x = -Math.PI / 2; shadow.renderOrder = 2; scene.add(shadow);
-    var mirror = null, mirGR = null, mirWheels = [];
+    var mirror = null, mirGR = null, mirWheels = [], mirTT = null;
     if (opts.mirror !== false) {
-      mirror = root.clone(true); mirror.traverse(function (o) { if (o.isMesh) { var fade = function (m0) { var m = m0.clone(); m.transparent = true; m.opacity = 0.22; m.depthWrite = false; m.side = THREE.DoubleSide; if (m.emissiveIntensity) m.emissiveIntensity *= 0.7; return m; }; o.material = Array.isArray(o.material) ? o.material.map(fade) : fade(o.material); o.renderOrder = -1; } });
+      mirror = root.clone(true);
+      mirror.traverse(function (o) { if (o.isMesh) { if (o.userData.inner) { o.visible = false; return; } var fade = function (m0) { var m = m0.clone(); m.transparent = true; m.opacity = 0.22; m.depthWrite = false; m.side = THREE.DoubleSide; if (m.emissiveIntensity) m.emissiveIntensity *= 0.7; return m; }; o.material = Array.isArray(o.material) ? o.material.map(fade) : fade(o.material); o.renderOrder = -1; } });
       mirror.scale.y = -1; scene.add(mirror);
-      mirGR = {}; ['base', 'mid', 'face', 'shell', 'glass'].forEach(function (k, i) { mirGR[k] = mirror.children[i]; });
-      outside(mirGR);
-      var wi = 0; mirror.traverse(function (o) { if (o.isGroup && o.parent && o.parent.parent && o.parent.parent.parent === mirror && o.children.length > 6 && wi < 2) { mirWheels.push(o); wi++; } });
+      mirGR = {}; KEYS.forEach(function (k, i) { mirGR[k] = mirror.children[i]; });
+      mirror.traverse(function (o) { if (o.name === 'wheel') mirWheels.push(o); if (o.name === 'tt') mirTT = o; });
     }
+    /* internals show only in the exploded view */
+    var inner = []; root.traverse(function (o) { if (o.isMesh && o.userData.inner) inner.push(o); });
+    var EXP = { body: [0, 66, 0], mid: [0, 104, 0], face: [0, 168, 26], shell: [0, 236, 0], glass: [0, 182, 128] };
 
     // face: the shared engine in js/face.js, eye animations plus full-screen colour scenes
     var look = { x: 0, y: 0, tx: 0, ty: 0 }, MOOD = { m: 'calm', t: 0 };
@@ -209,7 +385,7 @@ window.RoamStage = (function () {
     }
 
     var api0 = { setColor: function (n) { if (PAL[n]) { mShell.color.setHex(PAL[n]); mShell.color.convertSRGBToLinear(); } } };
-    var api = { setColor: api0.setColor, setMood: function (m) { MOOD.m = m; MOOD.t = 0; MOOD.it = null; }, play: function (n) { var it = typeof n === 'number' ? (FACE && FACE.list[n]) : pick(n); if (it) { G = null; MOOD.it = it; MOOD.m = it.n; MOOD.k = (MOOD.k || 0) + 1; } return it; }, gesture: function (n) { var it = pick(GEST[n] || n); if (it) G = { it: it, t: 0, d: Math.max(1.6, Math.min(8, it.d)) }; }, talk: function () { }, gesturing: function () { return !!G; }, mood: function () { return MOOD.m; }, playing: function () { return G ? G.it.n : (cur && cur.it ? cur.it.n : ''); }, faces: FACE ? FACE.list : [], scene: scene, camera: camera, root: root, GR: GR, look: look, wheels: wheels, explode: 0, renderer: renderer, visible: true, t: 0 };
+    var api = { setColor: api0.setColor, setMood: function (m) { MOOD.m = m; MOOD.t = 0; MOOD.it = null; }, play: function (n) { var it = typeof n === 'number' ? (FACE && FACE.list[n]) : pick(n); if (it) { G = null; MOOD.it = it; MOOD.m = it.n; MOOD.k = (MOOD.k || 0) + 1; } return it; }, gesture: function (n) { var it = pick(GEST[n] || n); if (it) G = { it: it, t: 0, d: Math.max(1.6, Math.min(8, it.d)) }; }, talk: function () { }, gesturing: function () { return !!G; }, mood: function () { return MOOD.m; }, playing: function () { return G ? G.it.n : (cur && cur.it ? cur.it.n : ''); }, faces: FACE ? FACE.list : [], scene: scene, camera: camera, root: root, GR: GR, look: look, wheels: wheels, explode: 0, inside: true, renderer: renderer, visible: true, t: 0 };
     function resize() {
       var w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
@@ -221,10 +397,12 @@ window.RoamStage = (function () {
       if (!api.visible) { last = now; return; }
       var dt = Math.min(0.05, (now - last) / 1000); last = now; api.t += dt;
       var e = api.explode;
-      GR.shell.position.y = 190 * e; GR.glass.position.set(0, 150 * e, 120 * e); GR.face.position.set(0, 108 * e, 64 * e); GR.mid.position.y = 54 * e;
+      Object.keys(EXP).forEach(function (k) { var v = EXP[k]; GR[k].position.set(v[0] * G_SCALE * e, v[1] * G_SCALE * e, v[2] * G_SCALE * e); });
+      var showIn = e > 0.002; if (showIn !== api.inside) { api.inside = showIn; inner.forEach(function (o) { o.visible = showIn; }); }
       if (api.update) api.update(dt, api.t);
       var yawT = (api.headYaw != null ? api.headYaw : look.x * 0.45), pitT = (api.headTilt != null ? api.headTilt : -look.y * 0.22);
       HP.forEach(function (h) { h.rotation.y += (yawT - h.rotation.y) * 0.08; h.rotation.x += (pitT - h.rotation.x) * 0.08; });
+      tt.rotation.y = HP[0].rotation.y; if (mirTT) mirTT.rotation.y = tt.rotation.y;
       if (mirror) mirror.traverse(function (o) { if (o.name === 'hp') { o.rotation.y = HP[0].rotation.y; o.rotation.x = HP[0].rotation.x; } });
       var lift = Math.max(0, root.position.y + 53); shadow.position.set(root.position.x, -52.8, root.position.z); shadow.material.opacity = 0.9 * Math.max(0.15, 1 - lift / 70); shadow.scale.setScalar(1 + lift / 160);
       if (mirror) {
@@ -242,10 +420,10 @@ window.RoamStage = (function () {
     api.exportGLB = function (cb) {
       if (!THREE.GLTFExporter) return cb(null);
       if (FACE) { FACE.draw(pick('Calm breathing') || FACE.list[0], 0, 0, 0); var c3 = eye.getContext('2d'); c3.setTransform(1, 0, 0, 1, 0, 0); c3.strokeStyle = '#000'; c3.lineWidth = 6; c3.strokeRect(0, 0, eye.width, eye.height); eyeTex.needsUpdate = true; }
-      var c = root.clone(true), g = {}; ['base', 'mid', 'face', 'shell', 'glass'].forEach(function (k, i) { g[k] = c.children[i]; g[k].position.set(0, 0, 0); });
-      c.traverse(function (o) { if (o.isMesh && o.material && o.material.blending === THREE.AdditiveBlending) o.visible = false; }); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0);
+      var c = root.clone(true), g = {}; KEYS.forEach(function (k, i) { g[k] = c.children[i]; g[k].position.set(0, 0, 0); });
+      c.traverse(function (o) { if (o.isMesh && ((o.material && o.material.blending === THREE.AdditiveBlending) || o.userData.inner)) o.visible = false; }); c.position.set(0, 0, 0); c.rotation.set(0, 0, 0);
       var dead = []; c.traverse(function (o) { if (!o.visible) dead.push(o); }); dead.forEach(function (o) { if (o.parent) o.parent.remove(o); });
-      var w = new THREE.Group(); c.scale.setScalar(1 / 750); /* head 80 mm wide, as in the CAD */ w.add(c); w.updateMatrixWorld(true);
+      var w = new THREE.Group(); c.scale.setScalar(0.001 / G_SCALE); /* real size: head 84 mm wide */ w.add(c); w.updateMatrixWorld(true);
       var bb = new THREE.Box3().setFromObject(c); c.position.y = -bb.min.y;
       try {
         new THREE.GLTFExporter().parse(w, function (r) { cb(new Blob([r], { type: 'model/gltf-binary' })); }, { binary: true });
