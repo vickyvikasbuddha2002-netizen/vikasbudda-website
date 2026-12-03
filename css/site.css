@@ -498,6 +498,12 @@ html.eyes input,html.eyes textarea{cursor:text!important}
 
 /* face library under the play arena */
 .arena .zoom{position:absolute;right:16px;top:62px;z-index:4}
+.arena .xbtn{position:absolute;right:16px;top:108px;z-index:4}
+.stage .xbtn{position:absolute;left:calc(50% + 170px);top:50%;z-index:6}
+@media (max-width:700px){.stage .xbtn{left:auto;right:14px;top:26px}}
+.stage .bubble{transition:opacity .3s}.stage.xon .bubble{opacity:0}
+.xbtn[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.xbtn:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 .arena .zoom[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
 .facelib{margin-top:14px}
 .fl-count{margin:0 0 10px;font-size:14px;color:var(--mute)}

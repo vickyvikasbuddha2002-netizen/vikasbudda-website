@@ -129,19 +129,23 @@ window.RoamStage = (function () {
     function rearZ(y) { return -52 + (y - BY0) * Math.tan(A8); }
     var BODY = [FR, BK, LF, LB, XP, XN, TP, BT, chm(TP, FR, 10), chm(TP, BK, 5), chm(TP, XP, 6), chm(TP, XN, 6), chm(XP, FR, 7), chm(XN, FR, 7), chm(XP, BK, 5), chm(XN, BK, 5), chm(XP, LF, 2), chm(XN, LF, 2), chm(BT, XP, 0.8), chm(BT, XN, 0.8), chm(BT, LF, 0.6), chm(BT, LB, 0.6)];
     /* wheel pockets: the wheel sits in a recess in each side, framed by a rear leg, a front pillar that follows the front face and a top band */
-    var PX = 30, WHL = { r: 27.5, w: 15, x: 39.5, y: 27.5, z: 1.5 }, PTOP = 58.5, PREAR = -30, PCH = 9, POFF = 5;
-    var PFin = [FR[0], FR[1], FR[2], FR[3] - POFF];
+    /* the wheel sits in the middle of the side face; the pocket edges run parallel to the front and rear faces,
+       with the same 6.45 mm margin to each corner chamfer; the top corners are cut so the opening
+       follows the tyre with a 3 mm gap all round */
+    var PX = 30, WHL = { r: 27.5, w: 15, x: 39.5, y: 27.5, z: -8 }, PTOP = 58, PCHF = 13, PCHR = 15, PM = 6.45;
+    var PFin = [FR[0], FR[1], FR[2], FR[3] - (7 + PM) * C14], PBin = [BK[0], BK[1], BK[2], BK[3] - (5 + PM) * C8];
     function shellPiece(planes) { return add(GR.body, facet(planes), mShell); }
     shellPiece(BODY.concat([[1, 0, 0, PX], [-1, 0, 0, PX]]));
-    function pz(y) { return frontZ(y) - POFF / C14; }
+    function pz(y) { return frontZ(y) - 7 - PM; }
+    function pr(y) { return rearZ(y) + 5 + PM; }
     function halfLine(y1, z1, y2, z2, yc, zc) { var a = z2 - z1, b = -(y2 - y1), c = a * y1 + b * z1; if (a * yc + b * zc < c) { a = -a; b = -b; c = -c; } return [0, -a, -b, -c]; }
     [1, -1].forEach(function (s) {
-      var SX = [-s, 0, 0, -PX], INZ = [0, 0, -1, -PREAR], BELOW = [0, 1, 0, PTOP];
-      shellPiece(BODY.concat([SX, [0, 0, 1, PREAR]]));
+      var SX = [-s, 0, 0, -PX], BELOW = [0, 1, 0, PTOP];
+      shellPiece(BODY.concat([SX, neg(PBin)]));
       shellPiece(BODY.concat([SX, neg(PFin)]));
-      shellPiece(BODY.concat([SX, INZ, PFin, [0, -1, 0, -PTOP]]));
-      shellPiece(BODY.concat([SX, INZ, PFin, BELOW, halfLine(PTOP - PCH, PREAR, PTOP, PREAR + PCH, PTOP, PREAR)]));
-      shellPiece(BODY.concat([SX, INZ, PFin, BELOW, halfLine(PTOP - PCH, pz(PTOP - PCH), PTOP, pz(PTOP) - PCH, PTOP, pz(PTOP))]));
+      shellPiece(BODY.concat([SX, PBin, PFin, [0, -1, 0, -PTOP]]));
+      shellPiece(BODY.concat([SX, PBin, PFin, BELOW, halfLine(PTOP - PCHR, pr(PTOP - PCHR), PTOP, pr(PTOP) + PCHR, PTOP, pr(PTOP))]));
+      shellPiece(BODY.concat([SX, PBin, PFin, BELOW, halfLine(PTOP - PCHF, pz(PTOP - PCHF), PTOP, pz(PTOP) - PCHF, PTOP, pz(PTOP))]));
     });
     /* top cover: a raised plate that carries the neck, its own seam all round */
     add(GR.body, cbox(-36, 36, BY1 - 0.4, BY1 + 1.3, -32, 10, function (a, b) { return has(a, b, 'y+') ? 1.1 : (has(a, b, 'y-') ? 0 : 3); }), mShell);
@@ -156,7 +160,7 @@ window.RoamStage = (function () {
     barGlow.userData.keep = 1; var bar = barGlow;
     /* rear: speaker grille, USB-C charge port with its LED, power switch */
     function onBK(geo, mat, x, y, out, inner) { var o = out || 0.06, z = rearZ(y) - o * C8, m = add(GR.body, geo, mat, x, y + o * S8, z, 0, 0, 0, inner); m.rotation.set(-A8, Math.PI, 0, 'YXZ'); return m; }
-    var spk = { x: 14, y: 61 };
+    var spk = { x: 14, y: 59.5 };
     for (var gy = -5; gy <= 5; gy++) for (var gxn = -5; gxn <= 5; gxn++) { var hx = gxn * 2.5 + (gy & 1 ? 1.25 : 0), hy = gy * 2.17; if (hx * hx + hy * hy <= 8.2 * 8.2) onBK(circG(0.62, 10), mHole, spk.x + hx, spk.y + hy); }
     var usb = { x: -18, y: 51.4 };
     onBK(plateG(rrS(10.6, 4.4, 2.2), 0.2), mHole, usb.x, usb.y, 0.05);
@@ -170,12 +174,16 @@ window.RoamStage = (function () {
     var PL0 = 5, PL1 = BY0 - 0.45;
     function plch(a, b) { return has(a, b, 'y-') ? 1.6 : (has(a, b, 'y+') ? 0.3 : 3); }
     add(GR.base, cbox(-31.4, 31.4, PL0, PL1, -48.4, 33.5, plch), mDark);
-    [1, -1].forEach(function (s) { add(GR.base, cbox(s > 0 ? 31.4 : -46.2, s > 0 ? 46.2 : -31.4, PL0, PL1, -48.4, PREAR - 0.6, plch), mDark); });
+    [1, -1].forEach(function (s) { add(GR.base, cbox(s > 0 ? 31.4 : -46.2, s > 0 ? 46.2 : -31.4, PL0, PL1, -48.4, -39, plch), mDark); });
     /* underside: ball caster sunk into the chassis, two gold dock contacts */
     var CZ = -40;
     add(GR.base, discG(7.2, 2.2, 0.6, 'y'), mDark, 0, PL0 - 1.0, CZ);
     add(GR.base, new THREE.SphereGeometry(4.76, 28, 18), mSteel, 0, 4.76, CZ);
-    [-7, 7].forEach(function (x) { add(GR.base, discG(2.4, 0.5, 0.15, 'y', 24), mGold, x, PL0 - 0.15, -46.2); });
+    /* front caster, 0.5 mm higher: it only touches when VIX brakes or tips forward */
+    var CZF = 24;
+    add(GR.base, discG(7.2, 2.2, 0.6, 'y'), mDark, 0, PL0 - 0.5, CZF);
+    add(GR.base, new THREE.SphereGeometry(4.76, 28, 18), mSteel, 0, 5.26, CZF);
+    [-14, 14].forEach(function (x) { add(GR.base, discG(2.4, 0.5, 0.15, 'y', 24), mGold, x, PL0 - 0.15, -44); });
     /* wheels: rubber tyre with two tread grooves, satin hub, recessed face ring, two index marks */
     var wheels = [];
     [1, -1].forEach(function (s) {
@@ -192,10 +200,11 @@ window.RoamStage = (function () {
     var NZ = -10, TT0 = BY1 + 1.3, HY0 = TT0 + 2.7 + 8.2 + 1.0, PIVY = HY0 + 24;
     add(GR.mid, ringG(24, 31.6, 2.6, 0.4, 'y', 96), mDark, 0, TT0 + 1.3, NZ);
     var tt = new THREE.Group(); tt.name = 'tt'; tt.position.set(0, 0, NZ); GR.mid.add(tt);
-    add(tt, discG(31.2, 8.2, 0.9, 'y', 96), mSatin, 0, TT0 + 2.7 + 4.1, 0);
-    add(tt, ringG(30.95, 31.22, 0.5, 0, 'y', 96), mGap, 0, TT0 + 2.7 + 4.6, 0);
-    add(tt, discG(29.6, 0.3, 0, 'y', 72), mDark, 0, TT0 + 2.7 + 8.2 + 0.1, 0);
-        [1, -1].forEach(function (s) { addI(tt, cbox(s * 30 - 1.5, s * 30 + 1.5, TT0 + 10, PIVY + 7.5, -7, 7, 0.6), mPLA); addI(tt, cylG(7, 3, 'x', 32), mPLA, s * 30, PIVY, 0); });
+    /* two tiers: the head can nod 10 degrees either way without touching them */
+    add(tt, discG(31.2, 3.2, 0.6, 'y', 96), mSatin, 0, TT0 + 2.7 + 1.6, 0);
+    add(tt, discG(17, 3.0, 0.5, 'y', 72), mSatin, 0, TT0 + 2.7 + 3.2 + 1.5, 0);
+    add(tt, discG(15.8, 0.2, 0, 'y', 72), mDark, 0, TT0 + 2.7 + 6.2 + 0.08, 0);
+        [1, -1].forEach(function (s) { addI(tt, cbox(s > 0 ? 28.3 : -32.3, s > 0 ? 32.3 : -28.3, TT0 + 5.9, PIVY + 7.5, -7, 7, 0.6), mPLA); addI(tt, cylG(7, 4, 'x', 32), mPLA, s * 30.3, PIVY, 0); });
     addI(tt, cylG(4, TT0 + 2.6 - 66.3, 'y', 32), mPLA, 0, (TT0 + 2.6 + 66.3) / 2, 0);
     addI(GR.mid, ringG(4, 11, 7, 0.4, 'y', 48), mSteel, 0, BY1 - 5.7, NZ);
     addI(GR.mid, ringG(5.2, 9.8, 7.06, 0, 'y', 48), mDark, 0, BY1 - 5.7, NZ);
@@ -276,7 +285,7 @@ window.RoamStage = (function () {
     var FL = 7.4;
     [1, -1].forEach(function (s) {
       addI(GR.base, boxG(9, 10, 12), mSteel, s * 23.3, WHL.y, WHL.z);
-      addI(GR.base, cylG(6, 15, 'x', 32), mCan, s * 11.3, WHL.y, WHL.z);
+      addI(GR.base, cylG(6, 15, 'x', 32), mCan, s * 11.3, WHL.y, WHL.z).scale.y = 10 / 12;
       addI(GR.base, boxG(2, 10, 12), mDark, s * 2.8, WHL.y, WHL.z);
       [-2.6, 2.6].forEach(function (d) { addI(GR.base, boxG(0.4, 3, 1.4), mBrass, s * 1.6, WHL.y + d, WHL.z); });
       addI(GR.base, cylG(1.5, 11, 'x', 16), mSteel, s * 33.3, WHL.y, WHL.z);
@@ -284,15 +293,15 @@ window.RoamStage = (function () {
       [-4.5, 4.5].forEach(function (d) { addI(GR.base, cylG(0.8, 4, 'x', 10), mSteel, s * 28.6, WHL.y, WHL.z + d); });
     });
     /* flat 1500 mAh LiPo (803450) on the floor, running under the motors */
-    addI(GR.base, cbox(-17, 17, FL, FL + 8, -32, 18, 1.2), mLabel);
-    addI(GR.base, boxG(10, 1.6, 4), mPcbGrn, 0, FL + 4, 19.6);
+    addI(GR.base, cbox(-26, 24, FL, FL + 8, -25, 9, 1.2), mLabel);
+    addI(GR.base, boxG(3.6, 1.6, 10), mPcbGrn, 25.8, FL + 4, -8);
     /* mid deck: carries the pan servo by its tabs and the boards; four posts to the floor */
     var DK0 = 46.6, DK1 = 48.6;
     addI(GR.base, cbox(-26.6, 26.6, DK0, DK1, -33, -27.6, 0.4), mPLA);
     addI(GR.base, cbox(-26.6, 26.6, DK0, DK1, -3.9, 30, 0.4), mPLA);
     [-1, 1].forEach(function (s) { addI(GR.base, cbox(s > 0 ? 6.3 : -26.6, s > 0 ? 26.6 : -6.3, DK0, DK1, -27.6, -4.3, 0.4), mPLA); });
     [-1, 1].forEach(function (s) { addI(GR.base, cbox(s > 0 ? 6.3 : -26.6, s > 0 ? 26.6 : -9, DK0, DK1, -45.5, -33, 0.4), mPLA); });
-    [[-25, -31], [25, -31], [-25, 28], [25, 28]].forEach(function (p) { addI(GR.base, cylG(1.8, DK0 - FL, 'y', 16), mPLA, p[0], (FL + DK0) / 2, p[1]); });
+    [[-24, -30], [24, -30], [-16, 15], [16, 15]].forEach(function (p) { addI(GR.base, cylG(1.8, DK0 - FL, 'y', 16), mPLA, p[0], (FL + DK0) / 2, p[1]); });
     /* pan servo hangs from the deck, long side front to back, shaft on the turntable axis */
     servo(GR.base, function (g) { g.position.set(0, DK1 - 15.6, NZ - 5.5); g.rotation.set(0, Math.PI / 2, 0); });
     /* charger on the rear tongue, USB-C through the back */
@@ -313,6 +322,7 @@ window.RoamStage = (function () {
     addI(GR.base, boxG(19.4, 1.2, 17.6), mPcbPur, 16.5, DK1 + 0.6, -37.5);
     /* ball caster housing and its mounting ears */
     addI(GR.base, boxG(21, 1.6, 7), mDark, 0, 9.4, CZ);
+    addI(GR.base, boxG(21, 1.6, 7), mDark, 0, 9.9, CZF);
     /* merge each group by material so the detail costs few draw calls */
     function merge(group) {
       var buckets = {};

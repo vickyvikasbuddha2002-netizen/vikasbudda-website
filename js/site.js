@@ -152,14 +152,16 @@
     if (hc) {
       heroApi = RoamStage.create(hc, { fov: 22 });
       if (heroApi) {
-        var hrot = 0;
+        var hrot = 0, HX = 0, hxOn = false, xb = $('.stage .xbtn');
+        if (xb) xb.addEventListener('click', function (e) { e.stopPropagation(); hxOn = !hxOn; xb.setAttribute('aria-pressed', hxOn); xb.textContent = hxOn ? 'Put it back together' : 'Exploded view'; xb.parentNode.classList.toggle('xon', hxOn); });
         heroApi.update = function (dt, t) {
+          HX += ((hxOn ? 1 : 0) - HX) * Math.min(1, dt * 3); if (Math.abs((hxOn ? 1 : 0) - HX) < 0.001) HX = hxOn ? 1 : 0; heroApi.explode = HX * 0.8;
           var sy = window.scrollY / innerHeight;
           var tr = (RM ? 0.5 : Math.sin(t * 0.45) * 0.38 + 0.35) + mouse.nx * 0.35;
           hrot += (tr - hrot) * 0.05; heroApi.root.rotation.y = hrot;
           heroApi.root.position.y = -53;
           var d = innerWidth < 700 ? 430 : 400;
-          heroApi.camera.position.set(0, 40 + sy * 60, d + sy * 120); heroApi.camera.lookAt(0, -14 + sy * 30, 0);
+          heroApi.camera.position.set(0, 40 + sy * 60 + 70 * HX, (d + sy * 120) * (1 + 0.95 * HX)); heroApi.camera.lookAt(0, -14 + sy * 30 + 66 * HX, 0);
           heroApi.look.tx = mouse.nx * 0.9; heroApi.look.ty = mouse.ny * 0.7;
         };
         var hb = $('.stage .bubble'), hsay = hb ? RoamStage.bubble(hb) : null;

@@ -47,14 +47,19 @@
     var dist = Math.hypot(S.x - lastX, S.z - lastZ); R.wheels.forEach(function (w) { w.rotation.x += dist / 26; }); lastX = S.x; lastZ = S.z;
     var mob = cv.clientWidth < 700; ZK += ((zoomOn ? 1 : 0) - ZK) * Math.min(1, dt * 4);
     var dN = mob ? 470 : 420, dC = mob ? 285 : 205;
-    R.camera.position.set(0, 64 + (30 - 64) * ZK, dN + (dC - dN) * ZK); R.camera.lookAt(0, -8 + 33 * ZK, 0);
+    XK += ((xOn ? 1 : 0) - XK) * Math.min(1, dt * 3); if (Math.abs((xOn ? 1 : 0) - XK) < 0.001) XK = xOn ? 1 : 0; R.explode = XK;
+    R.camera.position.set(0, 64 + (30 - 64) * ZK + 60 * XK, (dN + (dC - dN) * ZK) * (1 + 0.8 * XK)); R.camera.lookAt(0, -8 + 33 * ZK + 70 * XK, 0);
     if (idle) { var away = Date.now() - ptr.t > 3500; R.look.tx = away ? Math.sin(t * 0.7) * 0.15 : ptr.x; R.look.ty = away ? 0 : ptr.y; }
   };
   var ptr = { x: 0, y: 0, t: 0 };
   /* close-up on the face, so scene details are readable */
   var zoomOn = false, ZK = 0, zb = $('.zoom');
-  function zoom(on) { zoomOn = on; if (zb) { zb.setAttribute('aria-pressed', on); zb.textContent = on ? 'Whole robot' : 'Close-up'; } }
-  if (zb) zb.addEventListener('click', function () { zoom(!zoomOn); });
+  function zoom(on) { zoomOn = on; if (on && xOn) xplode(false); if (zb) { zb.setAttribute('aria-pressed', on); zb.textContent = on ? 'Whole robot' : 'Close-up'; } }
+  if (zb) zb.addEventListener('click', function () { if (!zoomOn) xplode(false); zoom(!zoomOn); });
+  /* exploded view: every printed part lifts apart and the real electronics show */
+  var xOn = false, XK = 0, xb = $('.arena .xbtn');
+  function xplode(on) { xOn = on; if (xb) { xb.setAttribute('aria-pressed', on); xb.textContent = on ? 'Put it back together' : 'Exploded view'; } }
+  if (xb) xb.addEventListener('click', function () { if (!xOn) zoom(false); xplode(!xOn); });
   function track(e) { var b = cv.getBoundingClientRect(); ptr.x = Math.max(-1, Math.min(1, (e.clientX - b.left) / b.width * 2 - 1)); ptr.y = Math.max(-1, Math.min(1, (e.clientY - b.top) / b.height * 2 - 1)); ptr.t = Date.now(); }
   window.addEventListener('pointermove', track, { passive: true }); window.addEventListener('pointerdown', track, { passive: true });
   var lastAct = Date.now();
