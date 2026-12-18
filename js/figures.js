@@ -19,7 +19,7 @@ window.FIGS = (function () {
 
   <g class="seatC">
     <line class="acc dash" x1="255" y1="60" x2="255" y2="86"/>
-    <text class="hi" x="262" y="66">C locks the last rotation</text>
+    <text class="hi" x="262" y="66">C stops the last translation</text>
   </g>
 
   <rect class="ln fillp" x="300" y="212" width="18" height="16"/>
