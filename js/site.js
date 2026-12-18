@@ -145,75 +145,6 @@
     pmv.setAttribute('camera-orbit', (-60 + p * 160).toFixed(1) + 'deg ' + (62 + p * 10).toFixed(1) + 'deg auto');
   }
 
-  /* 3D: hero and the exploded VIX */
-  var heroApi = null, roamApi = null, roamSec = $('.roam');
-  if (window.THREE && window.ROAMB && window.RoamStage) {
-    var hc = $('#hero3d');
-    if (hc) {
-      heroApi = RoamStage.create(hc, { fov: 22 });
-      if (heroApi) {
-        var hrot = 0, HX = 0, hxOn = false, xb = $('.stage .xbtn');
-        if (xb) xb.addEventListener('click', function (e) { e.stopPropagation(); hxOn = !hxOn; xb.setAttribute('aria-pressed', hxOn); xb.textContent = hxOn ? 'Put it back together' : 'Exploded view'; xb.parentNode.classList.toggle('xon', hxOn); });
-        heroApi.update = function (dt, t) {
-          HX += ((hxOn ? 1 : 0) - HX) * Math.min(1, dt * 3); if (Math.abs((hxOn ? 1 : 0) - HX) < 0.001) HX = hxOn ? 1 : 0; heroApi.explode = HX * 0.8;
-          var sy = window.scrollY / innerHeight;
-          var tr = (RM ? 0.5 : Math.sin(t * 0.45) * 0.38 + 0.35) + mouse.nx * 0.35;
-          hrot += (tr - hrot) * 0.05; heroApi.root.rotation.y = hrot;
-          heroApi.root.position.y = -53;
-          var d = innerWidth < 700 ? 430 : 400;
-          heroApi.camera.position.set(0, 40 + sy * 60 + 70 * HX, (d + sy * 120) * (1 + 0.95 * HX)); heroApi.camera.lookAt(0, -14 + sy * 30 + 66 * HX, 0);
-          heroApi.look.tx = mouse.nx * 0.9; heroApi.look.ty = mouse.ny * 0.7;
-        };
-        var hb = $('.stage .bubble'), hsay = hb ? RoamStage.bubble(hb) : null;
-        if (hb) {
-          var hchat = RoamStage.chat({ api: heroApi, say: function (L) { heroApi.setMood(L[0]); hsay(L); }, first: 2400, lines: [
-            ['happy', 'Hi there. What brings you here?', ['bi', 'dwee'], 'wave'],
-            ['cheeky', 'Are you hiring? I know a good engineer.', ['ki', 'bi', 'oo'], 'thumbs'],
-            ['happy', 'Scroll down. There is a page where you can play with me.', ['zip', 'ki'], 'pointR'],
-            ['love', 'You have a nice face. I can tell.', ['mii', 'mii'], 'heart'],
-            ['curious', 'What are you building these days?', ['dwee', 'ki'], 'think'],
-            ['proud', 'Vikas designed me from scratch.', ['bi', 'nya', 'bi'], 'victory'],
-            ['surprised', 'Wait, did you just smile?', ['zip', 'dwee'], 'peek'],
-            ['listen', 'Is it day or night where you are?', ['oo', 'ki'], 'think'],
-            ['sleepy', 'If you stop scrolling, I might take a nap.', ['oo', 'wub'], 'yawn'],
-            ['listen', 'Cats or robots? Think carefully.', ['ki', 'tok', 'ki'], 'shrug'],
-            ['happy', 'Tap me. I dare you.', ['bi', 'ki'], 'wave']
-          ] });
-          var TAPS = [['laughing', 'Hey, that tickles.', ['mii', 'ki'], 'laugh'], ['surprised', 'Oh! Hello to you too.', ['zip', 'dwee'], 'wave'], ['excited', 'Do that again.', ['bi', 'bi'], 'clap'], ['angry', 'Personal space, please.', ['vrr', 'pah'], 'cover'], ['embarrassed', 'Okay, I like you.', ['mii', 'mii'], 'hug'], ['dizzy', 'Whoa. Everything is spinning.', ['oo', 'wub', 'oo']]], tn = 0;
-          $('.stage').addEventListener('click', function () { tn++; hchat.play(tn % 3 === 0 ? RoamStage.joke() : [TAPS[(tn - 1) % TAPS.length]]); });
-        }
-      }
-    }
-    var rc = $('#roam3d');
-    if (rc) {
-      roamApi = RoamStage.create(rc, { fov: 22 });
-      if (roamApi) {
-        var rsec = rc.closest('section'), rr0 = 0;
-        roamApi.update = function (dt, t) {
-          var r = rsec.getBoundingClientRect(), p = clamp(1 - (r.top + r.height / 2) / (innerHeight + r.height / 2), 0, 1);
-          rr0 += ((RM ? 0.4 : -0.9 + p * 1.9) - rr0) * 0.08;
-          roamApi.root.rotation.y = rr0 + Math.sin(t * 0.6) * 0.04;
-          roamApi.root.position.y = -53;
-          roamApi.camera.position.set(0, 30, 468); roamApi.camera.lookAt(0, -4, 0);
-          var b = rc.getBoundingClientRect(); roamApi.look.tx = clamp((mouse.x - b.left - b.width / 2) / b.width * 2, -1, 1); roamApi.look.ty = clamp((mouse.y - b.top - b.height / 2) / b.height * 2, -1, 1);
-          roamApi.wheels.forEach(function (w) { w.rotation.x = p * 9; });
-        };
-        var rb = rc.parentNode.querySelector('.bubble'), rbusy = false, rsay = rb ? RoamStage.bubble(rb) : null;
-        if (rb) RoamStage.chat({ api: roamApi, busy: function () { return rbusy; }, say: function (L) { roamApi.setMood(L[0]); rsay(L); }, first: 1500, lines: [
-          ['happy', 'Hey, you. Want to play?', ['bi', 'dwee'], 'wave'],
-          ['listen', 'Tap me. I will show you what I can do.', ['ki', 'bi'], 'pointL'],
-          ['wink', 'I can hear which side you clap from.', ['zip', 'ki'], 'clap'],
-          ['proud', 'I never fall off a desk. Ever.', ['bi', 'nya'], 'dthumbs'],
-          ['love', 'Do you have a desk I could live on?', ['mii', 'dwee'], 'heart'],
-          ['happy', 'You can put me in your room. Tap and try AR.', ['doo', 'ki'], 'cheer']
-        ] });
-        rc.parentNode.addEventListener('pointerenter', function () { rbusy = true; roamApi.setMood('happy'); });
-        rc.parentNode.addEventListener('pointerleave', function () { rbusy = false; roamApi.setMood('calm'); });
-      }
-    }
-  }
-  if (!heroApi) { var hs = $('#hero3d'); if (hs) hs.parentNode.classList.add('nogl'); }
-  Array.prototype.forEach.call(document.querySelectorAll('.sw'), function (b) { b.addEventListener('click', function () { var n = b.dataset.col; Array.prototype.forEach.call(document.querySelectorAll('.sw'), function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); [heroApi, roamApi].forEach(function (a) { if (a && a.setColor) a.setColor(n); }); }); });
 
   /* Hydration Puck story: each step turns the model */
   if (story) {
@@ -224,16 +155,6 @@
     steps.forEach(function (s) { if (sio) sio.observe(s); else s.classList.add('on'); });
   }
 
-  /* VIX build log */
-  var log = $('.log');
-  if (log && D && D.roamlog) {
-    var LBL = { done: 'Done', now: 'In progress', next: 'Next' };
-    D.roamlog.forEach(function (x, i) {
-      var li = el('li', 'li ' + x.status); li.setAttribute('data-r', ''); li.style.setProperty('--dl', (i * 0.06) + 's');
-      li.appendChild(el('span', 'st', LBL[x.status] || x.status)); var b = el('div'); b.appendChild(el('h3', '', x.title)); b.appendChild(el('p', '', x.text)); li.appendChild(b); log.appendChild(li);
-    });
-    var lnow = D.roamlog.filter(function (x) { return x.status === 'done'; }).length; log.style.setProperty('--fill', (lnow / D.roamlog.length * 100) + '%');
-  }
 
   /* hire card: copy email */
   var toast = $('.toast'), tt = 0;
