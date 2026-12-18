@@ -1,0 +1,87 @@
+.rightnav,.shelf,.lens,.transport div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fx{height:40px;width:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
+#fx[aria-pressed=true],#sound[aria-pressed=true]{color:var(--a)}
+#projects{padding-block:clamp(44px,6vw,98px)}
+.vixArt{aspect-ratio:1/1.09;overflow:hidden}
+.vixArt img{position:absolute;max-width:none;width:136%;top:-21%}
+.vixArt button,.puck button{position:absolute;bottom:0}
+#work .puck{padding-bottom:32px}
+.job{position:relative}
+.job ul{list-style:none;padding:0;margin:0}
+.job li{position:relative;font-size:clamp(16px,1.22vw,20px);color:#d3d5d7;line-height:1.54;padding:0 0 14px 23px;text-wrap:pretty}
+.job li:before{content:'';position:absolute;left:0;top:.6em;width:9px;height:4px;transform:skew(-25deg);background:var(--a)}
+@media(prefers-reduced-motion:no-preference){.job.in li{animation:slideUp .65s calc(.1s + var(--i)*.1s) both}.job.in:before{content:'';position:absolute;top:-1px;width:80px;height:2px;background:var(--a);animation:extend 1s both;transform-origin:left}@keyframes extend{from{transform:scaleX(0)}}@keyframes slideUp{from{opacity:0;transform:translateY(14px)}}}
+#cad{padding-block:50px}
+.shelf h2{font-size:clamp(32px,5vw,76px);letter-spacing:-.06em;margin:15px 0 22px}
+.shelf button,.lens button,.transport button{border-radius:24px;padding:10px 14px;background:#202123;border:1px solid #fff3;font-size:14px}
+.shelf button{font-size:20px}
+#cad .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#666 transparent;padding:8px 0 20px;scroll-behavior:smooth}
+.gallery .tile{flex:0 0 29%;scroll-snap-align:start}
+#theater{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);background:#16181b;border:1px solid #fff2;border-radius:20px;overflow:hidden;margin:32px 0 52px}
+.film{display:flex;flex-direction:column;background:#0d0e10;min-width:0}
+.shot{position:relative;flex:1;min-height:340px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#343940,#111316 72%)}
+#diagram{position:absolute;inset:0;cursor:grab;touch-action:none;width:100%;height:100%}
+#diagram:active{cursor:grabbing}
+.lens{position:absolute;inset:16px 18px auto;pointer-events:none}
+.lens button{pointer-events:auto;font-size:12px;background:#15161977}
+#sceneNo,#time{font:12px monospace;color:#ccc}
+#measure{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ff9a69;font:600 14px monospace;pointer-events:none}
+#captions{padding:18px 5% 0;line-height:1.45;font-size:clamp(16px,1.15vw,20px);min-height:6em;text-align:center;text-wrap:balance}
+.transport{padding:12px 5% 20px}
+#seek{width:100%;accent-color:var(--a);margin:0 0 12px}
+#run{background:var(--a);color:#111;min-width:94px;font-weight:bold}
+#voice{margin-left:auto}
+#cc[aria-pressed=true]{color:var(--a);border-color:var(--a)}
+.program{padding:clamp(20px,2.6vw,44px)}
+#notes #now{font-size:clamp(29px,2.5vw,42px);margin:18px 0 10px}
+#notes .program p{font-size:15px;margin-bottom:20px}
+#queue button{display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:17px 0;border-top:1px solid var(--line);font-size:16px}
+#queue span{margin-left:auto;font:12px monospace}
+#queue button[aria-current=true],#queue button:hover,.shelf button:hover{color:var(--a)}
+#notes .problems{margin-bottom:20px}
+@media(max-width:900px){
+#theater{display:flex;flex-direction:column}
+.program{display:contents}
+.program .tag{display:none}
+#notes #now{order:-2;margin:20px 18px 0}
+#notes .program p{order:-1;margin:8px 18px 15px}
+#queue{padding:8px 18px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+#queue button{font-size:14px;gap:6px}
+#queue span{display:none}
+.lens{inset:8px 12px auto}
+.shot{min-height:clamp(265px,72vw,415px)}
+#measure{font-size:12px;bottom:10px}
+.transport div{gap:6px}
+.transport button{font-size:13px;padding:9px 11px}
+#run{min-width:72px}
+#time{font-size:11px}
+.gallery .tile{flex-basis:64%}
+#projects{padding-top:18px}
+#projects .case{gap:24px}
+.vixArt{max-width:470px;justify-self:center}
+.vixArt img{top:-20%;width:133%}
+#work{padding-block:46px}
+#work .case{gap:10px}
+.job{gap:24px}
+.rightnav{gap:7px}
+header nav{gap:14px}
+}
+@media(max-width:580px){
+header .logo small,header nav a:nth-child(n+3){display:none}
+header .pill{font-size:12px;padding:9px 10px}
+header .logo svg{width:44px}
+#fx{width:32px;height:32px}
+#cad .filters{gap:5px}
+#cad .filters button{padding:9px}
+.shelf button{padding:6px 10px}
+#captions{min-height:8.5em;font-size:15px}
+.hero .machine{height:min(89vw,470px)}
+#notes .tag{letter-spacing:.08em}
+}
+@media(max-width:370px){header nav a:first-child{display:none}.transport div{flex-wrap:wrap}.hero .robotTools button,.hero .machine.robotMode .inspect{padding:9px;font-size:12px}}
+#projects .case p,#projects .case details p{color:#c7c9cd}
+#projects .case summary{color:#fafafa}
+#theater{scroll-margin-top:22px}
+.program #now{line-height:1.06}
+@media(min-width:901px){#captions{min-height:7.6em}}
+@media(max-width:580px){#projects .vixIntro .links{flex-wrap:wrap}#projects .vixIntro .links a{font-size:13px;padding:11px 12px}}
