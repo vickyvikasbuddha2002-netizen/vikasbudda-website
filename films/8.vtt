@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.401
+Imagine the machinist has only this drawing. Start at the title block.
+
+00:00:04.401 --> 00:00:08.803
+Match the part number and revision to the released model. Check units,
+
+00:00:08.803 --> 00:00:10.270
+projection method and scale.
+
+00:00:10.270 --> 00:00:15.124
+A material family alone can be ambiguous. State the grade and condition.
+
+00:00:15.124 --> 00:00:19.977
+Define finish, treatment, and any surfaces that must stay masked. Check whether
+
+00:00:19.977 --> 00:00:21.595
+dimensions apply after coating.
+
+00:00:21.595 --> 00:00:25.924
+A hidden shoulder can disappear in a crowded view. Add a section
+
+00:00:25.924 --> 00:00:30.252
+through the feature. Show its depth and diameter so the machinist can
+
+00:00:30.252 --> 00:00:31.695
+identify the intended geometry.
+
+00:00:31.695 --> 00:00:37.081
+Choose references the operator can actually establish. Locate the hole from functional
+
+00:00:37.081 --> 00:00:41.570
+edges. Look for duplicate dimensions and conflicting requirements between views.
+
+00:00:41.570 --> 00:00:46.841
+Can a probe or gauge reach the controlled feature? Check the tolerance
+
+00:00:46.841 --> 00:00:53.430
+against function and process capability. An unnecessarily tight tolerance can add inspection and machining effort.
+
+00:00:53.430 --> 00:00:58.860
+Open the exported drawing. Inspect the text, leaders, symbols, section labels and
+
+00:00:58.860 --> 00:01:05.195
+line weights at the intended sheet size. Verify that no dimensions vanished during export.
+
+00:01:05.195 --> 00:01:09.633
+Ask another engineer to explain how the part will be made and
+
+00:01:09.633 --> 00:01:14.071
+inspected. Resolve ambiguities, record the review and follow the release process. Then
+
+00:01:14.071 --> 00:01:16.660
+verify the shop has the approved revision.
+

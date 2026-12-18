@@ -1,7 +1,7 @@
 // R05B, millimetres. CAD axes X right, Y back, Z up.
 // Orthographic CPU renderer keeps the same joint geometry on WebGL-free devices.
-const rad=Math.PI/180,C=Math.cos(8*rad),S=Math.sin(8*rad)
-let N,K,baseZ,baseRGB,zbuf,rgb,moving=[],angle,tilt,ca,sa,ct,st
+const rad=Math.PI/180,C=Math.cos(16*rad),S=Math.sin(16*rad)
+let N,K,baseZ,baseRGB,zbuf,rgb,fixed=[],baseYaw=0,moving=[],angle,tilt,ca,sa,ct,st
 function build(w,data){
  N=w;K=w/185
  zbuf=new Float32Array(N*N).fill(-1000);rgb=new Uint8ClampedArray(N*N*4)
@@ -11,7 +11,7 @@ function build(w,data){
  if(/^(Eye|LCD_active)/.test(name))continue
  let m={pos:Float32Array.from(p.v),out:new Float32Array(p.v.length),idx:Uint32Array.from(p.f),c:p.c.map(f=>255*f),head:p.z==='Head',boot:name==='Tilt_boot',glass:name==='Smoked_face',lit:/indicator|diffuser/.test(name),shell:/Head_tub|Front_lip|Monocoque/.test(name)}
  if(m.head||p.z==='Neck'||name==='Pan_horn')moving.push(m)
- else draw(m)
+ else {fixed.push(m);draw(m)}
  }
  baseZ=zbuf.slice();baseRGB=rgb.slice()
 }
@@ -62,16 +62,21 @@ function draw(m){
  }
  }
 }
-function frame(a,b){
- pose(a,b);rgb.set(baseRGB);zbuf.set(baseZ)
+function frame(a,b,yaw){
+ if(baseYaw!==yaw){
+ baseYaw=yaw;pose(yaw,0);zbuf.fill(-1000);rgb.fill(0)
+ for(let m of fixed)draw(m)
+ baseZ.set(zbuf);baseRGB.set(rgb)
+ }
+ pose(a+yaw,b);rgb.set(baseRGB);zbuf.set(baseZ)
  for(let m of moving)draw(m)
  // Project the display plane using exactly the same pan, pitch and camera.
  let h=107-91,d=30.04*ct-h*st,z=91+30.04*st+h*ct
  let matrix=[K*ca,-K*sa*S,K*st*sa,K*(ct*C+st*ca*S),N/2+K*d*sa,N/2+K*((72-z)*C+d*ca*S)]
  let pixels=rgb.slice()
- postMessage({pixels,matrix,a,b},[pixels.buffer])
+ postMessage({pixels,matrix,a,b,yaw},[pixels.buffer])
 }
 onmessage=async({data})=>{
  try{if(data.w){let res=await fetch('../assets/r05b.json');if(!res.ok)throw Error();build(data.w,await res.json())}
- frame(data.a,data.b)}catch(e){postMessage({failed:true})}
+ frame(data.a,data.b,data.yaw||0)}catch(e){postMessage({failed:true})}
 }

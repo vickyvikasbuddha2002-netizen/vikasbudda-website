@@ -52,7 +52,9 @@ let mood=0,x=0,z=0,fx=0,fz=0,born=0,raf,mode=0,timers=[],audio,muted=true,lastTo
 function beep(p=560){if(!audio||muted)return;let osc=audio.createOscillator(),g=audio.createGain();osc.connect(g);g.connect(audio.destination);osc.frequency.value=p;let now=audio.currentTime;g.gain.setValueAtTime(.04,now);g.gain.exponentialRampToValueAtTime(.0001,now+.21);osc.start();osc.stop(now+.23)}
 $('#sound').onclick=()=>{audio??=new AudioContext();audio.resume();muted=!muted;$('#sound').textContent=muted?'Sound off':'Sound on';beep()}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches
-function face(i){mood=i;born=performance.now();$('#state').textContent=faces[i];beep(330+i*21);all('#choices button').forEach(b=>b.classList.toggle('on',b.textContent===faces[i]))}
+function face(i){
+ if(!still&&(i===11||i===29||i===10)&&floorV.dataset.signal!=='go')burst(i)
+ floorV.classList.toggle('sleeping',i===4);mood=i;born=performance.now();$('#state').textContent=faces[i];beep(330+i*21);all('#choices button').forEach(b=>b.classList.toggle('on',b.textContent===faces[i]))}
 function paint(now){
  if(!play.open)return
  raf=requestAnimationFrame(paint);tickRig(now)
@@ -64,12 +66,22 @@ function paint(now){
  ctx.save();ctx.translate(320+side*180+X,150+Y);ctx.scale(side,1)
  ctx.strokeStyle=ctx.fillStyle=ctx.shadowColor=color;ctx.shadowBlur=15;ctx.lineWidth=23;ctx.lineCap='round';ctx.lineJoin='round'
  const rect=(a,b,r=23)=>{ctx.beginPath();ctx.roundRect(-a/2,-b/2,a,b,r);ctx.fill()},path=(...p)=>{ctx.beginPath();for(let j=0;j<p.length;j+=2)ctx.lineTo(p[j],p[j+1]);ctx.stroke()}
- let blink=Math.min(1,Math.abs(t%4.2-3.91)*12+.06)
- ctx.scale(1,blink*(still?1:Math.min(1,.18+t*8)))
+ let phase=t%5.6,blink=still?1:1-.96*Math.pow(Math.max(0,Math.cos((phase-2.4)*11)),2)*(Math.abs(phase-2.4)<.15?1:0)
+ let breathe=still?0:Math.sin(t*2.8+side*.19)
+ ctx.translate(0,breathe*3+(i===3?Math.sin(t*3)*12:0))
+ ctx.scale(1+.025*breathe,1-.02*breathe)
+ if(i===6&&side===1&&t>.52)ctx.scale(1,Math.min(8,1+32*(t-.52)))
+ let enter=Math.min(1,t*5)
+ ctx.scale(1,blink*(still?1:.16+.84*(1-Math.pow(1-enter,3))+.1*Math.sin(enter*Math.PI)))
  if([1,10,15,16,17].includes(i)){
  ctx.beginPath();ctx.moveTo(-51,12);ctx.quadraticCurveTo(0,i===15?83:i===16?-96:-59,51,12);ctx.stroke()
  if(i===17)path(42,49,66,39);if(i===10)path(-35,49,35,49)
- }else if(i===11||i===12){ctx.font='bold 158px sans-serif';ctx.textAlign='center';ctx.fillText(i===11?'♥':'★',0,55)}
+ }else if(i===11||i===12){
+ const pulse=1+.085*Math.sin(t*6);ctx.scale(pulse,pulse)
+ ctx.beginPath()
+ if(i===11){ctx.moveTo(0,91);ctx.bezierCurveTo(-164,-20,-58,-132,0,-62);ctx.bezierCurveTo(58,-132,164,-20,0,91)}
+ else{ctx.rotate(Math.sin(t*2)*.23);for(let j=0;j<10;j++){let a=j*Math.PI/5-Math.PI/2,r=j%2?49:98;ctx.lineTo(r*Math.cos(a),r*Math.sin(a))}}
+ ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#ffffffb0';ctx.beginPath();ctx.ellipse(-35,-30,11,18,.6,0,7);ctx.fill()}
  else if(i===13){ctx.beginPath();for(let j=0;j<15;j+=.1)ctx.lineTo(j*4*Math.cos(j+t*4),j*4*Math.sin(j+t*4));ctx.stroke()}
  else if(i===29||i===18){path(37,-54,-28,0,37,54);if(i===29)path(85,-43,34,0,85,43)}
  else if(i===14&&side===1){ctx.font='bold 148px sans-serif';ctx.textAlign='center';ctx.fillText('?',0,52)}
@@ -82,11 +94,15 @@ function paint(now){
  else{
  if(i===7||i===25)ctx.rotate(-.39);if(i===8)ctx.rotate(.18)
  let h=sl||i===6&&side===1?14:i===3?38+18*w:i===26?14+90*Math.max(0,still?0:w):i===8?side===1?26:57:i===9?35:i===7?54:i===25?24:i===19?121:i===2?129+side*32:136
- rect(i===19?36:i===9?164:171,h)
+ let ww=i===19?36:i===9?164:171
+ let grad=ctx.createLinearGradient(0,-h*.5,0,h*.5)
+ grad.addColorStop(0,'#f3ffff');grad.addColorStop(.46,color);grad.addColorStop(1,i===7?'#ff5030':'#7acaed')
+ ctx.fillStyle=grad;rect(ww,h,Math.min(32,h*.42))
+ if(h>80&&i!==19){ctx.save();ctx.clip();ctx.shadowBlur=0;ctx.fillStyle='#ffffff42';ctx.rotate(-.26);ctx.fillRect((t*145)%680-340,-115,24,230);ctx.restore()}
  }
  ctx.restore()
  }
- drawEyes()
+ drawFeature(now);drawEyes()
 }
 function stopTimers(){timers.forEach(clearTimeout);timers=[]}
 function later(fn,delay){timers.push(setTimeout(fn,delay))}
@@ -95,27 +111,27 @@ function panel(title,hint,actions){
  for(let [name,fn] of Object.entries(actions)){let b=el('button','',name);b.onclick=fn;$('#choices').append(b)}
 }
 function sequence(a,ms=700){stopTimers();face(a[0]);a.slice(1).forEach((v,j)=>later(()=>face(v),ms*(j+1)))}
-function again(title,hint,fn){stopTimers();panel(title,hint,{'Play again':fn,'All activities':()=>tab(1)})}
+function again(title,hint,fn){stopTimers();studio.screen=null;panel(title,hint,{'Play again':fn,'All activities':()=>tab(1)})}
 function memory(){
  let a=[];x=z=0
  function round(){
  a.push(Math.floor(Math.random()*3));panel('Round '+a.length,'Watch where I look. Repeat the order.',{});face(9)
- a.forEach((v,j)=>{later(()=>{x=(v-1)*2;z=v===1?-2:0;lastTouch=performance.now();beep(300+v*170)},500+950*j);later(()=>x=z=0,1150+950*j)})
+ a.forEach((v,j)=>{later(()=>{x=(v-1)*1.14;z=v===1?-1:0;say(['← Left','↑ Up','Right →'][v]);lastTouch=performance.now();beep(300+v*170)},500+950*j);later(()=>{x=z=0;say("")},1150+950*j)})
  later(()=>{let k=0;face(2);panel('Your turn','Repeat the sequence.',Object.fromEntries(['← Left','↑ Up','Right →'].map((n,v)=>[n,()=>{beep(300+v*170);if(a[k++]!==v){face(13);again('Almost!','It was '+a.map(q=>['left','up','right'][q]).join(' · '),memory)}else if(k===a.length){face(29);again('You got it!','Completed '+a.length+' moves.',memory);$('#choices button').textContent='Next round';$('#choices button').onclick=round}}])))},500+950*a.length)}
  round()
 }
-function rps(){face(23);let moves=['Rock','Paper','Scissors'],bot=Math.floor(Math.random()*3);panel('One, two, three…','Pick your move.',Object.fromEntries(moves.map((n,j)=>[n,()=>{let r=(j-bot+3)%3;face([14,5,29][r]);again(['A tie!','You win!','I win!'][r],n+' against my '+moves[bot].toLowerCase()+'.',rps)}])))}
-function charge(){let n=0;face(20);panel('Battery low','Tap five times to bring me back.',{'Charge +20%':()=>{n+=20;face(21);$('#line').textContent=n+'%';if(n===100){sequence([18,11]);panel('Fully charged!','Ready for another round.',{'All activities':()=>tab(1)})}}})}
 function peek(){face(26);panel('Where did you go?','Wait until my eyes close, then reveal yourself.',{'Here I am':()=>{let hit=still||Math.sin((performance.now()-born)*.006)<0;face(hit?5:6);again(hit?'You surprised me!':'I saw you!','Try catching me mid-blink.',peek)}})}
-function dance(){panel('Dance studio','Tap out a rhythm. Turn on sound to hear each beat.',Object.fromEntries(['Bass','Clap','Sweep','Finish'].map((n,j)=>[n,()=>{face([24,18,19,29][j]);beep([130,390,520,780][j])}]))) ;face(22)}
-function focusTime(){face(9);panel('Focus together','Keep this window open. I’ll celebrate when time is up.',Object.fromEntries([1,5,25].map(n=>[n+' min',()=>{let end=Date.now()+n*60000;panel('Ready','Focus session',{'Stop':()=>tab(1)});function tick(){let left=Math.ceil((end-Date.now())/1000);if(left<=0){face(29);again('Time’s up!','Take a short break.',focusTime);return}$('#line').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');later(tick,250)}tick()}])))}
+function focusTime(){face(9);panel('Focus together','Keep this window open. I’ll celebrate when time is up.',Object.fromEntries([1,5,25].map(n=>[n+' min',()=>{let end=Date.now()+n*60000;panel('Ready','Focus session',{'Stop':()=>tab(1)});function tick(){let left=Math.ceil((end-Date.now())/1000);if(left<=0){face(29);again('Time’s up!','Take a short break.',focusTime);return}$('#line').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');studio.screen={timer:true,text:$('#line').textContent,start:0};later(tick,250)}tick()}])))}
 const floorV=$('#floor'),aim=$('#target'),bot=$('#cadBot'),glass=$('#glass'),bc=bot.getContext('2d'),gc=glass.getContext('2d'),feedback=$('#feedback')
 const clampV=(a,l,h)=>Math.max(l,Math.min(a,h)),N=innerWidth<700?480:680
 for(const canvas of [bot,glass])canvas.width=canvas.height=N
 let engine,busy=false,projected,pan=0,pitch=0,goalA=0,goalB=0,lastFrame=0,lastSend=0,action='',tapGame=null,pointer=null,hold,gesture=0,showcase=[],record=[],best=0,session=0
 function statusV(message){feedback.textContent=message}
-function loadRig(){
- if(engine)return
+async function loadRig(){
+ if(engine||studio.gpu||studio.loading)return
+ studio.loading=true
+ try{if(await gpuRig())return}catch{studio.gpu=null;$('#gpu').hidden=true}
+ finally{studio.loading=false}
  const failed=()=>{$('#angles').textContent='Model unavailable';statusV('Reopen VIX to retry the model.');engine?.terminate();engine=null;busy=false}
  try{
  engine=new Worker('js/rig.js')
@@ -133,14 +149,14 @@ function loadRig(){
 function drawEyes(){
  if(!projected)return
  gc.setTransform(1,0,0,1,0,0);gc.clearRect(0,0,N,N)
- if(Math.abs(projected.a)>83)return
+ if(Math.abs(projected.a+(projected.yaw||0))>83)return
  gc.setTransform(...projected.matrix)
- gc.globalAlpha=clampV((83-Math.abs(projected.a))/12,0,1)
+ gc.globalAlpha=clampV((83-Math.abs(projected.a+(projected.yaw||0)))/12,0,1)
  gc.drawImage(screen2,-20.4,-12.2,40.8,24.4)
  gc.globalAlpha=1
 }
 function tickRig(now){
- const dt=Math.min(.06,(now-lastFrame)/1000);lastFrame=now
+ const dt=Math.min(.15,(now-lastFrame)/1000);lastFrame=now;driveStep(dt,now)
  let t=(now-born)/1000,manual=mode===2,active=now-lastTouch<2100
  if(!active&&!manual&&!pointer){x=z=0;aim.hidden=true}
  let A=manual?goalA:x*48,B=manual?goalB:-z*(z>0?15:20)
@@ -156,15 +172,27 @@ function tickRig(now){
  if(mode===1&&!still&&mood===24){A=30*Math.sin(t*5);B=5+10*Math.sin(10*t)}
  if(mode===1&&mood===19)A=50*Math.sin(t*4)
  if(action==='trick'||action==='routine'){A=goalA;B=goalB}
+ if(studio.move){A=-studio.heading*.62;B=-8}
+ if(studio.screen?.text&&!studio.screen.timer)B=-9+21*Math.sin(Math.min(1,(now-studio.screen.start)/460)*Math.PI)
+ if(mode===1&&mood===26)B=-4+6*Math.cos(t*6)
+ if(mode===3&&mood===4)B=-13
+ if(mode===0&&t>18&&!active&&!pointer&&!action&&mood===0&&!still){face(3);later(()=>{if(!pointer&&performance.now()-lastTouch>2000&&mode===0&&mood===3)face(4)},2800)}
  A=clampV(A,-90,90);B=clampV(B,-15,20)
  let step=(v,d,s)=>Math.abs(d-v)<.1?d:v+clampV((d-v)*(1-Math.exp(-dt*13)),-dt*s,dt*s)
  pan=step(pan,A,170);pitch=step(pitch,B,100)
  fx=clampV((A-pan)/24+pan/110,-1,1);fz=clampV((pitch-B)/16-pitch/50,-1,1)
- if(engine&&!busy&&now-lastSend>25&&(!projected||Math.abs(pan-projected.a)>.08||Math.abs(pitch-projected.b)>.08)){
- busy=true;lastSend=now;engine.postMessage({a:pan,b:pitch})
+ if(studio.gpu){
+ studio.gpu(pan,pitch,studio.heading)
+ let angles='PAN '+Math.round(pan)+'°   TILT '+Math.round(pitch)+'°'
+ if($('#angles').textContent!==angles)$('#angles').textContent=angles
+ }
+ if(engine&&!busy&&(!projected||Math.abs(studio.heading-projected.yaw)>.1||Math.abs(pan-projected.a)>.08||Math.abs(pitch-projected.b)>.08)){
+ busy=true;lastSend=now;engine.postMessage({a:pan,b:pitch,yaw:studio.heading})
  }
 }
 function resetStage(){
+ floorV.classList.remove('dueling','sleeping');
+ clearTrip();studio.screen=null;arena();$('#choices').classList.remove('hands')
  stopTimers();clearTimeout(hold);tapGame=null;action='';x=z=goalA=goalB=lastTouch=0;pointer=null;aim.hidden=true;floorV.dataset.signal='';statusV('')
 }
 function trick(name,steps,ms=650){
@@ -179,18 +207,19 @@ function pat(head){
 }
 function nap(){resetStage();sequence([3,4],750);statusV('Tap my face to wake me.')}
 function tab(i){
- session++;resetStage();mode=i;$('#pilot').hidden=i!==2
- all('#tabs button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',j===i)})
+ session++;resetStage();mode=i;floorV.dataset.mode=i;$('#pilot').hidden=i!==2
+ all('#tabs button').forEach((b,j)=>{let active=[0,1,4,2,3][j]===i;b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)})
  $('#choices').className=i===3?'faces':''
  if(i===0){
- panel('Hey, I’m VIX.','Move your finger across my face. Tap my head or chest, or hold my head to put me to sleep.',{
+ panel('Hey, I’m VIX.','Tap the desk to call me over. Pat my head, tickle my chest or hold my head for a nap.',{
  'Say hello':()=>trick('Hello there.',[[-22,6,2],[0,15,5],[0,-7,6],[0,9,1]],450),
  'Yes or no?':()=>Math.random()<.5?trick('Yes.',[[0,15,1],[0,-13,1],[0,15,1],[0,-12,1],[0,5,10]],320):trick('No.',[[-32,2,8],[32,2,8],[-32,2,8],[0,2,6]],440),
  'High five':()=>{resetStage();face(9);statusV('Tap my face for a high five.');tapGame=()=>trick('Nice one!',[[0,17,5],[0,-8,18],[0,8,29]],400)},
  'Dance':()=>trick('Follow the beat.',[[-34,12,24],[0,-10,18],[34,10,24],[0,-10,18],[-32,14,24],[32,5,24],[0,10,29]],440),
  'Nap time':nap,'Play a game':()=>tab(1)});face(0)
  }
- if(i===1){panel('Your move.','Choose a challenge. Watch my eyes and my head for the cue.',{'Quick draw':reaction,'Copy my gaze':memory,'Rock, paper, scissors':rps,'Play peekaboo':peek,'Charge me up':charge,'Dance studio':dance,'Focus timer':focusTime});face(2)}
+ if(i===4)drive()
+ if(i===1){panel('Your move.','Choose a challenge. Watch my eyes and my head for the cue.',{'Quick draw':reaction,'Copy my gaze':memory,'Rock, paper, scissors':handGame,'Play peekaboo':peek,'Power run':()=>{tab(4);powerRun()},'Dance studio':music,'Focus timer':focusTime});face(2)}
  if(i===2){
  panel('Direct my gaze.','Drag on VIX or use the sliders. Save up to eight poses, then play your own sequence.',{
  'Save pose':()=>{if(record.length===8)return statusV('Eight poses saved. Play or clear the sequence.');record.push([goalA,goalB]);beep(670);saved()},
@@ -232,9 +261,10 @@ function reaction(){
  }
  ready()
 }
-all('#tabs button').forEach((b,i)=>b.onclick=()=>tab(i))
+all('#tabs button').forEach((b,i)=>b.onclick=()=>tab([0,1,4,2,3][i]))
 function track(e){
  let r=floorV.getBoundingClientRect(),X=(e.clientX-r.left)/r.width,Y=(e.clientY-r.top)/r.height
+ if(mode===4){if(pointer&&!studio.token&&performance.now()-studio.lastGo>70)go(X-.5,(Y-.68)/.62);return}
  if(mode===1||tapGame||mood===4&&mode===0)return
  if(mode===2&&!pointer)return
  if(pointer&&action){stopTimers();action=''}
@@ -247,8 +277,13 @@ floorV.onpointerdown=e=>{
  if(pointer||!e.isPrimary)return
  let r=unit.getBoundingClientRect(),h=(e.clientY-r.top)/r.height
  pointer={id:e.pointerId,x:e.clientX,y:e.clientY,head:h<.5,moved:false};floorV.setPointerCapture(e.pointerId)
- if(tapGame){let fn=tapGame;pointer.moved=true;fn();return}
- if(mode===0&&pointer.head&&mood!==4)hold=setTimeout(()=>{if(pointer&&!pointer.moved)nap()},680)
+ if(tapGame){let fn=tapGame;pointer.moved=true;fn(e);return}
+ if(mode===4){pointer.moved=true;studio.lastGo=0;track(e);return}
+ if(mode===0&&(e.clientX<r.left+r.width*.19||e.clientX>r.right-r.width*.19||h>.9)&&h>.45){
+ let box=floorV.getBoundingClientRect();pointer.moved=true
+ if(mood!==4){stopTimers();action='';face(2);destination((e.clientX-box.left)/box.width-.5,((e.clientY-box.top)/box.height-.68)/.62,()=>face(1))}
+ return}
+ if(mode===0&&pointer.head&&h>.06&&mood!==4)hold=setTimeout(()=>{if(pointer&&!pointer.moved)nap()},680)
  if(mode===2)track(e)
 }
 floorV.onpointermove=e=>{

@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.503
+Imagine locating a hole from two perpendicular edges. Each coordinate may differ
+
+00:00:04.503 --> 00:00:09.005
+from the target by five thousandths of a millimetre in either direction.
+
+00:00:09.005 --> 00:00:13.750
+Plot those limits on a grid. The centre can lie anywhere in
+
+00:00:13.750 --> 00:00:18.100
+this square. For this example, ignore form, orientation, and size variation.
+
+00:00:18.100 --> 00:00:22.242
+At the top right, both errors reach five thousandths. Square each error,
+
+00:00:22.242 --> 00:00:26.384
+add them, then take the square root. That corner is about seven
+
+00:00:26.384 --> 00:00:27.765
+thousandths from the centre.
+
+00:00:27.765 --> 00:00:31.981
+Draw a circle through all four corners. Its radius equals the corner
+
+00:00:31.981 --> 00:00:36.197
+distance. Double that to get the diameter of the equivalent circular zone
+
+00:00:36.197 --> 00:00:38.305
+for the same maximum radial error.
+
+00:00:38.305 --> 00:00:42.035
+The circle has about fifty seven percent more area than the square.
+
+00:00:42.035 --> 00:00:45.765
+That is a geometric comparison. It does not predict the number of
+
+00:00:45.765 --> 00:00:47.630
+good parts or the cost saved.
+
+00:00:47.630 --> 00:00:52.262
+Move six thousandths along the horizontal axis. The point is outside the
+
+00:00:52.262 --> 00:00:57.665
+square but inside the larger circle. The choice of callout changes the inspection result.
+
+00:00:57.665 --> 00:01:01.592
+A circle with diameter zero point zero one would fit inside the
+
+00:01:01.592 --> 00:01:05.519
+square instead. Choose the zone from the assembly function, then check the
+
+00:01:05.519 --> 00:01:07.155
+datums and the required fit.
+

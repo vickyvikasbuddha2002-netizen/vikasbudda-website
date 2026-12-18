@@ -115,6 +115,7 @@ c.onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.012;tilt=drag[3]+(
 c.onpointerup=c.onpointercancel=()=>drag=null
 new ResizeObserver(draw).observe(c)
 new IntersectionObserver(([e])=>{if(!e.isIntersecting)pause()}).observe($('#theater'))
+document.addEventListener('filmplay',pause)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 select(0)
 })()

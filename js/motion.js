@@ -9,7 +9,7 @@ if(fine){
  window.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'||one('dialog[open]')){html.classList.remove('eyes');return}
  if(!html.classList.contains('eyes')){x=e.clientX;y=e.clientY;html.classList.add('eyes')}
- X=e.clientX;Y=e.clientY;cur.classList.toggle('over',!!e.target.closest('a,button,summary,canvas'))
+ X=e.clientX;Y=e.clientY;cur.classList.toggle('right',X>innerWidth*.5);cur.classList.toggle('over',!!e.target.closest('a,button,summary,canvas'))
  if(!raf)follow()
  },{passive:true})
  document.addEventListener('pointerleave',()=>html.classList.remove('eyes'))

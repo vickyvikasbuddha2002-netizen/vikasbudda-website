@@ -1,0 +1,50 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.500
+Imagine pulling a printed test bar from both ends. Its outside shape
+
+00:00:04.500 --> 00:00:09.000
+stays the same in our comparison. Only the direction of the deposited
+
+00:00:09.000 --> 00:00:10.500
+roads and layers changes.
+
+00:00:10.500 --> 00:00:15.141
+The nozzle deposits hot roads next to one another and onto the
+
+00:00:15.141 --> 00:00:20.555
+layer below. Their bonds depend on heat, contact, material condition and the printing process.
+
+00:00:20.555 --> 00:00:24.379
+When the pull is perpendicular to the layer planes, the load must
+
+00:00:24.379 --> 00:00:29.160
+cross the interfaces. If one bond is weak, a crack can open along that layer.
+
+00:00:29.160 --> 00:00:33.415
+Turn the build orientation through ninety degrees. The external pull is unchanged.
+
+00:00:33.415 --> 00:00:37.670
+Now long roads can run from one loaded end toward the other.
+
+00:00:37.670 --> 00:00:42.142
+Continuous material along the load path can help. Check the perimeter paths
+
+00:00:42.142 --> 00:00:47.360
+in the slicer. A high infill percentage alone cannot guarantee a good load path.
+
+00:00:47.360 --> 00:00:51.324
+Real brackets bend. Look for the side in tension, especially near a
+
+00:00:51.324 --> 00:00:56.280
+sharp root or a screw hole. A generous radius can spread stress if space permits.
+
+00:00:56.280 --> 00:01:01.651
+Print comparable specimens in both directions. Keep material, settings and conditioning consistent.
+
+00:01:01.651 --> 00:01:07.022
+Record where each one breaks. Use the results to choose an orientation
+
+00:01:07.022 --> 00:01:09.260
+for the actual load case.
+

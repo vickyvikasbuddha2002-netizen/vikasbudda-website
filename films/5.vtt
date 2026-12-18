@@ -1,0 +1,47 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.304
+A cover, a housing, one seal and four screws form a small
+
+00:00:04.304 --> 00:00:09.685
+assembly. The design engineer and the assembly operator need different views of these same parts.
+
+00:00:09.685 --> 00:00:13.469
+The design structure follows the model. A patterned screw may appear four
+
+00:00:13.469 --> 00:00:17.253
+times. A reference tool may be visible in the model even though
+
+00:00:17.253 --> 00:00:19.145
+it never ships with the product.
+
+00:00:19.145 --> 00:00:24.065
+The engineering bill defines the released product. Check the part numbers, quantities
+
+00:00:24.065 --> 00:00:29.805
+and revisions. Consolidate the four screw occurrences into a quantity of four where appropriate.
+
+00:00:29.805 --> 00:00:33.719
+Manufacturing groups items by how they are built or supplied. The housing
+
+00:00:33.719 --> 00:00:38.285
+and seal go to one station. The cover and screws go to the next.
+
+00:00:38.285 --> 00:00:42.900
+A production list may also include measured adhesive or packaging. Track the
+
+00:00:42.900 --> 00:00:48.285
+unit of measure. One bottle purchased is different from two grams consumed per assembly.
+
+00:00:48.285 --> 00:00:52.956
+Suppose the second station issues only three screws. Compare the totals for
+
+00:00:52.956 --> 00:00:58.405
+the same product configuration. A different tree is fine. A missing screw needs investigation.
+
+00:00:58.405 --> 00:01:04.388
+When engineering revises the cover, trace it to the affected operations and
+
+00:01:04.388 --> 00:01:10.370
+work instructions. Reconcile quantities, alternatives and effectivity before releasing the manufacturing view.
+

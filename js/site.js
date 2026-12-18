@@ -193,7 +193,7 @@
       var id = location.hash.slice(1), n = notes.filter(function (x) { return x.id === id; })[0] || notes[0];
       doc.title = n.title + ' | Vikas Budda';
       $('.tp', art).textContent = n.topic; $('h1', art).textContent = n.title; $('.by', art).textContent = new Date(n.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + n.readTime + ' read';
-      var b = $('.body', art); b.innerHTML = ''; renderBody(n.body, b);
+      var b = $('.body', art); b.innerHTML = ''; var filmIndex=notes.indexOf(n);if(filmIndex>=0&&filmIndex<9){var source='films/'+filmIndex;b.innerHTML='<video style="width:100%;aspect-ratio:16/9;border-radius:14px" playsinline controls preload="metadata" poster="'+source+'.jpg" src="'+source+'.mp4"><track kind="subtitles" srclang="en" label="English" default src="'+source+'.vtt"></video>'} renderBody(n.body, b);
       var i = notes.indexOf(n), nx = notes[(i + 1) % notes.length], a = $('.nextn', art); a.href = 'note.html#' + nx.id; $('b', a).textContent = nx.title;
       window.scrollTo(0, 0);
     }

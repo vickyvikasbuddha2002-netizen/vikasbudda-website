@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.066
+Consider a perfect cylindrical hole. Its permitted diameter runs from six to
+
+00:00:05.066 --> 00:00:10.555
+six point two millimetres. Assume fixed datum references and a straight parallel axis.
+
+00:00:10.555 --> 00:00:15.441
+The smallest hole removes the least metal. That is maximum material condition.
+
+00:00:15.441 --> 00:00:20.735
+For a shaft, the logic reverses. More material means a larger outside diameter.
+
+00:00:20.735 --> 00:00:24.834
+The drawing allows a position zone two tenths across at maximum material
+
+00:00:24.834 --> 00:00:28.934
+condition. This is a diameter. The axis may move only one tenth
+
+00:00:28.934 --> 00:00:31.325
+from the true centre at that size.
+
+00:00:31.325 --> 00:00:35.623
+Now measure a hole of six point one. It is one tenth
+
+00:00:35.623 --> 00:00:40.280
+larger than the minimum size. With this modifier, that difference becomes bonus tolerance.
+
+00:00:40.280 --> 00:00:44.629
+Add the bonus to the base diameter. The allowed zone is now
+
+00:00:44.629 --> 00:00:48.978
+three tenths across. A radial offset of fourteen hundredths gives a diametrical
+
+00:00:48.978 --> 00:00:50.790
+error of twenty eight hundredths.
+
+00:00:50.790 --> 00:00:54.895
+The axis fits the enlarged zone. With the same offset at minimum
+
+00:00:54.895 --> 00:00:59.685
+hole size, it would fail. Without the modifier, there is no automatic size bonus.
+
+00:00:59.685 --> 00:01:04.173
+What if the hole measures six point two one? Reject it for
+
+00:01:04.173 --> 00:01:08.662
+size. Extra location tolerance never fixes an oversized hole. Real inspection must
+
+00:01:08.662 --> 00:01:11.280
+also account for form and datum requirements.
+
