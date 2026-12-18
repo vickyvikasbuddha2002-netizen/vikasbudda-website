@@ -47,7 +47,7 @@ all('[data-topic]').forEach(b=>b.onclick=()=>{
  box.oninput()}
  ;(fit?$('#fit'):box).scrollIntoView({block:'nearest'})
 })
-const play=$('#play'),unit=$('#unit'),neck=$('#neck'),screen2=$('#lcd'),ctx=screen2.getContext('2d'),faces='Awake|Happy|Curious|Sleepy|Asleep|Surprised|Wink|Grumpy|Suspicious|Focused|Delighted|Love|Starstruck|Dizzy|Confused|Sad|Laughing|Shy|Excited|Scanning|Low power|Charging|Listening|Thinking|Party|Determined|Peekaboo|Chilly|Overheated|Victory'.split('|')
+const play=$('#play'),unit=$('#unit'),screen2=$('#lcd'),ctx=screen2.getContext('2d'),faces='Awake|Happy|Curious|Sleepy|Asleep|Surprised|Wink|Grumpy|Suspicious|Focused|Delighted|Love|Starstruck|Dizzy|Confused|Sad|Laughing|Shy|Excited|Scanning|Low power|Charging|Listening|Thinking|Party|Determined|Peekaboo|Chilly|Overheated|Victory'.split('|')
 let mood=0,x=0,z=0,fx=0,fz=0,born=0,raf,mode=0,timers=[],audio,muted=true,lastTouch=0
 function beep(p=560){if(!audio||muted)return;let osc=audio.createOscillator(),g=audio.createGain();osc.connect(g);g.connect(audio.destination);osc.frequency.value=p;let now=audio.currentTime;g.gain.setValueAtTime(.04,now);g.gain.exponentialRampToValueAtTime(.0001,now+.21);osc.start();osc.stop(now+.23)}
 $('#sound').onclick=()=>{audio??=new AudioContext();audio.resume();muted=!muted;$('#sound').textContent=muted?'Sound off':'Sound on';beep()}
@@ -55,17 +55,13 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches
 function face(i){mood=i;born=performance.now();$('#state').textContent=faces[i];beep(330+i*21);all('#choices button').forEach(b=>b.classList.toggle('on',b.textContent===faces[i]))}
 function paint(now){
  if(!play.open)return
- raf=requestAnimationFrame(paint)
+ raf=requestAnimationFrame(paint);tickRig(now)
  let i=mood,t=still?.45:(now-born)/1000,w=Math.sin(t*6),dance=i===24,sl=i===4
- if(now-lastTouch>2200)x=z=0
- fx+=(x-fx)*.12;fz+=(z-fz)*.12
- let X=sl?0:fx*43+(i===19?62*Math.sin(t*3):0),Y=fz*22
- unit.style.transform='translateX('+(dance?w*6:0)+'%) translateY('+(i===18||i===29?-Math.abs(w)*3:0)+'%)'
- neck.style.transform='translate('+fx*1.4+'%,'+(sl?3:1*fz+.42*Math.sin(3*t))+'%) rotate('+(fx*4+(dance?w*10:i===2||i===14?-10:i===27?Math.sin(t*43)*2:i===6?7:0))+'deg)'
+ let X=sl?0:fx*18+(i===19?21*Math.sin(t*3):0),Y=fz*25
  ctx.clearRect(0,0,640,300)
  let color=[7,20,28].includes(i)?'#ff683e':[11,17].includes(i)?'#ff8dbd':[21,29].includes(i)?'#71ffbe':[12,14].includes(i)?'#ffce67':dance?'hsl('+t*142+' 95% 74%)':'#cbebff'
  for(let side of [-1,1]){
- ctx.save();ctx.translate(320+side*124+X,150+Y);ctx.scale(side,1)
+ ctx.save();ctx.translate(320+side*180+X,150+Y);ctx.scale(side,1)
  ctx.strokeStyle=ctx.fillStyle=ctx.shadowColor=color;ctx.shadowBlur=15;ctx.lineWidth=23;ctx.lineCap='round';ctx.lineJoin='round'
  const rect=(a,b,r=23)=>{ctx.beginPath();ctx.roundRect(-a/2,-b/2,a,b,r);ctx.fill()},path=(...p)=>{ctx.beginPath();for(let j=0;j<p.length;j+=2)ctx.lineTo(p[j],p[j+1]);ctx.stroke()}
  let blink=Math.min(1,Math.abs(t%4.2-3.91)*12+.06)
@@ -85,23 +81,18 @@ function paint(now){
  else if(i===5){ctx.beginPath();ctx.arc(0,0,61,0,7);ctx.stroke()}
  else{
  if(i===7||i===25)ctx.rotate(-.39);if(i===8)ctx.rotate(.18)
- let h=sl||i===6&&side===1?14:i===3?38+18*w:i===26?14+90*Math.max(0,still?0:w):i===8?side===1?26:57:i===9?35:i===7?54:i===25?24:i===19?121:i===2?113+side*32:112
- rect(i===19?36:i===9?143:110,h)
+ let h=sl||i===6&&side===1?14:i===3?38+18*w:i===26?14+90*Math.max(0,still?0:w):i===8?side===1?26:57:i===9?35:i===7?54:i===25?24:i===19?121:i===2?129+side*32:136
+ rect(i===19?36:i===9?164:171,h)
  }
  ctx.restore()
- }}
+ }
+ drawEyes()
+}
 function stopTimers(){timers.forEach(clearTimeout);timers=[]}
 function later(fn,delay){timers.push(setTimeout(fn,delay))}
 function panel(title,hint,actions){
  $('#line').textContent=title;$('#hint').textContent=hint;$('#choices').replaceChildren()
  for(let [name,fn] of Object.entries(actions)){let b=el('button','',name);b.onclick=fn;$('#choices').append(b)}
-}
-function tab(i){
- mode=i;stopTimers();all('#tabs button').forEach((b,j)=>b.classList.toggle('on',i===j));$('#choices').className=i===2?'faces':''
- if(i===0){panel('Hey, I’m VIX.','Move your pointer or drag across my face. Tap my head or tickle my belly.',{'Say hello':()=>sequence([5,6,1]),'High five':()=>sequence([9,18,29]),'Make me dance':()=>sequence([22,24,24,10],1350),'Nap time':()=>sequence([3,4],900),'Surprise me':()=>face(Math.floor(Math.random()*30))});face(0)}
- if(i===1){panel('Your move.','Pick an activity. Watch my eyes for clues.',{'Copy my gaze':memory,'Rock, paper, scissors':rps,'Charge me up':charge,'Play peekaboo':peek,'Dance studio':dance,'Focus timer':focusTime});face(2)}
- if(i===2){panel('Expression library','Pick a face, then move around.',Object.fromEntries(faces.map((n,j)=>[n,()=>face(j)])));face(0)}
- $('#desk').scrollTop=0
 }
 function sequence(a,ms=700){stopTimers();face(a[0]);a.slice(1).forEach((v,j)=>later(()=>face(v),ms*(j+1)))}
 function again(title,hint,fn){stopTimers();panel(title,hint,{'Play again':fn,'All activities':()=>tab(1)})}
@@ -116,12 +107,166 @@ function memory(){
 function rps(){face(23);let moves=['Rock','Paper','Scissors'],bot=Math.floor(Math.random()*3);panel('One, two, three…','Pick your move.',Object.fromEntries(moves.map((n,j)=>[n,()=>{let r=(j-bot+3)%3;face([14,5,29][r]);again(['A tie!','You win!','I win!'][r],n+' against my '+moves[bot].toLowerCase()+'.',rps)}])))}
 function charge(){let n=0;face(20);panel('Battery low','Tap five times to bring me back.',{'Charge +20%':()=>{n+=20;face(21);$('#line').textContent=n+'%';if(n===100){sequence([18,11]);panel('Fully charged!','Ready for another round.',{'All activities':()=>tab(1)})}}})}
 function peek(){face(26);panel('Where did you go?','Wait until my eyes close, then reveal yourself.',{'Here I am':()=>{let hit=still||Math.sin((performance.now()-born)*.006)<0;face(hit?5:6);again(hit?'You surprised me!':'I saw you!','Try catching me mid-blink.',peek)}})}
-function dance(){panel('Dance studio','Tap out a rhythm. Turn on sound to hear each beat.',Object.fromEntries(['Bass','Clap','Spin','Finish'].map((n,j)=>[n,()=>{face([24,18,13,29][j]);beep([130,390,520,780][j])}]))) ;face(22)}
+function dance(){panel('Dance studio','Tap out a rhythm. Turn on sound to hear each beat.',Object.fromEntries(['Bass','Clap','Sweep','Finish'].map((n,j)=>[n,()=>{face([24,18,19,29][j]);beep([130,390,520,780][j])}]))) ;face(22)}
 function focusTime(){face(9);panel('Focus together','Keep this window open. I’ll celebrate when time is up.',Object.fromEntries([1,5,25].map(n=>[n+' min',()=>{let end=Date.now()+n*60000;panel('Ready','Focus session',{'Stop':()=>tab(1)});function tick(){let left=Math.ceil((end-Date.now())/1000);if(left<=0){face(29);again('Time’s up!','Take a short break.',focusTime);return}$('#line').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');later(tick,250)}tick()}])))}
+const floorV=$('#floor'),aim=$('#target'),bot=$('#cadBot'),glass=$('#glass'),bc=bot.getContext('2d'),gc=glass.getContext('2d'),feedback=$('#feedback')
+const clampV=(a,l,h)=>Math.max(l,Math.min(a,h)),N=innerWidth<700?480:680
+for(const canvas of [bot,glass])canvas.width=canvas.height=N
+let engine,busy=false,projected,pan=0,pitch=0,goalA=0,goalB=0,lastFrame=0,lastSend=0,action='',tapGame=null,pointer=null,hold,gesture=0,showcase=[],record=[],best=0,session=0
+function statusV(message){feedback.textContent=message}
+function loadRig(){
+ if(engine)return
+ const failed=()=>{$('#angles').textContent='Model unavailable';statusV('Reopen VIX to retry the model.');engine?.terminate();engine=null;busy=false}
+ try{
+ engine=new Worker('js/rig.js')
+ engine.onerror=failed
+ engine.onmessage=({data})=>{
+ busy=false;if(data.failed)return failed()
+ projected=data
+ bc.putImageData(new ImageData(data.pixels,N,N),0,0)
+ $('#angles').textContent='PAN '+Math.round(data.a)+'°   TILT '+Math.round(data.b)+'°'
+ drawEyes()
+ }
+ busy=true;engine.postMessage({w:N,a:pan,b:pitch})
+ }catch{failed()}
+}
+function drawEyes(){
+ if(!projected)return
+ gc.setTransform(1,0,0,1,0,0);gc.clearRect(0,0,N,N)
+ if(Math.abs(projected.a)>83)return
+ gc.setTransform(...projected.matrix)
+ gc.globalAlpha=clampV((83-Math.abs(projected.a))/12,0,1)
+ gc.drawImage(screen2,-20.4,-12.2,40.8,24.4)
+ gc.globalAlpha=1
+}
+function tickRig(now){
+ const dt=Math.min(.06,(now-lastFrame)/1000);lastFrame=now
+ let t=(now-born)/1000,manual=mode===2,active=now-lastTouch<2100
+ if(!active&&!manual&&!pointer){x=z=0;aim.hidden=true}
+ let A=manual?goalA:x*48,B=manual?goalB:-z*(z>0?15:20)
+ if(!manual&&mode===0){
+ if(mood===4){A=0;B=-15}
+ else if(!active&&!pointer&&!still){
+ if(mood===24){A=31*Math.sin(4.7*t);B=4+11*Math.sin(9.4*t)}
+ else if(mood===19){A=59*Math.sin(2.5*t);B=4}
+ else if([1,6,29,16].includes(mood)&&t<1.45){B=4+11*Math.sin(t*9);A=0}
+ else if(t>7){A=13*Math.sin(t*.86);B=4+3*Math.sin(t*1.3)}
+ }
+ }
+ if(mode===1&&!still&&mood===24){A=30*Math.sin(t*5);B=5+10*Math.sin(10*t)}
+ if(mode===1&&mood===19)A=50*Math.sin(t*4)
+ if(action==='trick'||action==='routine'){A=goalA;B=goalB}
+ A=clampV(A,-90,90);B=clampV(B,-15,20)
+ let step=(v,d,s)=>Math.abs(d-v)<.1?d:v+clampV((d-v)*(1-Math.exp(-dt*13)),-dt*s,dt*s)
+ pan=step(pan,A,170);pitch=step(pitch,B,100)
+ fx=clampV((A-pan)/24+pan/110,-1,1);fz=clampV((pitch-B)/16-pitch/50,-1,1)
+ if(engine&&!busy&&now-lastSend>25&&(!projected||Math.abs(pan-projected.a)>.08||Math.abs(pitch-projected.b)>.08)){
+ busy=true;lastSend=now;engine.postMessage({a:pan,b:pitch})
+ }
+}
+function resetStage(){
+ stopTimers();clearTimeout(hold);tapGame=null;action='';x=z=goalA=goalB=lastTouch=0;pointer=null;aim.hidden=true;floorV.dataset.signal='';statusV('')
+}
+function trick(name,steps,ms=650){
+ resetStage();action='trick';statusV(name)
+ steps.forEach(([a,b,f],j)=>later(()=>{goalA=a;goalB=b;face(f)},ms*j))
+ later(()=>{action='';statusV('');face(0)},ms*steps.length)
+}
+function pat(head){
+ if(mood===4){resetStage();sequence([3,5,1],550);statusV('I’m awake.');return}
+ if(head)trick('That got my attention.',[[0,14,5],[10,3,6],[0,8,11]],520)
+ else trick('Hey, that tickles!',[[-14,-9,5],[16,6,16],[-10,-8,16],[0,3,10]],350)
+}
+function nap(){resetStage();sequence([3,4],750);statusV('Tap my face to wake me.')}
+function tab(i){
+ session++;resetStage();mode=i;$('#pilot').hidden=i!==2
+ all('#tabs button').forEach((b,j)=>{b.classList.toggle('on',i===j);b.setAttribute('aria-pressed',j===i)})
+ $('#choices').className=i===3?'faces':''
+ if(i===0){
+ panel('Hey, I’m VIX.','Move your finger across my face. Tap my head or chest, or hold my head to put me to sleep.',{
+ 'Say hello':()=>trick('Hello there.',[[-22,6,2],[0,15,5],[0,-7,6],[0,9,1]],450),
+ 'Yes or no?':()=>Math.random()<.5?trick('Yes.',[[0,15,1],[0,-13,1],[0,15,1],[0,-12,1],[0,5,10]],320):trick('No.',[[-32,2,8],[32,2,8],[-32,2,8],[0,2,6]],440),
+ 'High five':()=>{resetStage();face(9);statusV('Tap my face for a high five.');tapGame=()=>trick('Nice one!',[[0,17,5],[0,-8,18],[0,8,29]],400)},
+ 'Dance':()=>trick('Follow the beat.',[[-34,12,24],[0,-10,18],[34,10,24],[0,-10,18],[-32,14,24],[32,5,24],[0,10,29]],440),
+ 'Nap time':nap,'Play a game':()=>tab(1)});face(0)
+ }
+ if(i===1){panel('Your move.','Choose a challenge. Watch my eyes and my head for the cue.',{'Quick draw':reaction,'Copy my gaze':memory,'Rock, paper, scissors':rps,'Play peekaboo':peek,'Charge me up':charge,'Dance studio':dance,'Focus timer':focusTime});face(2)}
+ if(i===2){
+ panel('Direct my gaze.','Drag on VIX or use the sliders. Save up to eight poses, then play your own sequence.',{
+ 'Save pose':()=>{if(record.length===8)return statusV('Eight poses saved. Play or clear the sequence.');record.push([goalA,goalB]);beep(670);saved()},
+ 'Play sequence':routine,'Centre':()=>{stopTimers();action='';setPose(0,0);face(0);saved()},
+ 'Clear poses':()=>{stopTimers();action='';record=[];saved();face(0)}})
+ setPose(0,0);saved();face(0)
+ }
+ if(i===3){panel('30 expressions.','Pick an expression, then drag across VIX to guide its gaze.',Object.fromEntries(faces.map((n,j)=>[n,()=>face(j)])));face(0)}
+ $('#desk').scrollTop=0
+}
+function saved(){statusV(record.length?record.length+' / 8 saved  ·  '+record.map(([a,b])=>a+'°/'+b+'°').join('  '):'Pan ±90°   ·   Tilt −15° to +20°')}
+function setPose(a,b){goalA=Math.round(clampV(a,-90,90));goalB=Math.round(clampV(b,-15,20));$('#pan').value=goalA;$('#pitch').value=goalB;all('#pilot output').forEach((el,j)=>el.textContent=(j?goalB:goalA)+'°')}
+for(let input of all('#pilot input'))input.oninput=()=>{stopTimers();action='';setPose(+$('#pan').value,+$('#pitch').value);saved()}
+function routine(){
+ if(!record.length)return statusV('Move the head, then save a pose first.')
+ stopTimers();action='routine'
+ let list=record.slice()
+ list.forEach(([a,b],j)=>later(()=>{setPose(a,b);face([2,6,9,1][j%4]);statusV('Playing pose '+(j+1)+' of '+list.length)},1550*j))
+ later(()=>{action='';face(0);saved()},1550*list.length)
+}
+function reaction(){
+ resetStage();let start=0,round=0,score=[]
+ function ready(){
+ start=0;floorV.dataset.signal='wait';face(9)
+ panel('Wait for green.','When my eyes turn green, tap me as fast as you can. Three rounds.',{'Tap VIX':respond,'Exit game':()=>tab(1)})
+ statusV('Round '+(round+1)+' / 3');tapGame=respond
+ later(()=>{floorV.dataset.signal='go';face(29);$('#line').textContent='Tap now!';start=performance.now()},1300+Math.random()*2200)
+ }
+ function respond(){
+ if(tapGame!==respond)return
+ let ms=Math.round(performance.now()-start)
+ tapGame=null;floorV.dataset.signal='';stopTimers()
+ if(!start){face(8);again('Too soon!','Wait for the green eyes.',reaction);statusV('');return}
+ score.push(ms);round++;face(10)
+ if(round===3){
+ let avg=Math.round(score.reduce((a,b)=>a+b)/3);best=best?Math.min(best,avg):avg
+ again(avg+' ms average',score.join(' · ')+' ms',reaction);statusV('Session best · '+best+' ms')
+ }else{panel(ms+' ms','Get ready for the next round.',{});later(ready,1100)}
+ }
+ ready()
+}
 all('#tabs button').forEach((b,i)=>b.onclick=()=>tab(i))
-$('#floor').onpointermove=e=>{if(mode===1)return;let r=$('#floor').getBoundingClientRect();x=(e.clientX-r.left)/r.width*2-1;z=(e.clientY-r.top)/r.height*2-1;lastTouch=performance.now()}
-function poke(head){let asleep=mood===4;if(mode!==0)tab(0);sequence(asleep?[3,5,1]:head?[6,11]:[5,16,10])}
-$('#pat').onclick=()=>poke(true);$('#belly').onclick=()=>poke(false)
-function meet(){play.showModal();tab(0);sequence([6,1,0]);cancelAnimationFrame(raf);paint(performance.now())}
-play.onclose=()=>{stopTimers();cancelAnimationFrame(raf);x=z=0}
+function track(e){
+ let r=floorV.getBoundingClientRect(),X=(e.clientX-r.left)/r.width,Y=(e.clientY-r.top)/r.height
+ if(mode===1||tapGame||mood===4&&mode===0)return
+ if(mode===2&&!pointer)return
+ if(pointer&&action){stopTimers();action=''}
+ if(action)return
+ x=clampV((X-.5)*2.4,-1,1);z=clampV((Y-.36)*2.9,-1,1);lastTouch=performance.now()
+ if(mode===2)setPose(90*x,-z*(z>0?15:20))
+ aim.hidden=false;aim.style.left=100*X+'%';aim.style.top=100*Y+'%'
+}
+floorV.onpointerdown=e=>{
+ if(pointer||!e.isPrimary)return
+ let r=unit.getBoundingClientRect(),h=(e.clientY-r.top)/r.height
+ pointer={id:e.pointerId,x:e.clientX,y:e.clientY,head:h<.5,moved:false};floorV.setPointerCapture(e.pointerId)
+ if(tapGame){let fn=tapGame;pointer.moved=true;fn();return}
+ if(mode===0&&pointer.head&&mood!==4)hold=setTimeout(()=>{if(pointer&&!pointer.moved)nap()},680)
+ if(mode===2)track(e)
+}
+floorV.onpointermove=e=>{
+ if(pointer&&pointer.id!==e.pointerId)return
+ if(pointer&&Math.hypot(pointer.x-e.clientX,pointer.y-e.clientY)>7){pointer.moved=true;clearTimeout(hold)}
+ if(pointer?.moved||!pointer&&e.pointerType==='mouse')track(e)
+}
+floorV.onpointerup=e=>{
+ clearTimeout(hold);if(!pointer||e.pointerId!==pointer.id)return
+ const p=pointer;pointer=null;aim.hidden=true
+ if(!p.moved&&mode===0)pat(p.head)
+}
+floorV.onpointercancel=()=>{pointer=null;clearTimeout(hold);aim.hidden=true}
+floorV.onpointerleave=()=>{if(!pointer)aim.hidden=true}
+function meet(){
+ if(!play.open)play.showModal()
+ tab(0);loadRig();cancelAnimationFrame(raf);lastFrame=performance.now();paint(lastFrame)
+ if(!still)trick('Try dragging left and right.',[[-16,5,2],[0,10,6],[0,3,1]],480)
+}
+play.onclose=()=>{resetStage();cancelAnimationFrame(raf);pan=pitch=0}
 if(location.hash==='#play')meet()
