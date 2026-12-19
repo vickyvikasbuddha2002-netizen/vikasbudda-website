@@ -1,0 +1,11 @@
+set -e
+mkdir -p site/dist
+cat start.js extra.js eyes.js soft.js app.js > full.js
+./node_modules/.bin/esbuild full.js --bundle --minify --outfile=out.js
+cp node_modules/fflate/LICENSE site/dist/FFLATE-LICENSE.txt
+python - <<'PY'
+from pathlib import Path
+import base64
+p=Path
+p('../vix.html').write_text(p('template').read_text().replace('POSTER64',base64.b64encode(p('poster.png').read_bytes()).decode()).replace('MODEL64',p('model.txt').read_text()).replace('JSBUNDLE',p('out.js').read_text().replace('</script','<\\/script')))
+PY

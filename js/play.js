@@ -1,7 +1,7 @@
 const doc=document
 function el(t,c,v){let a=doc.createElement(t);if(c)a.className=c;if(v)a.textContent=v;return a}
   function fig(key) { var f = (window.FIGS || {})[key]; if (!f) return null; var e = el('figure', 'fig'), s = el('div', 'fig-scroll'); s.innerHTML = f.svg; e.appendChild(s); var c = el('figcaption'); c.appendChild(el('b', '', f.caption[0])); c.appendChild(doc.createTextNode(f.caption[1] || '')); e.appendChild(c); return e; }
-  function inl(t, n) { String(t).split(/(`[^`]+`)/).forEach(function (p) { if (p.length > 2 && p[0] === '`' && p[p.length - 1] === '`') n.appendChild(el('code', '', p.slice(1, -1))); else if (p) n.appendChild(doc.createTextNode(p)); }); }
+  function inl(t, n) { String(t).split(/(`[^`]+`|[*][*].+?[*][*])/).forEach(function (p) { if (p.length > 2 && p[0] === '`' && p[p.length - 1] === '`') n.appendChild(el('code', '', p.slice(1, -1))); else if(p.startsWith('**')) n.appendChild(el('strong','',p.slice(2,-2))); else if (p) n.appendChild(doc.createTextNode(p)); }); }
   function renderBody(text, T) {
     String(text || '').replace(/\r\n/g, '\n').split(/\n{2,}/).forEach(function (blk) {
       var L = blk.split('\n').filter(function (l) { return l.trim(); }); if (!L.length) return;
