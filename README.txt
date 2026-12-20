@@ -9,11 +9,10 @@ VIX R09 runs on the homepage and in vix.html. Play with VIX opens the updated R0
 Editing
 The deployed HTML, custom CSS, JS and media are included. The optional studio-source folder is for rebuilding vix.html. In that folder run npm ci followed by bash bundle with Python 3 installed. Keep the other files together. Review contact details and rights to downloadable assets before public release.
 
-V12   /   Interaction guide
-Choose Assemble or scroll past the VIX case study. Scroll in either direction or use Play build for a roughly 20-second tour. Enable sound with the speaker or Sound off button. Inspect parts opens the full viewer with orbit, zoom, part isolation and timeline. Both USDZ files are static views for Quick Look.
 
-The assembly uses 96 R09 part instances. The HD files preserve the full available tessellations from the STEP and reference shapes. The moving tools, simultaneous fastener groups, travel and assembly order are explanatory illustrations. They do not certify the fit, cable paths, tool clearance, torque or manufacturing order. No mechanical design revisions were made.
+V13   /   Interaction guide
+The website is index.html at the ZIP root. Choose Assemble to enter the 93-step guide. Scroll to scrub, use the arrows to play one operation at a time or select a step to inspect its seated position. Replay repeats just that operation. Play continues through the guide, normally six seconds per operation. Choose 0.5× for twelve seconds. Angle changes the camera. Auto cut exposes selected details, Section cuts through the focus and Solid restores the surrounding assembly. All parts opens vix.html with orbit, isolation and zoom. The two Quick Look files show the earlier R09 reference without the proposed shelf or supports.
 
-The Puck uses the project enclosure mesh with a simulated bottle. Sip subtracts 50 g, counted as 50 ml of water after settling. Refill restores 500 ml without adding to intake. This demo does not connect to a real scale. Gallery motion uses the original study meshes with illustrative finishes. The valve is labelled by its ball and quarter-turn lever. The connector studies turn as whole parts.
+The Hydration Puck uses the project enclosure and an illustrative bottle. The automatic example is independent of the interactive intake total. Turn on sound and use Restart to hear the whole sequence. Sip, Refill and Reset run the manual simulation. The demo is offline and uses no real sensor data.
 
-Host the entire extracted folder at the site root. Preserve the two large USDZ assets under assets/ when deploying. Sound is synthesized locally. Hardware acceleration is recommended. The studio-source bundle now rebuilds vix.html, hero.html and lab.js.
+The two STEP files are complementary proposals, not a full robot export. Read assets/Fit-review.txt before using them. Keep the 3D source together in studio-source. Run npm ci and bash bundle in that directory to rebuild lab.js and vix.html. The steps are embedded in app.js and mirrored in guide.js and guide.json. The assembly controls are in sequence.js. No live website settings have been changed.

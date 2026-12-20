@@ -56,7 +56,57 @@ puck.insertAdjacentHTML('afterbegin','<div class="readout" aria-live="polite">50
 q('#viewer .controls').insertAdjacentHTML('afterbegin','<button id="sipNow">Sip 50 ml</button><button id="pauseLab">Pause</button>')
 const buttons=['#sipSmall','#sipNow','#drink','#fill','#clear','#fillSmall']
 function update(text){q('.readout').textContent=text;if(active?.id===2)caps.textContent=text}
+let demo=-1,demoSeen=false,clock=0,stageNo=-1,level=500,manualCam=false
+const story=[
+ [0,'01   /   Baseline','500 ml on the Puck','The load cell takes a stable reading with the bottle at rest.'],
+ [2.7,'02   /   Lift','Reading paused','The bottle is off the scale. Removing it does not count as a drink.'],
+ [4.2,'03   /   Drink','50 ml leaves the bottle','Watch the water line. The Puck waits for the bottle to return.'],
+ [7,'04   /   Weigh','450 ml remaining','The HX711 digitises the load cell signal. Wait for a steady reading.'],
+ [9.2,'05   /   Difference','50 g less  ≈  50 ml','The ESP32 credits the difference for water. A spill can look like a sip.'],
+ [12.6,'06   /   Refill','Back to 500 ml','A weight increase resets the baseline. The intake total stays at 50 ml.'],
+ [16.8,'07   /   Result','50 ml counted','Illustrative cycle complete. Try your own sip or refill below.']]
+puck.insertAdjacentHTML('afterbegin','<div id="hydroCard"><span id="hStage">3D WALKTHROUGH</span><strong id="hTitle">How a sip registers</strong><p id="hNote">Watch the bottle lift and return to the scale.</p><progress id="hProgress" max="18" value="0"></progress><button id="hPlay">Watch cycle</button> <button id="hAgain">Restart</button> <button class="sfx">Sound off</button></div>')
+q('.demo .sfx').remove()
+function demoStart(){
+ if(busy)return
+ demoSeen=true;demo=0;stageNo=-1;clock=performance.now();q('#hPlay').textContent='Pause';q('.readout').textContent='Example cycle · separate from your intake'
+}
+function restore(){
+ demo=-1;water=ml;level=ml;q('#hPlay').textContent='Watch cycle';q('.readout').textContent=ml+' ml on scale · '+total+' ml today'
+}
+q('#hAgain').onclick=demoStart
+let hold=false
+q('#hPlay').onclick=()=>{if(demo<0){hold=false;demoStart()}else{hold=!hold;q('#hPlay').textContent=hold?'Resume':'Pause'}}
+q('#hAgain').onclick=()=>{hold=false;demoStart()}
+function showCycle(ms){
+ if(demo<0)return 0
+ let dt=Math.max(0,Math.min(.35,(ms-clock)*.001));clock=ms
+ if(!hold&&!dlg.open&&puck.getBoundingClientRect().bottom>170&&puck.getBoundingClientRect().top<innerHeight-170)demo+=dt
+ let n=story.findLastIndex(v=>v[0]<=demo)
+ if(stageNo!==n){
+ stageNo=n;let [at,tag,title,note]=story[n];q('#hStage').textContent=tag;q('#hTitle').textContent=title;q('#hNote').textContent=note
+ if(n===2||n===5)window.labFX('pour')
+ if(n===4||n===6)window.labFX('ready')
+ }
+ for(let s of [7.45,16])if(demo>=s&&demo-dt<s&&!hold)window.labFX('land')
+ q('#hProgress').value=demo
+ level=500-50*ease((demo-4.2)/1.65)+50*ease((demo-13.4)/1.6)
+ water=level
+ if(demo>=18){restore();return 0}
+ return ease((demo-2.7)/1.15)-ease((demo-6.3)/1.15)+ease((demo-12.6)/.8)-ease((demo-15)/1)
+}
+function follow(m,h){
+ let t=demo<0?0:demo,close=ease((t-7.6)/1.7)-ease((t-10.8)/1.65),line=ease((t-3.35)/1.4)-ease((t-5.65)/1.25)
+ let a=1.05+.85*Math.sin(t*.38)+.85*close,b=.15+.38*(.5+.5*Math.cos(t*.74))-.32*line
+ let focus=-.645*close+.45*line+.10*h,d=4.13-2.12*close-1.64*line+.35*h
+ m.cam.position.set(Math.sin(a)*Math.cos(b)*d,focus+Math.sin(b)*d,Math.cos(a)*Math.cos(b)*d)
+ m.cam.lookAt(0,focus,0)
+}
+
 function simulate(mode){
+ demoSeen=true;if(demo>=0)restore()
+ q('#hStage').textContent='MANUAL TEST';q('#hTitle').textContent='Try a sip or refill';q('#hNote').textContent='Only a decrease between stable readings adds to intake.';q('#hProgress').value=0
+
  if(busy)return
  if(!mode){change(0);water=500;update('500 ml · Bottle on scale');refresh();return}
  if(!ml&&mode===1)mode=2
@@ -68,8 +118,8 @@ function refresh(){
 buttons.forEach((b,i)=>q(b).onclick=()=>simulate([1,1,1,2,0,2][i]))
 function animate(ms){
  if(!anim)return 0
- let t=(ms-anim.start)/1000
- if(t>.44&&!anim.phase){anim.phase=1;window.labFX('water');update(anim.mode===1?'Taking a sip · Scale unloaded':'Refilling · Scale unloaded')}
+ let t=(ms-anim.start)/1700
+ if(t>.44&&!anim.phase){anim.phase=1;window.labFX('pour');update(anim.mode===1?'Taking a sip · Scale unloaded':'Refilling · Scale unloaded')}
  water=anim.from+(anim.to-anim.from)*ease((t-.47)/.75)
  if(t>1.73&&anim.phase===1){anim.phase=2;window.labFX('land');update('Bottle returned · Settling…')}
  if(t>2.16){water=anim.to;change(anim.mode);update((anim.mode===1?'−50 g  →  +50 ml':'Refill excluded')+'  ·  '+total+' ml today');window.labFX('ready');busy=false;anim=null;refresh();return 0}
@@ -79,7 +129,7 @@ function pose(m,t,h,modal){
  const {id,parts,bottle,top,liquid,clip,scene,group}=m
  if(id===0)parts.forEach(p=>p.rotation.x=t*p.userData.r)
  if(id===1)for(let j of [1,5])parts[j].rotation.y=1.571*ease(.5-.72*Math.cos(t*1.4))
- if(bottle){bottle.position.y=21.99+h*39;bottle.position.x=-1.928+h*12;liquid.scale.y=Math.max(.02,water*.26);liquid.position.y=3+water*.13;top.position.y=3+water*.26;liquid.visible=top.visible=!!water}
+ if(bottle){bottle.position.y=21.99+h*39;bottle.position.x=-1.928+h*13;liquid.scale.y=Math.max(.02,water*.26);liquid.position.y=3+water*.13;top.position.y=3+water*.26;liquid.visible=top.visible=!!water}
  clip.constant=modal?(+q('#slice').value/100*2.44-1.22):2
  scene.traverse(o=>{if(o.isMesh){o.material.wireframe=modal&&wire;o.material.clippingPlanes=modal&&q('#slice').value<100?[clip]:null}})
 }
@@ -92,6 +142,7 @@ function render(m,w,h){
  if(renderer.domElement.width!==w||renderer.domElement.height!==h)renderer.setSize(w,h,false)
  renderer.render(m.scene,m.cam)
 }
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!demoSeen&&!busy&&!matchMedia('(prefers-reduced-motion: reduce)').matches)get(2).then(()=>{if(!demoSeen)demoStart()})},{threshold:.48}).observe(puck)
 const watch=new IntersectionObserver(rows=>rows.forEach(e=>{
  let a=tiles.find(t=>t.host===e.target);a.visible=e.isIntersecting
  if(a.visible&&!a.m)get(a.id).then(m=>{a.m=m}).catch(e=>console.warn(e))
@@ -119,15 +170,17 @@ window.inspectModel=async(id,name)=>{
  controls?.dispose();active=m;q('#sipNow').hidden=id!==2;q('#pauseLab').hidden=id>1;caps.textContent=desc[id]
  viewport.querySelector('canvas')?.remove();viewport.prepend(renderer.domElement)
  controls=new OrbitControls(m.cam,renderer.domElement);controls.enableDamping=true;controls.enablePan=false;controls.minDistance=1.35;controls.maxDistance=20
- reset();spin=id>=3;labels()
+ reset();spin=id>=2;labels()
  }catch(e){console.warn(e);caps.textContent='3D unavailable. Showing the CAD study.';viewport.style.background='center/contain no-repeat url(r'+id+'.webp)'}
 }
 let lastTile=0
 function loop(ms){
  requestAnimationFrame(loop)
  const dt=Math.min(.08,(ms-then)/1000);then=ms
- let h=animate(ms);if(!renderer)return
+ let h=demo>=0?showCycle(ms):animate(ms);if(!renderer)return
  if(active&&dlg.open){
+ if(active.id===2&&demo>=0)restore()
+
  if(!paused)motion+=dt;controls.autoRotate=spin;controls.autoRotateSpeed=2;controls.update(dt);pose(active,motion,h,true)
  let scale=Math.min(2,devicePixelRatio);render(active,Math.round(viewport.clientWidth*scale),Math.round(viewport.clientHeight*scale));return
  }
@@ -136,7 +189,7 @@ function loop(ms){
  if(!visible||!m||!host.offsetWidth)continue
  let w=id===2?620:420,H=id===2?645:w
  if(canvas.width!==w){canvas.width=w;canvas.height=H;canvas.style.display='block';img.style.display='none'}
- camera(m,ms/1000,w/H);pose(m,ms/1000,h,false);render(m,w,H)
+ if(id===2&&demo>=0)follow(m,h);else camera(m,ms/1000,w/H);pose(m,ms/1000,h,false);render(m,w,H)
  let ctx=canvas.getContext('2d');ctx.clearRect(0,0,w,H);ctx.drawImage(renderer.domElement,0,0)
  }
 }

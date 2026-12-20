@@ -33,3 +33,39 @@
 #bench iframe{mask-image:linear-gradient(transparent,#000 5%,#000 95%,transparent)}
 .puck canvas{filter:drop-shadow(0 12px 10px #30231724)}
 #viewer .controls button:disabled,.puck button:disabled{opacity:.6}
+#build{height:2350svh}#bench iframe{top:7%;height:67%}
+#bench header{top:3%;justify-content:flex-start}#step{margin-right:auto}
+#bench footer{bottom:3%;display:grid;grid-template-columns:1fr minmax(325px,360px);gap:3vw}
+#bench h2{font-size:clamp(32px,3.3vw,54px);margin:7px 0 0}
+#bench p{margin-top:7px;font-size:16px;line-height:1.42}
+#operation{font:600 12px monospace;letter-spacing:.04em;text-transform:uppercase;color:#77dbc6}
+#bench .transport{display:grid;grid-template-columns:1fr;gap:7px;min-width:0}
+#bench .transport div{display:flex;align-items:center;justify-content:space-between;gap:5px}
+#bench button,#bench a,#bench select{margin:0;font-size:14px;padding:9px 13px}
+#bench a{padding-inline:0}#bench select{border:1px solid #ffffff2a;border-radius:7px;background:#1e2022;color:#fff;width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+#bench #go{background:#ff642f;color:black;min-width:70px}
+#bench button:disabled{opacity:.4}
+@media(max-width:740px) and (min-height:536px){
+#bench footer{grid-template-columns:100%;gap:10px;bottom:2.3%}
+#bench footer .how{min-height:136px}#bench iframe{top:9%;height:calc(89% - 286px)}
+#bench h2{font-size:29px}#bench p{font-size:14px}#bench button,#bench a,#bench select{font-size:13px;padding:8px 11px}
+#bench header{gap:4px;top:2%}#bench .transport{width:100%;align-items:stretch}
+#operation{font-size:10px}#bench .preAssembly{height:44%;top:10%}}
+@media(max-height:535px){#bench footer{display:block;width:45%}#bench footer .how{min-height:0;margin-bottom:6px}#bench iframe{height:100%;top:0}#bench .transport{gap:3px}#bench p{font-size:12px}#bench button,#bench a,#bench select{font-size:12px;padding:5px 8px}#bench h2{font-size:23px}}
+#bench footer>.transport:last-child{display:grid!important;grid-template-columns:minmax(0,1fr);width:100%;gap:7px;align-items:center}
+#bench .transport>div{min-width:0}#bench .transport select{width:100%;min-width:0;display:block}
+@media(max-width:740px) and (min-height:536px){#bench iframe{height:calc(89% - 286px)}#bench footer .how{min-height:132px}#bench .transport button,#bench .transport a{font-size:12px;padding:9px 10px}#bench footer{gap:5px}#bench footer>.transport:last-child{gap:6px}}
+@media(max-width:365px){#bench .transport button,#bench .transport a{padding:7px 8px}#bench h2{font-size:24px}#bench p{font-size:13px}#bench #go{min-width:55px}}
+#work .puck{position:relative;align-self:center;max-width:100%;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 44% 29%,#34434c,#141b22 44%,#101417 78%);border-radius:20px;padding:16px 16px 24px;color:#fafafa}
+#work .puck canvas{max-height:49svh;width:min(100%,47svh);filter:drop-shadow(0 12px 11px #0005)}
+#work .puck .readout{font-size:13px;color:#c6d6da;order:2;margin-top:18px}
+#work .puck .demo{order:3}#work .puck>button{order:4;color:#b8c7cd;background:none;border-bottom:1px solid #ffffff38;border-radius:0;padding:2px}
+#hydroCard{width:100%;text-align:left;padding:0 3%;line-height:1.2}
+#hStage{font:600 12px monospace;color:#84dee9;letter-spacing:.085em}
+#hTitle{display:block;font-size:clamp(23px,2.15vw,33px);letter-spacing:-.04em;margin:9px 0 4px}
+#work #hNote{font:14px/1.5 I,Arial;color:#c5cdd3;min-height:63px;margin:0}
+#work #hydroCard button{padding:9px 12px;font-size:13px;background:#242b30;border:1px solid #fff2}
+#work #hydroCard #hPlay{color:#0a171c;background:#96d8e3}
+#hProgress{display:block;width:100%;height:4px;margin:4px 0 15px;accent-color:#9de5f3}
+#hProgress::-webkit-progress-bar{background:#ffffff22}#hProgress::-webkit-progress-value{background:#9de5f3}
+@media(max-width:390px){#work #hydroCard button{padding:9px;font-size:12px}}

@@ -1,0 +1,18 @@
+VIX   /   R09 geometry with V13 mounting proposals
+Engineering review only. Do not release for production.
+
+The 115-item web inspector includes the 96 original items, 18 proposed support sets (37 separate solids) and the removable pan shelf. See VIX-Parts.csv for the corresponding P numbers, steps and checks. STEP coordinates use the original R09 millimetre frame with Z up. Align origins. Replace the original drive tray with VIX-Drive-Tray.step. Do not superimpose the old tray. VIX-Supports.step contains the proposed supports, including thin bond regions. The USDZ files remain the original HD views.
+
+What changed
+The servo platform obstructed the vertical motor approach in R09. The new tray keeps the posts and splits off the platform. Seat and clamp the motors first. The shelf lands on the posts after the motors. Design and test the shelf joint and servo hold-down under reversing load.
+The teal interfaces represent insulating spacers, bedding, thin adhesive regions and guides. They are not purchased components. The 0.025 mm baffle seams represent bond regions, not FDM walls. Each proposed set reaches its board or component and its host in nominal CAD. Static contact alone does not secure a board. Verify available bearing area, isolation, adhesive thickness, tolerance, cure, temperature and service access. Do not rely on these supports alone to retain a moving servo or battery.
+
+Assembly limits
+• The shell stations show the drive, electronics, sensor floor and head separately. Join checks show registered positions. They do not demonstrate an unobstructed assembly path between stations.
+• The upper electronics cavity has integral ledges. The converter pair needs a removable cassette or accessible side cover. Only short final seating motions are illustrated for some boards. The charging connector catches the rear opening, the switch collides with the converter and the ToF package catches the front wall. Prototype removable port and front sensor brackets. Provide a tolerance allowance for the optical window.
+• The tilt servo catches the front boss and shell. Consider a removable cheek and a captive servo clamp. Prove lateral access to the spline screw and carrier before closing the face. Do not drop a finished head straight through the neck. Check horn retention, shaft support, cable strain relief and sweep with a real harness.
+• Resolve the two caster patterns against the supplied flanges. Check both balls against the tyre contact plane under load. The seated wheels do not prove shaft grip, tyre stretch or retention. Provide a hub lock, a secure cell holder and strain relief. Wiring, plugs, charger access and moving clearances need a physical mock-up.
+
+Checks performed
+The web guide uses mesh sampling at 0.4 mm intervals along selected translations, starting at 0.2 mm from seat. This is a screening test, not continuous collision detection. It excludes the intended insert/pilot and screw/thread contacts, containment without surface crossing, tiny overlaps, deformation, and tooling and cable sweeps. Contact flags also occur at compliant seats and tyre beads. The guide shows blocked rigid approaches in position or stages the interface after placement. Drivers and heat tips are illustrative. Travel and rotation are visual cues, not tightening specifications. Each original fastener has its own guide step.
+The proposed supports were checked for nominal contact with the two adjoining CAD bodies and screened against original solid geometry. The two STEP files were reimported as 37 and 2 valid solids. No physical testing or manufacturing approval is implied.

@@ -1,15 +1,5 @@
 ;(()=>{
 const q=s=>document.querySelector(s),block=q('#build'),frame=q('#assembly'),run=q('#run'),fx=q('#fx')
-const shots=[
-[0,'Anatomy of VIX','Scroll to assemble 96 parts, from the drive tray to the display.'],
-[2,'Seat the inserts','A heated tip seats the brass inserts in the tray. Their threads hold the motor clamps.'],
-[5,'Clamp the motors','Two N20 motors drop into their saddles. M2 screws tighten the bridges over them.'],
-[10,'Power the drive','The cell, driver and sensors fit above the motors. Each wheel turns independently.'],
-[14,'Close the base','M3 × 8 screws secure the deck from below. The floor follows with its own fasteners.'],
-[18.8,'Stack the pivot','The lower servo turns the carrier. The wide collar keeps the joint low.'],
-[21.6,'Build the head','The second servo nods the head. The camera and audio boards share the space behind the LCD.'],
-[25,'Secure the display','Fasten the carrier, then cover the screws with the mask, smoked window and bezel.'],
-[30,'First light','The two-inch LCD wakes up. Pan turns the head and tilt sets the gaze.']]
 function sound(kind){
  if(muted||!audio)return
  const a=audio,start=a.currentTime
@@ -21,29 +11,53 @@ function sound(kind){
  if(kind==='press'){noise(4100,.38,.14);tone(480,170,.22,.13,.028)}
  if(kind==='drive'){tone(240,520,.48,0,.03,'triangle');noise(1250,.43,.16);for(let i=0;i<6;i++)tone(1580,390,.043,i*.068,.024);tone(315,80,.12,.43,.11)}
  if(kind==='land'){tone(150,55,.18,0,.13);tone(920,370,.07,.009,.036);noise(280,.08,.32)}
+ if(kind==='pour'){
+ noise(1150,1.22,.13);noise(340,1.38,.22)
+ for(let i=0;i<23;i++){let f=170+Math.random()*440;tone(f,f*1.88,.07+Math.random()*.12,i*.052,.018+Math.random()*.022)}
+ for(let t of [.12,.54,.93])tone(125,295,.24,t,.054)
+ }
  if(kind==='water'){for(let i=0;i<5;i++)tone(280+75*i,670+148*i,.13,.087*i,.043);noise(740,.41,.13)}
  if(kind==='ready'){tone(554,554,.34,0,.045);tone(831,831,.45,.1,.045)}
 }
 window.labFX=sound
 document.addEventListener('click',e=>{if(e.target.closest('.sfx'))fx.click();document.querySelectorAll('.sfx').forEach(b=>{b.textContent=muted?'Sound off':'Sound on';b.setAttribute('aria-pressed',!muted)})})
-let on=false,ready=false,auto=false,p=0,prev=0,ix=-1,last=0,raf=0
-function stop(){auto=false;run.textContent=p>.998?'Replay':'Play build'}
+const S=window.buildGuide,N=S.length,bench=q('#bench')
+bench.querySelector('header').innerHTML='<span id="step"></span><button class="sfx">Sound off</button><a href="#work">Puck ↓</a>'
+bench.querySelector('footer').innerHTML='<div class="how"><span id="operation"></span><h2 id="buildTitle"></h2><p id="buildCopy"></p></div><div class="transport"><div><button id="backStep" aria-label="Previous step">←</button><button id="go">Play</button><button id="nextStep" aria-label="Next step">→</button><button id="repeat">Replay</button><button id="speed">1×</button></div><select id="jump" aria-label="Select assembly step"></select><div><button id="cutaway">Auto cut</button><button id="turn">Angle</button><a href="vix.html">All parts ↗</a></div></div>'
+const jump=q('#jump'),play=q('#go')
+S.forEach((s,i)=>jump.add(new Option(String(i+1).padStart(2,'0')+'   '+s.title+'   '+s.ref,i)))
+let on=false,ready=false,playing=false,t=0,previous=-1,ix=-1,last=0,raf=0,rate=1,cut=0,angle=0,goal=null,once=false
+function stop(){playing=false;once=false;goal=null;play.textContent='Play'}
+function mark(){previous=-1;wake()}
 function loop(ms){
- raf=0;if(!on&&!auto)return
- const r=block.getBoundingClientRect(),span=r.height-q('#bench').clientHeight,dt=Math.min(.08,(ms-last)/1000);last=ms
- if(auto&&ready){p=Math.min(1,p+dt/20);scrollBy({top:r.top+p*span,behavior:'instant'});if(p>=1)stop()}
- else{let target=Math.min(1,Math.max(0,-r.top/span));p+=(target-p)*(1-Math.exp(-Math.min(1,(ms-(loop.prev||ms-16))/1000)*13));loop.prev=ms;if(Math.abs(p-target)<.0003)p=target}
- let t=p*32,k=shots.findLastIndex(a=>t>=a[0])
- if(ix!==k){ix=k;q('#step').textContent='VIX   /   0'+(k+1)+' — 09';q('#buildTitle').textContent=shots[k][1];q('#buildCopy').textContent=shots[k][2]}
- q('#bench i').style.transform='scaleX('+p+')'
- if(ready&&t!==prev){frame.contentWindow.postMessage({build:p},'*')
- if(prev>=0&&t-prev<1.5)for(let [when,kind] of [[3.76,'press'],[6.36,'land'],[8.57,'drive'],[13.25,'land'],[16.03,'drive'],[17.89,'land'],[18,'drive'],[21.2,'land'],[23,'press'],[27.12,'drive'],[29.95,'land'],[30.9,'ready']])if(prev<when&&t>=when)sound(kind)
- prev=t}
- if(!auto&&run.textContent!==(p>.998?"Replay":"Play build"))stop();raf=requestAnimationFrame(loop)}
+ raf=0;if(!on&&!playing&&goal===null)return
+ let r=block.getBoundingClientRect(),span=r.height-bench.clientHeight,dt=Math.min(.18,(ms-last)/1000);last=ms
+ if(goal!==null){let gap=goal-t;t+=gap*(1-Math.exp(-dt*9));if(Math.abs(gap)<.012){t=goal;goal=null;loop.manual=true}}
+ else if(playing&&ready){t+=dt*rate/6;if(t>=N-.045||once&&ix>=0&&t>=ix+.96){t=once?ix+.96:N-.045;loop.manual=true;stop()}}
+ else if(!playing){let target=Math.min(N-.045,Math.max(0,-r.top/span*(N-.045)));t+=(target-t)*(1-Math.exp(-dt*10));if(Math.abs(t-target)<.005)t=target}
+ if(goal!==null||playing||loop.manual){scrollBy({top:r.top+span*t/(N-.045),behavior:'instant'});loop.manual=false}
+ const k=Math.min(N-1,Math.floor(t)),s=S[k]
+ if(k!==ix){ix=k;jump.value=k;q('#step').textContent='VIX  /  '+String(k+1).padStart(2,'0')+' OF '+N;q('#operation').textContent=s.tag+(s.ref?'    /    '+s.ref:'');q('#buildTitle').textContent=s.title;q('#buildCopy').textContent=s.note;q('#backStep').disabled=k===0;q('#nextStep').disabled=k===N-1}
+ if(ready&&previous!==t){
+ frame.contentWindow.postMessage({build:t,section:cut,az:[0,.85,-.85,1.8,3.14][angle],elv:angle===1?.28:angle===2?-.31:0},'*')
+ if(previous>=0&&t>previous&&t-previous<.15){let drive=s.tag.startsWith('Drive'),press=s.tag.startsWith('Heat')
+ if(previous<k+.45&&t>=k+.45&&(drive||press))sound(press?'press':'drive')
+ if(previous<k+.81&&t>=k+.81&&(s.move||k===N-1))sound(k===N-1?'ready':'land')}
+ previous=t}
+ q('#bench i').style.transform='scaleX('+(t/N)+')'
+ raf=requestAnimationFrame(loop)
+}
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
-addEventListener('message',e=>{if(e.source===frame.contentWindow&&e.data==='prepared'){ready=true;frame.classList.add('loaded');prev=-1;frame.contentWindow.postMessage(on?'wake':'sleep','*');wake()}})
-new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){if(!frame.hasAttribute('src'))frame.src='vix.html#build';prev=-1;wake()}else stop();if(ready)frame.contentWindow.postMessage(on?'wake':'sleep','*')},{rootMargin:'400px'}).observe(block)
-run.onclick=()=>{if(auto)return stop();if(p>.995)p=0;auto=true;run.textContent='Pause';wake()}
-for(let evt of ['wheel','touchstart','keydown'])addEventListener(evt,e=>{if(e.target!==run)stop()},{passive:true})
+function go(k){stop();angle=0;goal=Math.max(0,Math.min(N-1,k))+.9;if(Math.abs(goal-t)>2)t=goal;loop.manual=true;mark()}
+function single(k){stop();angle=0;t=Math.min(N-1,Math.max(0,k))+.015;playing=once=true;play.textContent='Pause';loop.manual=true;ix=-1;mark()}
+q('#nextStep').onclick=()=>single(ix+1);q('#backStep').onclick=()=>single(ix-1);jump.onchange=()=>go(+jump.value)
+q('#cutaway').onclick=e=>{cut=(cut+1)%3;e.target.textContent=['Auto cut','Section','Solid'][cut];mark()}
+q('#turn').onclick=()=>{angle=(angle+1)%5;mark()}
+q('#speed').onclick=e=>{rate=rate===1?.5:rate===.5?2:1;e.target.textContent=rate+'×'}
+play.onclick=()=>{if(playing)return stop();goal=null;if(t>=N-.15)t=0;playing=true;play.textContent='Pause';wake()}
+q('#repeat').onclick=()=>{stop();t=ix+.01;playing=once=true;play.textContent='Pause';wake()}
+addEventListener('message',e=>{if(e.source===frame.contentWindow&&e.data==='prepared'){ready=true;frame.classList.add('loaded');frame.contentWindow.postMessage(on?'wake':'sleep','*');mark()}})
+new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on){if(!frame.hasAttribute('src'))frame.src='vix.html#build';mark()}else stop();if(ready)frame.contentWindow.postMessage(on?'wake':'sleep','*')},{rootMargin:'260px'}).observe(block)
+for(let evt of ['wheel','touchmove','keydown'])addEventListener(evt,e=>{if(e.target!==jump)stop()},{passive:true})
 q('#explode').onclick=()=>block.scrollIntoView({behavior:'smooth'})
 })()
