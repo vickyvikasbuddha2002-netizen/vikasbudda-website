@@ -23,7 +23,7 @@ window.labFX=sound
 document.addEventListener('click',e=>{if(e.target.closest('.sfx'))fx.click();document.querySelectorAll('.sfx').forEach(b=>{b.textContent=muted?'Sound off':'Sound on';b.setAttribute('aria-pressed',!muted)})})
 const S=window.buildGuide,N=S.length,bench=q('#bench')
 bench.querySelector('header').innerHTML='<span id="step"></span><button class="sfx">Sound off</button><a href="#work">Puck ↓</a>'
-bench.querySelector('footer').innerHTML='<div class="how"><span id="operation"></span><h2 id="buildTitle"></h2><p id="buildCopy"></p></div><div class="transport"><div><button id="backStep" aria-label="Previous step">←</button><button id="go">Play</button><button id="nextStep" aria-label="Next step">→</button><button id="repeat">Replay</button><button id="speed">1×</button></div><select id="jump" aria-label="Select assembly step"></select><div><button id="cutaway">Auto cut</button><button id="turn">Angle</button><a href="vix.html">All parts ↗</a></div></div>'
+bench.querySelector('footer').innerHTML='<div class="how"><span id="operation"></span><h2 id="buildTitle"></h2><p id="buildCopy"></p></div><div class="transport"><div><button id="backStep" aria-label="Previous step">←</button><button id="go">Play</button><button id="nextStep" aria-label="Next step">→</button><button id="repeat">Replay</button><button id="speed">1×</button></div><select id="jump" aria-label="Select assembly step"></select><div><button id="cutaway">Ghost</button><button id="turn">Angle</button><a href="vix.html">All parts ↗</a></div></div>'
 const jump=q('#jump'),play=q('#go')
 S.forEach((s,i)=>jump.add(new Option(String(i+1).padStart(2,'0')+'   '+s.title+'   '+s.ref,i)))
 let on=false,ready=false,playing=false,t=0,previous=-1,ix=-1,last=0,raf=0,rate=1,cut=0,angle=0,goal=null,once=false
@@ -37,7 +37,7 @@ function loop(ms){
  else if(!playing){let target=Math.min(N-.045,Math.max(0,-r.top/span*(N-.045)));t+=(target-t)*(1-Math.exp(-dt*10));if(Math.abs(t-target)<.005)t=target}
  if(goal!==null||playing||loop.manual){scrollBy({top:r.top+span*t/(N-.045),behavior:'instant'});loop.manual=false}
  const k=Math.min(N-1,Math.floor(t)),s=S[k]
- if(k!==ix){ix=k;jump.value=k;q('#step').textContent='VIX  /  '+String(k+1).padStart(2,'0')+' OF '+N;q('#operation').textContent=s.tag+(s.ref?'    /    '+s.ref:'');q('#buildTitle').textContent=s.title;q('#buildCopy').textContent=s.note;q('#backStep').disabled=k===0;q('#nextStep').disabled=k===N-1}
+ if(k!==ix){if(cut===1){cut=0;q('#cutaway').textContent='Ghost'}ix=k;jump.value=k;q('#step').textContent='VIX  /  '+String(k+1).padStart(2,'0')+' OF '+N;q('#operation').textContent=s.tag+(s.ref?'    /    '+s.ref:'');q('#buildTitle').textContent=s.title;q('#buildCopy').textContent=s.note;q('#backStep').disabled=k===0;q('#nextStep').disabled=k===N-1}
  if(ready&&previous!==t){
  frame.contentWindow.postMessage({build:t,section:cut,az:[0,.85,-.85,1.8,3.14][angle],elv:angle===1?.28:angle===2?-.31:0},'*')
  if(previous>=0&&t>previous&&t-previous<.15){let drive=s.tag.startsWith('Drive'),press=s.tag.startsWith('Heat')
@@ -51,7 +51,7 @@ function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 function go(k){stop();angle=0;goal=Math.max(0,Math.min(N-1,k))+.9;if(Math.abs(goal-t)>2)t=goal;loop.manual=true;mark()}
 function single(k){stop();angle=0;t=Math.min(N-1,Math.max(0,k))+.015;playing=once=true;play.textContent='Pause';loop.manual=true;ix=-1;mark()}
 q('#nextStep').onclick=()=>single(ix+1);q('#backStep').onclick=()=>single(ix-1);jump.onchange=()=>go(+jump.value)
-q('#cutaway').onclick=e=>{cut=(cut+1)%3;e.target.textContent=['Auto cut','Section','Solid'][cut];mark()}
+q('#cutaway').onclick=e=>{cut=(cut+1)%3;e.target.textContent=['Ghost','Section','Solid'][cut];mark()}
 q('#turn').onclick=()=>{angle=(angle+1)%5;mark()}
 q('#speed').onclick=e=>{rate=rate===1?.5:rate===.5?2:1;e.target.textContent=rate+'×'}
 play.onclick=()=>{if(playing)return stop();goal=null;if(t>=N-.15)t=0;playing=true;play.textContent='Pause';wake()}

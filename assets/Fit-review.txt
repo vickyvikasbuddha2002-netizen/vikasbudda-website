@@ -1,10 +1,13 @@
-VIX   /   R09 geometry with V13 mounting proposals
-Engineering review only. Do not release for production.
+VIX R14   /   Drive prototype review
+Manufacturing release on hold
 
-The 115-item web inspector includes the 96 original items, 18 proposed support sets (37 separate solids) and the removable pan shelf. See VIX-Parts.csv for the corresponding P numbers, steps and checks. STEP coordinates use the original R09 millimetre frame with Z up. Align origins. Replace the original drive tray with VIX-Drive-Tray.step. Do not superimpose the old tray. VIX-Supports.step contains the proposed supports, including thin bond regions. The USDZ files remain the original HD views.
+Use the R09 origin in millimetres, Z up. Replace P052, P024 and P040. Remove the previous shelf and separate gearbox stops. Add P114 cradle and P112 strap. Retain the four M3 × 8 deck screws. The website Drive STEP includes five replacement solids and added hardware only. The separate motor assembly STEP already includes these plus the two N20 units, pan MG90S and original mount hardware. Choose one configuration. The printed STEP isolates the five new shapes for review. Do not stack these files. The supports STEP contains 35 other interface solids. The CSV covers the whole 133-item viewer. V13 flags are historical, including blank lists on new geometry. USDZ previews are original R09 references.
 
-What changed
-The servo platform obstructed the vertical motor approach in R09. The new tray keeps the posts and splits off the platform. Seat and clamp the motors first. The shelf lands on the posts after the motors. Design and test the shelf joint and servo hold-down under reversing load.
+Each motor now has a 14.6 mm bridge covering the can and gearbox, four screw positions, cheeks and stops around the outer gearbox plate. Nominal axial freedom is 0.45 mm total. Fit P114 to three bosses after securing the motors. Then seat the servo and fasten its shoulder strap to two integral columns. These changes require nine additional M2 × 6 screws and nine additional M2 × 4 inserts. Confirm actual inventory, insert OD, boss and hole fit and thread engagement before printing.
+
+Prototype checks
+Test one mount first. Measure the actual can and gear plate. With screws seated, check for rocking, axial creep, pinched case, encoder contact and gear rubbing. Nominal simultaneous pad and boss contact gives no guaranteed preload. Adjust pad height to measured hardware. Check with the wheel fitted under representative reversing loads. Inspect insert movement and shaft alignment. Check cradle flex and servo slip with the head fitted. Route cables and check pan and pitch at their limits before closing the shell.
+
 The teal interfaces represent insulating spacers, bedding, thin adhesive regions and guides. They are not purchased components. The 0.025 mm baffle seams represent bond regions, not FDM walls. Each proposed set reaches its board or component and its host in nominal CAD. Static contact alone does not secure a board. Verify available bearing area, isolation, adhesive thickness, tolerance, cure, temperature and service access. Do not rely on these supports alone to retain a moving servo or battery.
 
 Assembly limits
@@ -13,6 +16,5 @@ Assembly limits
 • The tilt servo catches the front boss and shell. Consider a removable cheek and a captive servo clamp. Prove lateral access to the spline screw and carrier before closing the face. Do not drop a finished head straight through the neck. Check horn retention, shaft support, cable strain relief and sweep with a real harness.
 • Resolve the two caster patterns against the supplied flanges. Check both balls against the tyre contact plane under load. The seated wheels do not prove shaft grip, tyre stretch or retention. Provide a hub lock, a secure cell holder and strain relief. Wiring, plugs, charger access and moving clearances need a physical mock-up.
 
-Checks performed
-The web guide uses mesh sampling at 0.4 mm intervals along selected translations, starting at 0.2 mm from seat. This is a screening test, not continuous collision detection. It excludes the intended insert/pilot and screw/thread contacts, containment without surface crossing, tiny overlaps, deformation, and tooling and cable sweeps. Contact flags also occur at compliant seats and tyre beads. The guide shows blocked rigid approaches in position or stages the interface after placement. Drivers and heat tips are illustrative. Travel and rotation are visual cues, not tightening specifications. Each original fastener has its own guide step.
-The proposed supports were checked for nominal contact with the two adjoining CAD bodies and screened against original solid geometry. The two STEP files were reimported as 37 and 2 valid solids. No physical testing or manufacturing approval is implied.
+R14 checks
+Reimported the motor assembly, replacement drive and supports as 90, 23 and 35 valid solids respectively. Cradle to tray common volume was zero. A mesh screen sampled vertical approaches of drive parts including motors, bridges, cradle, servo and strap every 0.4 mm from 0.15 through 41.75 mm above seated position. No additional crossings were flagged along those samples. Inserts assumed seated, screw to insert pairs excluded. Static seating contacts remain. Discrete mesh checks can miss containment, small overlaps and collisions between samples. No dynamic gear sweep, wiring or tool sweep, strength, tolerance stack or load qualification. Guide animations illustrate sequence only.
