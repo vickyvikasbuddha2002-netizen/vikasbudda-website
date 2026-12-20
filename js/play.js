@@ -63,12 +63,12 @@ function paint(now){
  ctx.clearRect(0,0,640,300)
  let color=[7,20,28].includes(i)?'#ff683e':[11,17].includes(i)?'#ff8dbd':[21,29].includes(i)?'#71ffbe':[12,14].includes(i)?'#ffce67':dance?'hsl('+t*142+' 95% 74%)':'#cbebff'
  for(let side of [-1,1]){
- ctx.save();ctx.translate(320+side*180+X,150+Y);ctx.scale(side,1)
+ ctx.save();ctx.translate(320+side*200.784314+X*.55,150+Y);ctx.scale(side,1)
  ctx.strokeStyle=ctx.fillStyle=ctx.shadowColor=color;ctx.shadowBlur=15;ctx.lineWidth=23;ctx.lineCap='round';ctx.lineJoin='round'
  const rect=(a,b,r=23)=>{ctx.beginPath();ctx.roundRect(-a/2,-b/2,a,b,r);ctx.fill()},path=(...p)=>{ctx.beginPath();for(let j=0;j<p.length;j+=2)ctx.lineTo(p[j],p[j+1]);ctx.stroke()}
  let phase=t%5.6,blink=still?1:1-.96*Math.pow(Math.max(0,Math.cos((phase-2.4)*11)),2)*(Math.abs(phase-2.4)<.15?1:0)
  let breathe=still?0:Math.sin(t*2.8+side*.19)
- ctx.translate(0,breathe*3+(i===3?Math.sin(t*3)*12:0))
+ ctx.translate(0,(i===0?0:breathe*3)+(i===3?Math.sin(t*3)*12:0))
  ctx.scale(1+.025*breathe,1-.02*breathe)
  if(i===6&&side===1&&t>.52)ctx.scale(1,Math.min(8,1+32*(t-.52)))
  let enter=Math.min(1,t*5)
@@ -93,8 +93,8 @@ function paint(now){
  else if(i===5){ctx.beginPath();ctx.arc(0,0,61,0,7);ctx.stroke()}
  else{
  if(i===7||i===25)ctx.rotate(-.39);if(i===8)ctx.rotate(.18)
- let h=sl||i===6&&side===1?14:i===3?38+18*w:i===26?14+90*Math.max(0,still?0:w):i===8?side===1?26:57:i===9?35:i===7?54:i===25?24:i===19?121:i===2?129+side*32:136
- let ww=i===19?36:i===9?164:171
+ let h=sl||i===6&&side===1?14:i===3?38+18*w:i===26?14+90*Math.max(0,still?0:w):i===8?side===1?26:57:i===9?35:i===7?54:i===25?24:i===19?121:i===2?137+side*22:164.7541
+ let ww=i===19?36:i===9?184:210.19608
  let grad=ctx.createLinearGradient(0,-h*.5,0,h*.5)
  grad.addColorStop(0,'#f3ffff');grad.addColorStop(.46,color);grad.addColorStop(1,i===7?'#ff5030':'#7acaed')
  ctx.fillStyle=grad;rect(ww,h,Math.min(32,h*.42))

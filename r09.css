@@ -1,0 +1,19 @@
+#bot #heroSix{position:absolute;width:100%;height:100%;inset:0;border:none;pointer-events:auto;background:none}
+#bot #fallback,#bot #live{display:none!important}
+body:has(#heroSix:hover) .eyecur{visibility:hidden}
+#projects .vixArt img{inset:0;width:100%;height:91%;object-fit:contain;max-width:none}
+#projects .vixArt{isolation:isolate}
+#projects .vixArt button{z-index:3}
+#projects .links{display:flex;flex-wrap:wrap;gap:12px}
+#projects .vixIntro .native{display:flex;gap:20px;flex-wrap:wrap;margin-top:25px}
+.native a{color:#cbcbcf;font-size:14px;border-bottom:1px solid #666;padding-bottom:5px}
+.native a:hover{color:var(--a)}
+@media(max-width:480px){.hero .robotTools button,.hero .machine.robotMode #launch .inspect{padding:10px;font-size:12px}}
+
+#projects .vixArt{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;place-items:center;height:auto;aspect-ratio:auto;min-height:0}
+#projects .vixArt #reviewLink{display:block;grid-row:2;position:relative;width:100%;aspect-ratio:1;overflow:hidden;border-radius:22px}
+#projects .vixArt #reviewPicture{display:block;position:absolute;inset:0;margin:0;transform:none;width:100%;height:100%;object-fit:contain;filter:none}
+#projects .vixArt .reviewTabs{display:flex;grid-row:1;background:#19191b;border:1px solid #ffffff18;border-radius:32px;padding:4px}
+#projects .vixArt button{position:static;transform:none;margin:0}
+#projects .vixArt .reviewTabs button{font-size:13px;font-weight:500;padding:9px 15px;border:0;background:none;color:#c9c9cb;border-radius:28px}
+#projects .vixArt .reviewTabs button[aria-pressed=true]{background:#f5f3f0;color:#141414}

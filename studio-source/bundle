@@ -9,3 +9,13 @@ import base64
 p=Path
 p('../vix.html').write_text(p('template').read_text().replace('POSTER64',base64.b64encode(p('poster.png').read_bytes()).decode()).replace('MODEL64',p('model.txt').read_text()).replace('JSBUNDLE',p('out.js').read_text().replace('</script','<\\/script')))
 PY
+python - <<'PY'
+import base64,gzip,json,re,pathlib
+p=pathlib.Path
+s=p('model.txt').read_text()
+d=json.loads(gzip.decompress(base64.b64decode(s)))
+d['items']=[o for j,o in enumerate(d['items']) if j in [0,51,53,66,67,68,69,91,94,95] or o['g']=='Wheels' or re.match('Side key|Key print',o['n'])]
+d['shapes']={str(o['src'] or o['n']):d['shapes'][str(o['src'] or o['n'])] for o in d['items']}
+p('../hero.html').write_text(p('../vix.html').read_text().replace(s,base64.b64encode(gzip.compress(json.dumps(d).encode())).decode()))
+PY
+./node_modules/.bin/esbuild lab.source.js --bundle --minify --outfile=../lab.js

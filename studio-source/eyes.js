@@ -1,8 +1,8 @@
 function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
 function draw(i,t){
-c.fillStyle='#09090b';c.fillRect(0,0,320,240);let step=(a,b=.4)=>min(1,max(0,(t-a)/b)),hit=(a,w=.14)=>exp(-(((t-a)/w)**2)),b=1-.96*hit(3.1,.08);
-for(let d of [-1,1]){c.save();let x=160+d*53+([18,19,22,51].includes(i)?16*sin(2*t):i===29?-18:i===30?18:5*sin(t)),y=120+(i===21&&d>0?27*(step(.4)-step(2)):[34,35,46].includes(i)?15:i===45?-14:0);
-c.translate(x,y);if(i===9){c.translate(d*36,0);c.scale(1.55,1.55)}let h=56*b;
+c.fillStyle='#000';c.fillRect(0,0,320,240);let step=(a,b=.4)=>min(1,max(0,(t-a)/b)),hit=(a,w=.14)=>exp(-(((t-a)/w)**2)),b=1-.96*hit(3.1,.08);
+for(let d of [-1,1]){c.save();let x=160+d*53+([18,19,22,51].includes(i)?16*sin(2*t):i===29?-18:i===30?18:(i===9?0:5)*sin(t)),y=(i===9?59.607843:62)+(i===21&&d>0?27*(step(.4)-step(2)):[34,35,46].includes(i)?15:i===45?-14:0);
+c.translate(x,y);if(i===9){c.translate(d*47.392157,0);c.scale(1.876751,1.876751)}if(i!==9&&![24,36].includes(i)){c.translate(d*14,0);c.scale(1.28,1.28)}let h=56*b;
 if(i===10)h+=d*9;if(i===11)h=30+d*7;if(i===12)h=13;if(i===13)h=t<.6?50*(1-step(.1,.5)):d<0&&t>2&&t<4?10:0;
 if(i===14&&d>0)h*=1-.97*hit(.8);if(i===17){h=28;c.rotate(-d*.2)}if(i===27)h*=1-.8*hit(.4);
 if(i===28)h*=1-.55*step(0,2)-.38*hit(1);if(i===43)h=4;if(i===44)h*=.07+.93*step(d<0?.2:1);

@@ -1,4 +1,4 @@
-// R05B, millimetres. CAD axes X right, Y back, Z up.
+// R09, millimetres. CAD axes X right, Y back, Z up.
 // Orthographic CPU renderer keeps the same joint geometry on WebGL-free devices.
 const rad=Math.PI/180,C=Math.cos(16*rad),S=Math.sin(16*rad)
 let N,K,baseZ,baseRGB,zbuf,rgb,fixed=[],baseYaw=0,moving=[],angle,tilt,ca,sa,ct,st
@@ -9,7 +9,7 @@ function build(w,data){
  for(let p of data){
  let name=p.n.slice(4)
  if(/^(Eye|LCD_active)/.test(name))continue
- let m={pos:Float32Array.from(p.v),out:new Float32Array(p.v.length),idx:Uint32Array.from(p.f),c:p.c.map(f=>255*f),head:p.z==='Head',boot:name==='Tilt_boot',glass:name==='Smoked_face',lit:/indicator|diffuser/.test(name),shell:/Head_tub|Front_lip|Monocoque/.test(name)}
+ let m={pos:Float32Array.from(p.v),out:new Float32Array(p.v.length),idx:Uint32Array.from(p.f),c:p.c.map(f=>255*f),head:p.z==='Head',boot:name==='Neck_cuff',glass:name==='Smoked_glass',lit:false,shell:/Head_tub|Bezel|Monocoque/.test(name)}
  if(m.head||p.z==='Neck'||name==='Pan_horn')moving.push(m)
  else {fixed.push(m);draw(m)}
  }
@@ -23,7 +23,7 @@ function draw(m){
  for(let j=0;j<v.length;j+=3){
  let x=v[j],y=-v[j+1],z=v[j+2]
  if(head||boot){
- let k=head?1:Math.min(1,Math.max(0,(z-68)/8)),h=z-91
+ let k=head?1:Math.min(1,Math.max(0,(z-65.88)/11.12)),h=z-92.5
  z+=k*(h*(ct-1)+y*st);y+=k*(y*(ct-1)-h*st)
  }
  let d=y*ca-x*sa
@@ -71,12 +71,12 @@ function frame(a,b,yaw){
  pose(a+yaw,b);rgb.set(baseRGB);zbuf.set(baseZ)
  for(let m of moving)draw(m)
  // Project the display plane using exactly the same pan, pitch and camera.
- let h=107-91,d=30.04*ct-h*st,z=91+30.04*st+h*ct
+ let h=112-92.5,d=31.9*ct-h*st,z=92.5+31.9*st+h*ct
  let matrix=[K*ca,-K*sa*S,K*st*sa,K*(ct*C+st*ca*S),N/2+K*d*sa,N/2+K*((72-z)*C+d*ca*S)]
  let pixels=rgb.slice()
  postMessage({pixels,matrix,a,b,yaw},[pixels.buffer])
 }
 onmessage=async({data})=>{
- try{if(data.w){let res=await fetch('../assets/r05b.json');if(!res.ok)throw Error();build(data.w,await res.json())}
+ try{if(data.w){let res=await fetch('../assets/r09.json');if(!res.ok)throw Error();build(data.w,await res.json())}
  frame(data.a,data.b,data.yaw||0)}catch(e){postMessage({failed:true})}
 }

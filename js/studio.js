@@ -53,11 +53,10 @@ async function gpuRig(){
  let model=await T.model(),wheels=[];model.eyes.forEach(e=>e.visible=false)
  model.scene.traverse(e=>{
  if(!e.isMesh)return
- if(/Tread|Core|Disk|Rim|Witness/.test(e.name))wheels.push([e,e.position.clone()])
- if(!/Tread|Core|Disk|Rim|Witness|Head_tub|Monocoque|Front_lip|Smoked|key|indicator|Camera_clear|window|mesh|Gasket|Tilt_boot|Pan_carrier|collar|diffuser|surround|shield|trim|cap|mask|sleeve/i.test(e.name))e.visible=false
+ if(/Tyre|Wheel_cover|Index|Rim|Wheel_hub/.test(e.name))wheels.push([e,e.position.clone()])
  })
  scene.add(model.scene)
- const point=(x,y)=>new T.V(x,y-91,30.04).applyMatrix4(model.head.matrixWorld).project(camera)
+ const point=(x,y)=>new T.V(x,y-92.5,31.9).applyMatrix4(model.head.matrixWorld).project(camera)
  let rendered=''
  studio.gpu=(a,b,h)=>{
  let key=[a,b,h,studio.spin].join()
@@ -66,7 +65,7 @@ async function gpuRig(){
  model.scene.rotation.y=h*Math.PI/180;model.pose(a*Math.PI/180,b*Math.PI/180,0,1)
  for(let [o,pos] of wheels){let theta=studio.spin+(pos.x<0?1:-1)*h*Math.PI/90;o.rotation.x=theta;o.position.copy(pos);o.position.y-=22;o.position.applyAxisAngle(new T.V(1,0,0),theta);o.position.y+=22}
  renderer.render(scene,camera)
- let p=point(0,107),u=point(1,107).sub(p),v=point(0,106).sub(p)
+ let p=point(0,112),u=point(1,112).sub(p),v=point(0,111).sub(p)
  projected={a,b,yaw:h,matrix:[u.x,-u.y,v.x,-v.y,1+p.x,1-p.y].map(f=>f*N/2)}
  }
  studio.gpu(0,0,0);return true
