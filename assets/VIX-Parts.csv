@@ -1,118 +1,118 @@
 ﻿Part,Name,Station,Step,Status,Instruction
-P000,Range glass,Shell,61,Fit review,The optical window has a line-to-line fit. Verify a perimeter clearance and the sensor response before bonding.
-P001,Deck0 screw,Base,65,Drive · 1 / 4,Feed an M3 × 8 from below. Start the diagonal pair first and finish evenly. Check seating on all four bosses.
-P002,Deck0 insert,Base,45,Heat set · 1 / 4,Heat-set the M3 insert from the open underside. Keep the brass flush with the boss face.
-P003,Deck1 screw,Base,67,Drive · 3 / 4,Feed an M3 × 8 from below. Start the diagonal pair first and finish evenly. Check seating on all four bosses.
-P004,Deck1 insert,Base,46,Heat set · 2 / 4,Heat-set the M3 insert from the open underside. Keep the brass flush with the boss face.
-P005,Deck2 screw,Base,66,Drive · 2 / 4,Feed an M3 × 8 from below. Start the diagonal pair first and finish evenly. Check seating on all four bosses.
-P006,Deck2 insert,Base,47,Heat set · 3 / 4,Heat-set the M3 insert from the open underside. Keep the brass flush with the boss face.
-P007,Deck3 screw,Base,68,Drive · 4 / 4,Feed an M3 × 8 from below. Start the diagonal pair first and finish evenly. Check seating on all four bosses.
-P008,Deck3 insert,Base,48,Heat set · 4 / 4,Heat-set the M3 insert from the open underside. Keep the brass flush with the boss face.
-P009,Tyre Left,Wheels,82,Custom tyre,Stretch the elastic tyre over the bare outer edge. Seat its moulded rib in the groove. Test for slip under reversing load.
-P010,D hub Left,Wheels,80,Fit,Align the D bore with the shaft flat. Slide to the wheel datum. Nominal engagement is 4.15 mm. Check the arch gap.
-P011,Cap bond Left,Wheels,83,Fit,Locate the annular adhesive film on the hub face. Keep it off the tyre. The trim is now integral to the cap.
-P012,Wheel cover Left,Wheels,84,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
-P013,Index-1_-1,Wheels,84,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
-P014,Index-1_1,Wheels,84,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
-P015,Caster-1,Wheels,42,Review,Seat the flange in the underside recess. Verify its hole pattern before choosing hardware. The tray holes alone do not secure it.
-P016,TCRT5000 -1,Drive,70,Fit,Place the TCRT5000 face down on the saddle. Align the optics with the underside slots. Bond only on the clear edges. Apply the teal support after positioning.
-P017,Optical baffle-1,Drive,71,Fit,Check both apertures from below. Seal the baffle perimeter without coating the sensor lenses. Apply the teal support after positioning.
-P018,Axle seal-1,Wheels,79,Fit,Locate the seal on the arch wall. Keep it off the rotating shaft.
+P000,Range glass,Shell,73,Fit review,The optical window has a line-to-line fit. Verify a perimeter clearance and the sensor response before bonding.
+P001,Deck0 screw,Base,77,Drive · 1 / 4,Feed an M3 × 8 from below. Start the diagonal pair first and finish evenly. Check seating on all four bosses.
+P002,Deck0 insert,Base,55,Heat set · 1 / 4,Heat-set the M3 insert from the open underside. Keep the brass flush with the boss face.
+P003,Deck1 screw,Base,79,Drive · 3 / 4,Feed an M3 × 8 from below. Start the diagonal pair first and finish evenly. Check seating on all four bosses.
+P004,Deck1 insert,Base,56,Heat set · 2 / 4,Heat-set the M3 insert from the open underside. Keep the brass flush with the boss face.
+P005,Deck2 screw,Base,78,Drive · 2 / 4,Feed an M3 × 8 from below. Start the diagonal pair first and finish evenly. Check seating on all four bosses.
+P006,Deck2 insert,Base,57,Heat set · 3 / 4,Heat-set the M3 insert from the open underside. Keep the brass flush with the boss face.
+P007,Deck3 screw,Base,80,Drive · 4 / 4,Feed an M3 × 8 from below. Start the diagonal pair first and finish evenly. Check seating on all four bosses.
+P008,Deck3 insert,Base,58,Heat set · 4 / 4,Heat-set the M3 insert from the open underside. Keep the brass flush with the boss face.
+P009,Tyre Left,Wheels,102,Custom tyre,Stretch the elastic tyre over the bare outer edge. Seat its moulded rib in the groove. Test for slip under reversing load.
+P010,D hub Left,Wheels,100,Fit,Align the D bore with the shaft flat. Slide to the wheel datum. Nominal engagement is 4.15 mm. Check the arch gap.
+P011,Cap bond Left,Wheels,103,Fit,Locate the annular adhesive film on the hub face. Keep it off the tyre. The trim is now integral to the cap.
+P012,Wheel cover Left,Wheels,104,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
+P013,Index-1_-1,Wheels,104,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
+P014,Index-1_1,Wheels,104,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
+P015,Caster-1,Wheels,44,Review,Locate the flange on the two short pins. The two blind holes stop inside the caster. Clamp the outer ears next.
+P016,TCRT5000 -1,Drive,85,Fit,Lower the sensor over the two locating shoulders. The optics face through the plate. Check the clearance at both apertures.
+P017,Optical baffle-1,Drive,82,Fit,Offer the plate from below. Seat its mounting ears in the floor recesses. Both optical openings must remain clear.
+P018,Axle seal-1,Wheels,99,Fit,Locate the seal on the arch wall. Keep it off the rotating shaft.
 P019,N20 encoder -1,Drive,20,Fit,Lower the N20 between the rails with its shaft pointing out. Keep the encoder clear of the centre posts.
 P020,Motor-1_-1 screw,Drive,22,Drive · 1 / 2,Start the gearbox-side M2 × 6. Leave it loose until the other three screws engage.
 P021,Motor-1_-1 insert,Drive,3,Heat set · 1 / 4,Press one M2 insert straight into the tray boss. Stop flush and let it cool before loading the thread.
 P022,Motor-1_1 screw,Drive,23,Drive · 2 / 2,Start the gearbox-side M2 × 6. Leave it loose until the other three screws engage.
 P023,Motor-1_1 insert,Drive,4,Heat set · 2 / 4,Press one M2 insert straight into the tray boss. Stop flush and let it cool before loading the thread.
 P024,Left capture bridge,Drive,21,Fit,Locate the fork over the outer gearbox plate. The longer bridge also bears over the motor can. Check the gears turn freely.
-P025,Tyre Right,Wheels,88,Custom tyre,Stretch the elastic tyre over the bare outer edge. Seat its moulded rib in the groove. Test for slip under reversing load.
-P026,D hub Right,Wheels,86,Fit,Align the D bore with the shaft flat. Slide to the wheel datum. Nominal engagement is 4.15 mm. Check the arch gap.
-P027,Cap bond Right,Wheels,89,Fit,Locate the annular adhesive film on the hub face. Keep it off the tyre. The trim is now integral to the cap.
-P028,Wheel cover Right,Wheels,90,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
-P029,Index1_-1,Wheels,90,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
-P030,Index1_1,Wheels,90,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
-P031,Caster1,Wheels,43,Review,Seat the flange in the underside recess. Verify its hole pattern before choosing hardware. The tray holes alone do not secure it.
-P032,TCRT5000 1,Drive,72,Fit,Place the TCRT5000 face down on the saddle. Align the optics with the underside slots. Bond only on the clear edges. Apply the teal support after positioning.
-P033,Optical baffle1,Drive,73,Fit,Check both apertures from below. Seal the baffle perimeter without coating the sensor lenses. Apply the teal support after positioning.
-P034,Axle seal1,Wheels,85,Fit,Locate the seal on the arch wall. Keep it off the rotating shaft.
+P025,Tyre Right,Wheels,108,Custom tyre,Stretch the elastic tyre over the bare outer edge. Seat its moulded rib in the groove. Test for slip under reversing load.
+P026,D hub Right,Wheels,106,Fit,Align the D bore with the shaft flat. Slide to the wheel datum. Nominal engagement is 4.15 mm. Check the arch gap.
+P027,Cap bond Right,Wheels,109,Fit,Locate the annular adhesive film on the hub face. Keep it off the tyre. The trim is now integral to the cap.
+P028,Wheel cover Right,Wheels,110,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
+P029,Index1_-1,Wheels,110,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
+P030,Index1_1,Wheels,110,Fit,Align the cap recess to the film and press on the hub face. Verify bond strength and clearance. The two index marks are printed.
+P031,Caster1,Wheels,49,Review,Repeat at the rear. Check that the ball touches the desk with both tyres under load.
+P032,TCRT5000 1,Drive,91,Fit,Lower the sensor over the two locating shoulders. The optics face through the plate. Check the clearance at both apertures.
+P033,Optical baffle1,Drive,88,Fit,Offer the plate from below. Seat its mounting ears in the floor recesses. Both optical openings must remain clear.
+P034,Axle seal1,Wheels,105,Fit,Locate the seal on the arch wall. Keep it off the rotating shaft.
 P035,N20 encoder 1,Drive,26,Fit,Lower the N20 between the rails with its shaft pointing out. Keep the encoder clear of the centre posts.
 P036,Motor1_-1 screw,Drive,28,Drive · 1 / 2,Start the gearbox-side M2 × 6. Leave it loose until the other three screws engage.
 P037,Motor1_-1 insert,Drive,5,Heat set · 3 / 4,Press one M2 insert straight into the tray boss. Stop flush and let it cool before loading the thread.
 P038,Motor1_1 screw,Drive,29,Drive · 2 / 2,Start the gearbox-side M2 × 6. Leave it loose until the other three screws engage.
 P039,Motor1_1 insert,Drive,6,Heat set · 4 / 4,Press one M2 insert straight into the tray boss. Stop flush and let it cool before loading the thread.
 P040,Right capture bridge,Drive,27,Fit,Locate the fork over the outer gearbox plate. The longer bridge also bears over the motor can. Check the gears turn freely.
-P041,Floor-28_19 screw,Base,75,Drive · 1 / 4,Pass the M2 × 6 through the floor into the tray insert. Confirm that neither board is pinched.
+P041,Floor-28_19 screw,Base,95,Drive · 1 / 4,Pass the M2 × 6 through the floor into the tray insert. Confirm that neither board is pinched.
 P042,Floor-28_19 insert,Base,16,Heat set · 1 / 4,Flip the tray. Seat the M2 insert from below. Keep the post clear of the sensor channel.
-P043,Floor28_19 screw,Base,77,Drive · 3 / 4,Pass the M2 × 6 through the floor into the tray insert. Confirm that neither board is pinched.
+P043,Floor28_19 screw,Base,97,Drive · 3 / 4,Pass the M2 × 6 through the floor into the tray insert. Confirm that neither board is pinched.
 P044,Floor28_19 insert,Base,17,Heat set · 2 / 4,Flip the tray. Seat the M2 insert from below. Keep the post clear of the sensor channel.
-P045,Floor-7_-9 screw,Base,78,Drive · 4 / 4,Pass the M2 × 6 through the floor into the tray insert. Confirm that neither board is pinched.
+P045,Floor-7_-9 screw,Base,98,Drive · 4 / 4,Pass the M2 × 6 through the floor into the tray insert. Confirm that neither board is pinched.
 P046,Floor-7_-9 insert,Base,18,Heat set · 3 / 4,Flip the tray. Seat the M2 insert from below. Keep the post clear of the sensor channel.
-P047,Floor7_-9 screw,Base,76,Drive · 2 / 4,Pass the M2 × 6 through the floor into the tray insert. Confirm that neither board is pinched.
+P047,Floor7_-9 screw,Base,96,Drive · 2 / 4,Pass the M2 × 6 through the floor into the tray insert. Confirm that neither board is pinched.
 P048,Floor7_-9 insert,Base,19,Heat set · 4 / 4,Flip the tray. Seat the M2 insert from below. Keep the post clear of the sensor channel.
-P049,MT3608 36,Power,57,Seat detail,Only the last 0.46 mm is shown. The upper converter blocks a top-down installation. Use a removable rail for access.
-P050,MT3608 43.25,Power,55,Seat detail,Support both short edges on insulating spacers. Confirm adjustment access before installing the second board.
-P051,Lower shell,Base,69,New station,Start a separate floor assembly. Turn the sensor channels upward. Keep the caster windows clear.
+P049,MT3608 36,Power,69,Seat detail,Only the last 0.46 mm is shown. The upper converter blocks a top-down installation. Use a removable rail for access.
+P050,MT3608 43.25,Power,67,Seat detail,Support both short edges on insulating spacers. Confirm adjustment access before installing the second board.
+P051,Lower shell,Base,81,New station,Start a separate floor assembly. Turn the sensor channels upward. Keep the caster windows clear.
 P052,Drive deck,Base,2,Fit,The two tall columns carry the servo strap. The low bosses take the motor bridges and three cradle screws.
-P053,Monocoque,Shell,44,New station,Switch to the orange shell. Look up through its open base at the deck bosses and board ledges.
-P054,18650,Power,41,Open fit,"Clearance study only. Do not fit a live cell before verifying holder restraint, polarity and wiring."
-P055,Cell holder,Power,40,Open fit,The fences only locate the holder. A captive strap and terminal protection are still required. Leave the cell out during assembly.
-P056,RP2040 Zero,Power,53,Seat detail,Seat the RP2040 Zero on the two proposed lower spacers. Check header and plug access.
-P057,DRV8833,Drive,62,Seat detail,Seat the DRV8833 on the front rails. Route motor leads away from the gearboxes. The chip belongs to the board.
-P058,Motor driver chip,Drive,62,Seat detail,Seat the DRV8833 on the front rails. Route motor leads away from the gearboxes. The chip belongs to the board.
-P059,MPU6050,Power,49,Seat detail,The IMU sits on two thin isolation pads. Verify the edge bond or add mechanical retention before testing.
-P060,TP4056,Power,51,Fit review,The rear port stops a straight slide. Check the USB opening with a real plug before fixing this shelf.
-P061,Switch,Power,59,Open fit,No switch latch is modelled. A removable rear panel must retain the switch and clear the converter.
-P062,VL53L0X,Drive,60,Open fit,The range board needs a bracket at both ends. Front wall interference remains open. Keep the optical path clear.
-P063,Range module,Drive,60,Open fit,The range board needs a bracket at both ends. Front wall interference remains open. Keep the optical path clear.
+P053,Monocoque,Shell,54,New station,Switch to the orange shell. Look up through its open base at the deck bosses and board ledges.
+P054,18650,Power,43,Open fit,Dummy cell only. Confirm terminal clearance and add a cell latch before powered tests.
+P055,Cell holder,Power,40,Open fit,Lower the empty holder onto the two ribs. The fences set its lateral position. Align the two diagonal holes.
+P056,RP2040 Zero,Power,65,Seat detail,Seat the RP2040 Zero on the two proposed lower spacers. Check header and plug access.
+P057,DRV8833,Drive,74,Seat detail,Seat the DRV8833 on the front rails. Route motor leads away from the gearboxes. The chip belongs to the board.
+P058,Motor driver chip,Drive,74,Seat detail,Seat the DRV8833 on the front rails. Route motor leads away from the gearboxes. The chip belongs to the board.
+P059,MPU6050,Power,59,Seat detail,Align the two 3 mm holes with the cylindrical bosses. Keep the connector clear.
+P060,TP4056,Power,63,Fit review,The end stops react plug force. The four lips capture the PCB edges. USB access still requires a removable rear opening.
+P061,Switch,Power,71,Open fit,No switch latch is modelled. A removable rear panel must retain the switch and clear the converter.
+P062,VL53L0X,Drive,72,Open fit,The range board needs a bracket at both ends. Front wall interference remains open. Keep the optical path clear.
+P063,Range module,Drive,72,Open fit,The range board needs a bracket at both ends. Front wall interference remains open. Keep the optical path clear.
 P064,Pan MG90S,Joint,36,Servo fit,Lower the MG90S into the pocket with its spline on the pan axis. The raised edges locate the case. The strap goes on next.
-P065,Pan horn,Joint,93,Joint review,"Centre the servo, align the horn and verify the spline screw before covering it."
-P066,Pan carrier,Joint,94,Joint review,Register the carrier holes with the horn. Confirm the horn fasteners and cable clearance.
-P067,Turntable,Joint,91,Joint review,Centre the ring around the servo opening. Verify free rotation and axial retention.
-P068,Bearing rim,Joint,92,Joint review,Seat the rim on the annulus. Check the thrust surface before loading the head.
-P069,Neck cuff,Joint,95,Joint review,Fit the flexible lip around the rim. Leave slack for pan and pitch. Check the full sweep.
-P070,Bezel0 screw,Face,114,Drive · 1 / 4,Start an M2 × 6 through the carrier. Use a diagonal pattern. Keep the driver away from the display.
-P071,Bezel0 insert,Face,97,Heat set · 1 / 4,Press an M2 insert into the front of the head boss. Let the plastic cool before installing the display.
-P072,Bezel1 screw,Face,116,Drive · 3 / 4,Start an M2 × 6 through the carrier. Use a diagonal pattern. Keep the driver away from the display.
-P073,Bezel1 insert,Face,98,Heat set · 2 / 4,Press an M2 insert into the front of the head boss. Let the plastic cool before installing the display.
-P074,Bezel2 screw,Face,117,Drive · 4 / 4,Start an M2 × 6 through the carrier. Use a diagonal pattern. Keep the driver away from the display.
-P075,Bezel2 insert,Face,99,Heat set · 3 / 4,Press an M2 insert into the front of the head boss. Let the plastic cool before installing the display.
-P076,Bezel3 screw,Face,115,Drive · 2 / 4,Start an M2 × 6 through the carrier. Use a diagonal pattern. Keep the driver away from the display.
-P077,Bezel3 insert,Face,100,Heat set · 4 / 4,Press an M2 insert into the front of the head boss. Let the plastic cool before installing the display.
-P078,INMP441 -30,Head,104,Head section,Align the microphone port to the roof hole. Use the two offset seats and keep adhesive out of the port. Apply the teal support after positioning.
-P079,INMP441 30,Head,105,Head section,Repeat on the other roof port. Route the pair away from the speaker. Apply the teal support after positioning.
-P080,Speaker,Head,101,Open fit,The pads need a qualified bond to the speaker frame. Keep the cone clear. No positive lock is modelled.
-P081,Side key-1,Head,111,Fit,Align the key with the flat on the shell. The pale line is a surface marking.
-P082,Key print-1,Head,111,Fit,Align the key with the flat on the shell. The pale line is a surface marking.
-P083,Side key1,Head,112,Fit,Align the key with the flat on the shell. The pale line is a surface marking.
-P084,Key print1,Head,112,Fit,Align the key with the flat on the shell. The pale line is a surface marking.
-P085,Waveshare LCD,Face,110,Open fit,The edge bond is proposed. Confirm the carrier restrains the PCB without loading the LCD glass.
-P086,Freenove ESP32 S3,Head,109,Open fit,Edge supports alone cannot stop the board lifting. Provide a lower keeper clear of the antenna and lens.
-P087,Tilt MG90S,Head,108,Open fit,The shims locate the case. A load-bearing clamp and a clear insertion path are still needed.
-P088,Tilt horn,Joint,121,Joint section,Inspect the side spline and carrier together. The horn cannot pass vertically through the neck slot. Verify lateral assembly and screw access.
-P089,MAX98357A,Head,102,Head section,Fit the MAX98357A to the two proposed rear standoffs. Check terminal clearance.
-P090,Touch board,Head,106,Head section,Support the board under the roof on insulated strips. Confirm sensitivity through the finished wall.
-P091,Head tub,Head,96,New station,"Set the face opening toward you. Check the lower neck slot, side guides and four insert bosses."
-P092,Display carrier,Face,113,Fit,Place the carrier over the screen. Align the four holes without trapping the ribbon.
-P093,Light mask,Face,118,Fit,Align the camera and display cutouts. Apply the mask only around the inactive border.
-P094,Smoked glass,Face,119,Fit,Seat the planar cover over the mask. Keep the optical area clean and avoid edge pressure.
-P095,Bezel,Face,120,Fit,Fit the perimeter frame last. Check the corner gaps and verify the proposed edge bond.
-P096,Converter spacer 1,Shell,57,Seat detail,Only the last 0.46 mm is shown. The upper converter blocks a top-down installation. Use a removable rail for access.
-P097,Converter spacer 2,Shell,55,Seat detail,Support both short edges on insulating spacers. Confirm adjustment access before installing the second board.
-P098,Controller edge pads,Shell,53,Seat detail,Seat the RP2040 Zero on the two proposed lower spacers. Check header and plug access.
-P099,IMU edge film,Shell,49,Seat detail,The IMU sits on two thin isolation pads. Verify the edge bond or add mechanical retention before testing.
-P100,IR saddle 16,Base,70,Fit,Place the TCRT5000 face down on the saddle. Align the optics with the underside slots. Bond only on the clear edges. Apply the teal support after positioning.
-P101,Baffle seam 16,Base,71,Fit,Check both apertures from below. Seal the baffle perimeter without coating the sensor lenses. Apply the teal support after positioning.
-P102,IR saddle 32,Base,72,Fit,Place the TCRT5000 face down on the saddle. Align the optics with the underside slots. Bond only on the clear edges. Apply the teal support after positioning.
-P103,Baffle seam 32,Base,73,Fit,Check both apertures from below. Seal the baffle perimeter without coating the sensor lenses. Apply the teal support after positioning.
-P104,Amplifier standoffs,Head,102,Head section,Fit the MAX98357A to the two proposed rear standoffs. Check terminal clearance.
-P105,Touch backing,Head,106,Head section,Support the board under the roof on insulated strips. Confirm sensitivity through the finished wall.
-P106,Mic seats 78,Head,104,Head section,Align the microphone port to the roof hole. Use the two offset seats and keep adhesive out of the port. Apply the teal support after positioning.
-P107,Mic seats 79,Head,105,Head section,Repeat on the other roof port. Route the pair away from the speaker. Apply the teal support after positioning.
-P108,LCD side bonds,Head,110,Open fit,The edge bond is proposed. Confirm the carrier restrains the PCB without loading the LCD glass.
-P109,Camera board top channel,Head,109,Open fit,Edge supports alone cannot stop the board lifting. Provide a lower keeper clear of the antenna and lens.
-P110,Tilt servo shims,Head,108,Open fit,The shims locate the case. A load-bearing clamp and a clear insertion path are still needed.
-P111,Speaker seat,Head,101,Open fit,The pads need a qualified bond to the speaker frame. Keep the cone clear. No positive lock is modelled.
+P065,Pan horn • matched socket,Joint,113,Joint review,Bench subassembly. Confirm the actual spline profile before using this proposed horn. Its two arms support the carrier.
+P066,Pan carrier • fork,Joint,114,Joint review,Locate the two pads against the arms at 10.25 mm either side of centre. Fit both screws from below.
+P067,Turntable,Joint,111,Joint review,Inspect the annular seat. This outer trim does not carry the head load. Verify retention separately.
+P068,Bearing rim,Joint,112,Joint review,The thin ring defines the lower cuff interface. A bonded or keyed connection still needs validation.
+P069,Neck cuff,Joint,118,Joint review,The boot covers the mechanism. Its lip retention and flex through full travel still need a prototype.
+P070,Bezel0 screw,Face,143,Drive · 1 / 4,Start an M2 × 6 through the carrier. Use a diagonal pattern. Keep the driver away from the display.
+P071,Bezel0 insert,Face,120,Heat set · 1 / 4,Press an M2 insert into the front of the head boss. Let the plastic cool before installing the display.
+P072,Bezel1 screw,Face,145,Drive · 3 / 4,Start an M2 × 6 through the carrier. Use a diagonal pattern. Keep the driver away from the display.
+P073,Bezel1 insert,Face,121,Heat set · 2 / 4,Press an M2 insert into the front of the head boss. Let the plastic cool before installing the display.
+P074,Bezel2 screw,Face,146,Drive · 4 / 4,Start an M2 × 6 through the carrier. Use a diagonal pattern. Keep the driver away from the display.
+P075,Bezel2 insert,Face,122,Heat set · 3 / 4,Press an M2 insert into the front of the head boss. Let the plastic cool before installing the display.
+P076,Bezel3 screw,Face,144,Drive · 2 / 4,Start an M2 × 6 through the carrier. Use a diagonal pattern. Keep the driver away from the display.
+P077,Bezel3 insert,Face,123,Heat set · 4 / 4,Press an M2 insert into the front of the head boss. Let the plastic cool before installing the display.
+P078,INMP441 -30,Head,127,Head section,Seat the microphone at the roof port. The two hooks capture its outer edges. Leave the central acoustic path open.
+P079,INMP441 30,Head,128,Head section,Repeat on the opposite side. Verify that the pins and acoustic opening clear the retainers.
+P080,Speaker,Head,124,Open fit,The circular seat locates the rim. Two opposing hooks reach behind its edge. Keep the cone and grille clear.
+P081,Side key-1,Head,140,Fit,Align the key with the flat on the shell. The pale line is a surface marking.
+P082,Key print-1,Head,140,Fit,Align the key with the flat on the shell. The pale line is a surface marking.
+P083,Side key1,Head,141,Fit,Align the key with the flat on the shell. The pale line is a surface marking.
+P084,Key print1,Head,141,Fit,Align the key with the flat on the shell. The pale line is a surface marking.
+P085,Waveshare LCD,Face,135,Open fit,Place the PCB against the four rear lands. Align all four 1.5 mm holes. Keep pressure off the glass.
+P086,Freenove ESP32 S3,Head,134,Access review,Locate the left corner on the lower shelf and the top edge between both forks. Check the cable and antenna keep-out.
+P087,Tilt MG90S,Head,131,Open fit,The two towers meet the mounting ears. This is a seated fit review. A removable side wall is still needed for access.
+P088,Tilt horn • matched socket,Joint,150,Joint section,Joint fit only. The side horn meets the carrier pads. Side access and the neck opening still block a complete installation.
+P089,MAX98357A,Head,125,Head section,Fit the MAX98357A to the two proposed rear standoffs. Check terminal clearance.
+P090,Touch board,Head,129,Head section,Support the board under the roof on insulated strips. Confirm sensitivity through the finished wall.
+P091,Head tub,Head,119,New station,"Set the face opening toward you. Check the lower neck slot, side guides and four insert bosses."
+P092,Display carrier,Face,142,Fit,Place the carrier over the screen. Align the four holes without trapping the ribbon.
+P093,Light mask,Face,147,Fit,Align the camera and display cutouts. Apply the mask only around the inactive border.
+P094,Smoked glass,Face,148,Fit,Seat the planar cover over the mask. Keep the optical area clean and avoid edge pressure.
+P095,Bezel,Face,149,Fit,Fit the perimeter frame last. Check the corner gaps and verify the proposed edge bond.
+P096,Converter spacer 1,Shell,69,Seat detail,Only the last 0.46 mm is shown. The upper converter blocks a top-down installation. Use a removable rail for access.
+P097,Converter spacer 2,Shell,67,Seat detail,Support both short edges on insulating spacers. Confirm adjustment access before installing the second board.
+P098,Controller edge pads,Shell,65,Seat detail,Seat the RP2040 Zero on the two proposed lower spacers. Check header and plug access.
+P099,IMU edge film,Shell,59,Seat detail,Align the two 3 mm holes with the cylindrical bosses. Keep the connector clear.
+P100,IR saddle 16,Base,85,Fit,Lower the sensor over the two locating shoulders. The optics face through the plate. Check the clearance at both apertures.
+P101,Baffle seam 16,Base,82,Fit,Offer the plate from below. Seat its mounting ears in the floor recesses. Both optical openings must remain clear.
+P102,IR saddle 32,Base,91,Fit,Lower the sensor over the two locating shoulders. The optics face through the plate. Check the clearance at both apertures.
+P103,Baffle seam 32,Base,88,Fit,Offer the plate from below. Seat its mounting ears in the floor recesses. Both optical openings must remain clear.
+P104,Amplifier standoffs,Head,125,Head section,Fit the MAX98357A to the two proposed rear standoffs. Check terminal clearance.
+P105,Touch backing,Head,129,Head section,Support the board under the roof on insulated strips. Confirm sensitivity through the finished wall.
+P106,Mic seats 78,Head,127,Head section,Seat the microphone at the roof port. The two hooks capture its outer edges. Leave the central acoustic path open.
+P107,Mic seats 79,Head,128,Head section,Repeat on the opposite side. Verify that the pins and acoustic opening clear the retainers.
+P108,LCD side bonds,Head,135,Open fit,Place the PCB against the four rear lands. Align all four 1.5 mm holes. Keep pressure off the glass.
+P109,Camera board top channel,Head,134,Access review,Locate the left corner on the lower shelf and the top edge between both forks. Check the cable and antenna keep-out.
+P110,Tilt servo shims,Head,131,Open fit,The two towers meet the mounting ears. This is a seated fit review. A removable side wall is still needed for access.
+P111,Speaker seat,Head,124,Open fit,The circular seat locates the rim. Two opposing hooks reach behind its edge. Keep the cone and grille clear.
 P112,Pan top strap,Base,37,Servo fit,Set the strap across the case shoulder. Its centre pad contacts the case and both ends seat on deck columns.
-P113,Cell tray fences,Base,40,Open fit,The fences only locate the holder. A captive strap and terminal protection are still required. Leave the cell out during assembly.
+P113,Cell tray fences,Base,40,Open fit,Lower the empty holder onto the two ribs. The fences set its lateral position. Align the two diagonal holes.
 P114,Pan cradle,Base,32,Revised tray,Lower the cradle between the tall columns. Register all three clearance holes with the low bosses.
 P115,Left front can insert,Drive,7,Heat set,Press the M2 insert straight into this boss. Let it cool before loading the thread.
 P116,Left front can screw,Drive,24,Drive,Start the M2 × 6 by hand. Seat the opposing screws in stages and check that the can stays still.
@@ -132,13 +132,45 @@ P129,Servo strap -1 insert,Drive,14,Heat set,Press the M2 insert straight into t
 P130,Servo strap -1 screw,Drive,38,Drive,Tighten the M2 × 6 in alternating passes. Stop if the servo case flexes or the output binds.
 P131,Servo strap 1 insert,Drive,15,Heat set,Press the M2 insert straight into this boss. Let it cool before loading the thread.
 P132,Servo strap 1 screw,Drive,39,Drive,Tighten the M2 × 6 in alternating passes. Stop if the servo case flexes or the output binds.
-P133,M3 flat point Left,Wheels,81,Hub section,Hub shown cut away. Turn the access hole downward before locking. Thread an M3 × 5 flat point onto the shaft flat. Check pull-off and free rotation.
-P134,M3 flat point Right,Wheels,87,Hub section,Hub shown cut away. Turn the access hole downward before locking. Thread an M3 × 5 flat point onto the shaft flat. Check pull-off and free rotation.
-P135,MPU6050 • bonded wraps,Power,50,Bond proposal,Bond the four insulating tabs over clear PCB edges and under the rails. Verify the solder keep-outs and access before curing.
-P136,TP4056 • bonded wraps,Power,52,Bond proposal,Bond the four insulating tabs over clear PCB edges and under the rails. Verify the solder keep-outs and access before curing.
-P137,RP2040 Zero • bonded wraps,Power,54,Bond proposal,Bond the four insulating tabs over clear PCB edges and under the rails. Verify the solder keep-outs and access before curing.
-P138,MT3608 43.25 • bonded wraps,Power,56,Access review,Wrap the end ledges and board edges together. The integral shelves obstruct access. Verify a removable cassette before building.
-P139,MT3608 36 • bonded wraps,Power,58,Access review,Wrap the end ledges and board edges together. The integral shelves obstruct access. Verify a removable cassette before building.
-P140,DRV8833 • bonded wraps,Drive,63,Bond proposal,Bond the four insulating tabs over clear PCB edges and under the rails. Verify the solder keep-outs and access before curing.
-P141,MAX98357A • bonded wraps,Head,103,Bond proposal,Bond four insulating tabs around the board edges and onto the housing. Keep terminals clear. Check adhesion on a sample first.
-P142,Touch board • bonded wraps,Head,107,Bond proposal,Bond four insulating tabs around the board edges and onto the housing. Keep terminals clear. Check adhesion on a sample first.
+P133,M3 flat point Left,Wheels,101,Hub section,Hub shown cut away. Turn the access hole downward before locking. Thread an M3 × 5 flat point onto the shaft flat. Check pull-off and free rotation.
+P134,M3 flat point Right,Wheels,107,Hub section,Hub shown cut away. Turn the access hole downward before locking. Thread an M3 × 5 flat point onto the shaft flat. Check pull-off and free rotation.
+P135,MPU6050 • bonded wraps,Power,62,Bond proposal,These insulating edge tabs are optional. The two screws carry the retention load.
+P136,TP4056 • bonded wraps,Power,64,Bond proposal,Optional insulation wraps. Confirm that no tab covers the components beside the socket.
+P137,RP2040 Zero • bonded wraps,Power,66,Bond proposal,Bond the four insulating tabs over clear PCB edges and under the rails. Verify the solder keep-outs and access before curing.
+P138,MT3608 43.25 • bonded wraps,Power,68,Access review,Wrap the end ledges and board edges together. The integral shelves obstruct access. Verify a removable cassette before building.
+P139,MT3608 36 • bonded wraps,Power,70,Access review,Wrap the end ledges and board edges together. The integral shelves obstruct access. Verify a removable cassette before building.
+P140,DRV8833 • bonded wraps,Drive,75,Bond proposal,Bond the four insulating tabs over clear PCB edges and under the rails. Verify the solder keep-outs and access before curing.
+P141,MAX98357A • bonded wraps,Head,126,Bond proposal,Bond four insulating tabs around the board edges and onto the housing. Keep terminals clear. Check adhesion on a sample first.
+P142,Touch board • bonded wraps,Head,130,Bond proposal,Bond four insulating tabs around the board edges and onto the housing. Keep terminals clear. Check adhesion on a sample first.
+P143,Pan arm 143 screw,Joint,115,Drive,Pass an M1.2 × 5 through the 1.3 mm arm hole into the carrier pad. Keep the central bore clear.
+P144,Pan arm 144 screw,Joint,116,Drive,Pass an M1.2 × 5 through the 1.3 mm arm hole into the carrier pad. Keep the central bore clear.
+P145,Pan spline 145 screw,Joint,117,Drive,Seat the subassembly on the centred servo first. Check the original servo screw against this reference envelope.
+P146,Tilt arm 146 screw,Joint,151,Drive,Pass an M1.2 × 10 through the fork into the horn arm. Engagement and assembly access are provisional.
+P147,Tilt arm 147 screw,Joint,152,Drive,Pass an M1.2 × 10 through the fork into the horn arm. Engagement and assembly access are provisional.
+P148,Tilt spline 148 screw,Joint,153,Drive,Check the supplied centre screw and lateral tool path. This view shows the seated joint only.
+P149,Tilt flange 149 screw,Head,132,Drive,Align the slotted ear with the tower and seat an M2 × 6. Check driver access before closing the side.
+P150,Tilt flange 150 screw,Head,133,Drive,Align the slotted ear with the tower and seat an M2 × 6. Check driver access before closing the side.
+P151,IMU 151 screw,Shell,60,Drive,Seat an M2 × 5 at the boss. Check bearing area around the hole and clearance to nearby pads.
+P152,IMU 152 screw,Shell,61,Drive,Seat an M2 × 5 at the boss. Check bearing area around the hole and clearance to nearby pads.
+P153,IR board 153 screw,Drive,86,Drive,Fit the M2 × 5 into the shoulder boss. Avoid bending the PCB.
+P154,IR board 154 screw,Drive,87,Drive,Fit the M2 × 5 into the shoulder boss. Avoid bending the PCB.
+P155,Baffle 155 screw,Drive,83,Drive,Fasten the underside ear with an M1.6 × 4. Confirm the head clears the desk.
+P156,Baffle 156 screw,Drive,84,Drive,Fasten the underside ear with an M1.6 × 4. Confirm the head clears the desk.
+P157,IR board 157 screw,Drive,92,Drive,Fit the M2 × 5 into the shoulder boss. Avoid bending the PCB.
+P158,IR board 158 screw,Drive,93,Drive,Fit the M2 × 5 into the shoulder boss. Avoid bending the PCB.
+P159,Baffle 159 screw,Drive,89,Drive,Fasten the underside ear with an M1.6 × 4. Confirm the head clears the desk.
+P160,Baffle 160 screw,Drive,90,Drive,Fasten the underside ear with an M1.6 × 4. Confirm the head clears the desk.
+P161,LCD 161 screw,Head,136,Drive,Fit an M1.2 × 5 through the PCB into the rear land. Seat diagonal pairs before fitting the front carrier.
+P162,LCD 162 screw,Head,138,Drive,Fit an M1.2 × 5 through the PCB into the rear land. Seat diagonal pairs before fitting the front carrier.
+P163,LCD 163 screw,Head,139,Drive,Fit an M1.2 × 5 through the PCB into the rear land. Seat diagonal pairs before fitting the front carrier.
+P164,LCD 164 screw,Head,137,Drive,Fit an M1.2 × 5 through the PCB into the rear land. Seat diagonal pairs before fitting the front carrier.
+P165,Caster 165 screw,Base,46,Drive,Drive the M1.6 × 12 through the keeper into the deck. Check that the ball rolls freely.
+P166,Caster 166 screw,Base,48,Drive,Drive the M1.6 × 12 through the keeper into the deck. Check that the ball rolls freely.
+P167,Caster 167 screw,Base,51,Drive,Drive the M1.6 × 12 through the keeper into the deck. Check that the ball rolls freely.
+P168,Caster 168 screw,Base,53,Drive,Drive the M1.6 × 12 through the keeper into the deck. Check that the ball rolls freely.
+P169,Caster keeper 169,Base,45,Locate,Hook the toe under the flange. Seat the upright against the underside of the deck.
+P170,Caster keeper 170,Base,47,Locate,Hook the toe under the flange. Seat the upright against the underside of the deck.
+P171,Caster keeper 171,Base,50,Locate,Hook the toe under the flange. Seat the upright against the underside of the deck.
+P172,Caster keeper 172,Base,52,Locate,Hook the toe under the flange. Seat the upright against the underside of the deck.
+P173,Battery holder 173 screw,Base,41,Drive,Fit the M2 × 6 into the rib before inserting the cell. Check that the head clears the cell jacket.
+P174,Battery holder 174 screw,Base,42,Drive,Fit the M2 × 6 into the rib before inserting the cell. Check that the head clears the cell jacket.
