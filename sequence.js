@@ -22,15 +22,15 @@ function sound(kind){
 window.labFX=sound
 document.addEventListener('click',e=>{if(e.target.closest('.sfx'))fx.click();document.querySelectorAll('.sfx').forEach(b=>{b.textContent=muted?'Sound off':'Sound on';b.setAttribute('aria-pressed',!muted)})})
 const S=window.buildGuide,N=S.length,bench=q('#bench')
-bench.querySelector('header').innerHTML='<span id="step"></span><button class="sfx">Sound off</button><a href="#work">Puck ↓</a>'
+bench.querySelector('header').innerHTML='<span id="step"></span><button class="sfx">Sound off</button><button id="wires">Wiring</button>'
 bench.querySelector('footer').innerHTML='<div class="how"><span id="operation"></span><h2 id="buildTitle"></h2><p id="buildCopy"></p></div><div class="transport"><div><button id="backStep" aria-label="Previous step">←</button><button id="go">Play</button><button id="nextStep" aria-label="Next step">→</button><button id="repeat">Replay</button><button id="speed">1×</button></div><select id="jump" aria-label="Select assembly step"></select><div><button id="cutaway">Focus</button><button id="turn">Angle</button><a href="vix.html">All parts ↗</a></div></div>'
 const jump=q('#jump'),play=q('#go')
 let sectionGroup
-const chapters={0:'Drive and pan servo',39:'Cell tray and casters',53:'Body and electronics',80:'Floor and edge sensors',98:'Wheels and shaft locks',110:'Neck and pan joint',118:'Head and speaker',126:'Microphones and tilt',133:'ESP32 and LCD',149:'Tilt joint and review'}
+const chapters={0:'Drive and pan servo',39:'Cell tray and casters',53:'Body and electronics',80:'Floor and edge sensors',98:'Wheels and shaft locks',110:'Neck and pan joint',118:'Head and speaker',126:'Microphones and tilt',133:'ESP32 and LCD',149:'Tilt joint and review',153:'Harness routing',180:'Review'}
 S.forEach((s,i)=>{if(chapters[i]){sectionGroup=document.createElement('optgroup');sectionGroup.label=chapters[i];jump.appendChild(sectionGroup)}sectionGroup.appendChild(new Option(String(i+1).padStart(2,'0')+'   '+s.title+'   '+s.ref,i))})
-const picks=document.createElement('optgroup');picks.label='Jump to a mount'
-for(let i of [45,58,62,84,100,116,123,126,131,133,135,152])picks.appendChild(new Option('↳ '+S[i].title,'jump'+i))
-jump.prepend(picks);jump.value=0
+const picks=document.createElement('optgroup');picks.label='Quick access'
+for(let i of [153,154,176,179,45,58,62,84,100,116,123,126,131,133,135,152])picks.appendChild(new Option('↳ '+S[i].title,'jump'+i))
+q('#wires').onclick=()=>{cut=0;q('#cutaway').textContent='Focus';go(153)};picks.appendChild(new Option('Hydration Puck ↓','puck'));jump.prepend(picks);jump.value=0
 let on=false,ready=false,playing=false,t=0,previous=-1,ix=-1,last=0,raf=0,rate=1,cut=0,angle=0,goal=null,once=false
 function stop(){playing=false;once=false;goal=null;play.textContent='Play'}
 function mark(){previous=-1;wake()}
@@ -55,7 +55,7 @@ function loop(ms){
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 function go(k){stop();angle=0;goal=Math.max(0,Math.min(N-1,k))+.9;if(Math.abs(goal-t)>2)t=goal;loop.manual=true;mark()}
 function single(k){stop();angle=0;t=Math.min(N-1,Math.max(0,k))+.015;playing=once=true;play.textContent='Pause';loop.manual=true;ix=-1;mark()}
-q('#nextStep').onclick=()=>single(ix+1);q('#backStep').onclick=()=>single(ix-1);jump.onchange=()=>go(+jump.value.replace("jump",""))
+q('#nextStep').onclick=()=>single(ix+1);q('#backStep').onclick=()=>single(ix-1);jump.onchange=()=>jump.value==='puck'?(stop(),jump.value=ix,q('#work').scrollIntoView()):go(+jump.value.replace("jump",""))
 q('#cutaway').onclick=e=>{cut=(cut+1)%3;e.target.textContent=['Focus','Section','Solid'][cut];mark()}
 q('#turn').onclick=()=>{angle=(angle+1)%5;mark()}
 q('#speed').onclick=e=>{rate=rate===1?.5:rate===.5?2:1;e.target.textContent=rate+'×'}

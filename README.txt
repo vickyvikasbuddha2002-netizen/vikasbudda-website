@@ -1,3 +1,5 @@
+V17 • Open index.html, scroll to the assembly and choose Wiring. The Internals view in vix.html shows the moving harness. See assets/Routing.txt for limits. Historical notes follow.
+
 VIKAS BUDDA    /    PORTFOLIO V16
 
 Extract the entire ZIP. Open index.html for the full portfolio. The homepage, VIX R16 film, inspector, Hydration Puck, six lessons, nine captioned films, calculators, model gallery, experience, contact information and resume are included.

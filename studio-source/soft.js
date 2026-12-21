@@ -12,7 +12,7 @@ function cpu(){
  if(pts.length<v.length)pts=new Float64Array(v.length)
  matrix.multiplyMatrices(proj,m.matrixWorld)
  for(let i=0;i<v.length;i+=3){p.fromArray(v,i).applyMatrix4(matrix);pts[i]=(1+p.x)*W/2;pts[i+1]=(1-p.y)*H/2;pts[i+2]=(1-p.z)*100000}
- for(let i=0;i<f.length;i+=3){
+ for(let i=0;i<Math.min(f.length,g.drawRange.count);i+=3){
  let a=3*f[i],b=3*f[i+1],d=3*f[i+2],x=pts[a],y=pts[a+1],u=pts[b]-x,r=pts[b+1]-y,h=pts[d]-x,k=pts[d+1]-y,det=u*k-r*h
  if(det>=-.03||pts[a+2]<=0)continue
  let x0=max(0,Math.ceil(x+min(0,u,h))),x1=min(W-1,Math.floor(x+max(0,u,h))),y0=max(0,Math.ceil(y+min(0,r,k))),y1=min(H-1,Math.floor(y+max(0,r,k)))
