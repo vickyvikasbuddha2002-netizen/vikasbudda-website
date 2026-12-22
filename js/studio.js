@@ -28,6 +28,7 @@ function driveStep(dt,now){
  let reverse=dz<0?-1:1,angle=m?Math.atan2(reverse*dx,reverse*dz)*180/Math.PI:0
  if(!m&&!still&&mode===0&&action==='trick')angle=goalA*.53
  if(!m&&!still&&mood===24)angle=25*Math.sin(now*.006)
+ if(d.turnTo!=null)angle=d.turnTo
  let turn=clampV(angle-d.heading,-170*dt,170*dt)
  d.heading+=turn
  if(m&&Math.abs(d.heading-angle)<7){
@@ -50,24 +51,28 @@ async function gpuRig(){
  renderer.setSize(N,N,false);camera.position.set(0,72+138,481);camera.lookAt(0,72,0);camera.updateMatrixWorld()
  let env=new T.PMREM(renderer);scene.environment=env.fromScene(new T.Room(),.04).texture;env.dispose();scene.environmentIntensity=.74
  for(let [x,y,z,v,col] of [[-4,5,4,1.9,0xffe2c2],[4,3,0,1.1,0xd9eaff],[-3,2,-4,2.4,0xff9a5c]]){let light=new T.Light(col,v);light.position.set(x,y,z);scene.add(light)}
- let model=await T.model(),wheels=[];model.eyes.forEach(e=>e.visible=false)
+ let model=await T.model(),wheels=[],head=[];model.eyes.forEach(e=>e.visible=false)
  model.scene.traverse(e=>{
  if(!e.isMesh)return
+ if(/Head_tub|Bezel|Smoked|Light_mask|Side_key|Key_print/.test(e.name))head.push([e,/Smoked/.test(e.name)?.3:.17])
  if(/Tyre|Wheel_cover|Index|Rim|Wheel_hub/.test(e.name))wheels.push([e,e.position.clone()])
  })
  scene.add(model.scene)
  const point=(x,y)=>new T.V(x,y-92.5,31.9).applyMatrix4(model.head.matrixWorld).project(camera)
  let rendered=''
  studio.gpu=(a,b,h)=>{
- let key=[a,b,h,studio.spin].join()
+ h=((h+180)%360+360)%360-180
+ let key=[a,b,h,studio.spin,studio.xray].join()
  if(key===rendered)return
  rendered=key
  model.scene.rotation.y=h*Math.PI/180;model.pose(a*Math.PI/180,b*Math.PI/180,0,1)
  for(let [o,pos] of wheels){let theta=studio.spin+(pos.x<0?1:-1)*h*Math.PI/90;o.rotation.x=theta;o.position.copy(pos);o.position.y-=22;o.position.applyAxisAngle(new T.V(1,0,0),theta);o.position.y+=22}
+ for(let [e,o] of head){let m=e.material,k=studio.xray||0;if(m.transparent!==k>.01){m.transparent=k>.01;m.depthWrite=k<=.01;m.needsUpdate=true}m.opacity=1-k*(1-o)}
  renderer.render(scene,camera)
  let p=point(0,112),u=point(1,112).sub(p),v=point(0,111).sub(p)
  projected={a,b,yaw:h,matrix:[u.x,-u.y,v.x,-v.y,1+p.x,1-p.y].map(f=>f*N/2)}
  }
+ studio.brainPoint=(x,y,z)=>{let p=new T.V(x,y,z).applyMatrix4(model.head.matrixWorld).project(camera);return [(1+p.x)/2,(1-p.y)/2,p.z]}
  studio.gpu(0,0,0);return true
 }
 const hands=['Rock','Paper','Scissors']

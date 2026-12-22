@@ -102,7 +102,7 @@ function paint(now){
  }
  ctx.restore()
  }
- drawFeature(now);drawEyes()
+ drawFeature(now);drawEyes();studio.mind?.frame(now)
 }
 function stopTimers(){timers.forEach(clearTimeout);timers=[]}
 function later(fn,delay){timers.push(setTimeout(fn,delay))}
@@ -171,7 +171,7 @@ function tickRig(now){
  }
  if(mode===1&&!still&&mood===24){A=30*Math.sin(t*5);B=5+10*Math.sin(10*t)}
  if(mode===1&&mood===19)A=50*Math.sin(t*4)
- if(action==='trick'||action==='routine'){A=goalA;B=goalB}
+ if(action==='trick'||action==='routine'||mode===5){A=goalA;B=goalB}
  if(studio.move){A=-studio.heading*.62;B=-8}
  if(studio.screen?.text&&!studio.screen.timer)B=-9+21*Math.sin(Math.min(1,(now-studio.screen.start)/460)*Math.PI)
  if(mode===1&&mood===26)B=-4+6*Math.cos(t*6)
@@ -207,8 +207,8 @@ function pat(head){
 }
 function nap(){resetStage();sequence([3,4],750);statusV('Tap my face to wake me.')}
 function tab(i){
- session++;resetStage();mode=i;floorV.dataset.mode=i;$('#pilot').hidden=i!==2
- all('#tabs button').forEach((b,j)=>{let active=[0,1,4,2,3][j]===i;b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)})
+ session++;studio.mind?.leave();resetStage();mode=i;floorV.dataset.mode=i;$('#pilot').hidden=i!==2
+ all('#tabs button').forEach((b,j)=>{let active=[0,5,1,4,2,3][j]===i;b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)})
  $('#choices').className=i===3?'faces':''
  if(i===0){
  panel('Hey, I’m VIX.','Tap the desk to call me over. Pat my head, tickle my chest or hold my head for a nap.',{
@@ -219,6 +219,7 @@ function tab(i){
  'Nap time':nap,'Play a game':()=>tab(1)});face(0)
  }
  if(i===4)drive()
+ if(i===5)studio.mind.open()
  if(i===1){panel('Your move.','Choose a challenge. Watch my eyes and my head for the cue.',{'Quick draw':reaction,'Copy my gaze':memory,'Rock, paper, scissors':handGame,'Play peekaboo':peek,'Power run':()=>{tab(4);powerRun()},'Dance studio':music,'Focus timer':focusTime});face(2)}
  if(i===2){
  panel('Direct my gaze.','Drag on VIX or use the sliders. Save up to eight poses, then play your own sequence.',{
@@ -261,9 +262,10 @@ function reaction(){
  }
  ready()
 }
-all('#tabs button').forEach((b,i)=>b.onclick=()=>tab([0,1,4,2,3][i]))
+all('#tabs button').forEach((b,i)=>b.onclick=()=>tab([0,5,1,4,2,3][i]))
 function track(e){
  let r=floorV.getBoundingClientRect(),X=(e.clientX-r.left)/r.width,Y=(e.clientY-r.top)/r.height
+ if(mode===5){studio.mind.point(X,Y);return}
  if(mode===4){if(pointer&&!studio.token&&performance.now()-studio.lastGo>70)go(X-.5,(Y-.68)/.62);return}
  if(mode===1||tapGame||mood===4&&mode===0)return
  if(mode===2&&!pointer)return
@@ -278,6 +280,7 @@ floorV.onpointerdown=e=>{
  let r=unit.getBoundingClientRect(),h=(e.clientY-r.top)/r.height
  pointer={id:e.pointerId,x:e.clientX,y:e.clientY,head:h<.5,moved:false};floorV.setPointerCapture(e.pointerId)
  if(tapGame){let fn=tapGame;pointer.moved=true;fn(e);return}
+ if(mode===5){pointer.moved=true;track(e);return}
  if(mode===4){pointer.moved=true;studio.lastGo=0;track(e);return}
  if(mode===0&&(e.clientX<r.left+r.width*.19||e.clientX>r.right-r.width*.19||h>.9)&&h>.45){
  let box=floorV.getBoundingClientRect();pointer.moved=true
@@ -294,14 +297,15 @@ floorV.onpointermove=e=>{
 floorV.onpointerup=e=>{
  clearTimeout(hold);if(!pointer||e.pointerId!==pointer.id)return
  const p=pointer;pointer=null;aim.hidden=true
+ if(mode===5)return studio.mind.up(e)
  if(!p.moved&&mode===0)pat(p.head)
 }
-floorV.onpointercancel=()=>{pointer=null;clearTimeout(hold);aim.hidden=true}
+floorV.onpointercancel=e=>{pointer=null;if(mode===5)studio.mind.up(e);clearTimeout(hold);aim.hidden=true}
 floorV.onpointerleave=()=>{if(!pointer)aim.hidden=true}
 function meet(){
  if(!play.open)play.showModal()
  tab(0);loadRig();cancelAnimationFrame(raf);lastFrame=performance.now();paint(lastFrame)
  if(!still)trick('Try dragging left and right.',[[-16,5,2],[0,10,6],[0,3,1]],480)
 }
-play.onclose=()=>{resetStage();cancelAnimationFrame(raf);pan=pitch=0}
+play.onclose=()=>{studio.mind?.leave();resetStage();cancelAnimationFrame(raf);pan=pitch=0}
 if(location.hash==='#play')meet()

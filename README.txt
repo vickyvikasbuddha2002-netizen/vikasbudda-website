@@ -1,3 +1,15 @@
+V18 • VIX Mind. Open "Read my mind" on the homepage, or Play with VIX and choose Mind. Direct link: index.html#mind
+
+Read my mind    predicts left/right choices. Each guess is sealed with SHA-256 before the visitor chooses.
+See my future   learns pointer movement, predicts 450 ms ahead, then continues drawing in the visitor's style.
+Talk to me      understands typed or spoken commands and questions about Vikas. "When I say pizza, dance" teaches it.
+Show me         learns objects or gestures from the camera. Needs https or localhost. Images are never saved.
+Fall asleep     retrains on stored memories and keeps the result only if it scores better on held-back moves.
+
+Learning runs in the browser. Choices, movement and taught phrases are kept in localStorage. "Forget me" erases them.
+The microphone button uses the browser's speech service, which may process audio online.
+Answers about Vikas are the SAY list in js/mind.js. To change what VIX understands, edit mind-source/phrases.js and run: node mind-source/train.js
+
 V17 • Open index.html, scroll to the assembly and choose Wiring. The Internals view in vix.html shows the moving harness. See assets/Routing.txt for limits. Historical notes follow.
 
 VIKAS BUDDA    /    PORTFOLIO V16
