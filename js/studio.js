@@ -68,7 +68,7 @@ async function gpuRig(){
  model.scene.rotation.y=h*Math.PI/180;model.pose(a*Math.PI/180,b*Math.PI/180,0,1)
  for(let [o,pos] of wheels){let theta=studio.spin+(pos.x<0?1:-1)*h*Math.PI/90;o.rotation.x=theta;o.position.copy(pos);o.position.y-=22;o.position.applyAxisAngle(new T.V(1,0,0),theta);o.position.y+=22}
  for(let [e,o] of head){let m=e.material,k=studio.xray||0;if(m.transparent!==k>.01){m.transparent=k>.01;m.depthWrite=k<=.01;m.needsUpdate=true}m.opacity=1-k*(1-o)}
- renderer.render(scene,camera)
+ (window.portfolioFinish?window.portfolioFinish(renderer,scene,camera):renderer.render(scene,camera))
  let p=point(0,112),u=point(1,112).sub(p),v=point(0,111).sub(p)
  projected={a,b,yaw:h,matrix:[u.x,-u.y,v.x,-v.y,1+p.x,1-p.y].map(f=>f*N/2)}
  }

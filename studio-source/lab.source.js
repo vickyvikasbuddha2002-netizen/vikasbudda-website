@@ -140,7 +140,7 @@ function camera(m,t,aspect,detail=false){
 function render(m,w,h){
  m.cam.aspect=w/h;m.cam.updateProjectionMatrix()
  if(renderer.domElement.width!==w||renderer.domElement.height!==h)renderer.setSize(w,h,false)
- renderer.render(m.scene,m.cam)
+ (window.portfolioFinish?window.portfolioFinish(renderer,m.scene,m.cam):renderer.render(m.scene,m.cam))
 }
 new IntersectionObserver(([e])=>{if(e.isIntersecting&&!demoSeen&&!busy&&!matchMedia('(prefers-reduced-motion: reduce)').matches)get(2).then(()=>{if(!demoSeen)demoStart()})},{threshold:.48}).observe(puck)
 const watch=new IntersectionObserver(rows=>rows.forEach(e=>{

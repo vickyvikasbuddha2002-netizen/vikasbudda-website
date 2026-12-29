@@ -1,3 +1,12 @@
+V18 • Studio lighting edition
+Deploy the extracted folder with index.html at the root. Keep js/finish.js alongside the existing scripts. The live V18 site is the baseline, including Mind and X-ray. R17 is the mechanical revision shown in V18.
+
+The VIX exterior gets the full lighting treatment. Assembly and inspection keep a clean background and no motion blur. The CAD and Puck viewers use the surface and grading passes. Reduced motion disables floating particles and camera blur. Devices without WebGL2 and floating-point render targets keep the original viewer path.
+
+To rebuild just the new effects bundle, run these commands from studio-source with Node and npm installed.
+npm ci
+npx esbuild finish.js --bundle --minify --outfile=../js/finish.js
+
 V18 • VIX Mind. Open "Read my mind" on the homepage, or Play with VIX and choose Mind. Direct link: index.html#mind
 
 Read my mind    predicts left/right choices. Each guess is sealed with SHA-256 before the visitor chooses.

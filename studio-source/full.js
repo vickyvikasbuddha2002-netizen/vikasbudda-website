@@ -61,7 +61,7 @@ function cpu(){
  let j=Y*W+X,Z=pts[a+2]+l*dz+n*ez
  if(Z<=z[j])continue
  z[j]=Z;buf[j]=color
- if(eye){let U=(v[a]+l*(v[b]-v[a])+n*(v[d]-v[a]))/40.8+.5,V=.5-(v[a+1]+l*(v[b+1]-v[a+1])+n*(v[d+1]-v[a+1]))/30.6;let pixel=tex[min(239,V*240|0)*320+min(319,U*320|0)];if(pixel&0xffffff)buf[j]=pixel}
+ if(eye){let U=(v[a]+l*(v[b]-v[a])+n*(v[d]-v[a]))/40.8+.5,V=.5-(v[a+1]+l*(v[b+1]-v[a+1])+n*(v[d+1]-v[a+1]))/30.6;let pixel=tex[min(239,V*240|0)*320+min(319,U*320|0)];buf[j]=(pixel&0xffffff)?pixel:0xff100c0b}
  }
  }
  })
@@ -342,7 +342,7 @@ function frame(ms){if(sleeping||build&&time===previous||location.hash==="#hero"&
  $('track').value=time;$('time').textContent=String(min(N,1+Math.floor(time))).padStart(2,'0')+' / '+N
  $('spread').value=ex*100;$('percent').textContent=Math.round(ex*100)+'%';$('zoom').value=zoom
  $('solo').textContent=solo?'Restore':'Isolate'
- renderer.render(scene,cam);$('poster').style.opacity=0;requestAnimationFrame(frame)
+ (window.portfolioFinish?window.portfolioFinish(renderer,scene,cam,eye,mode==="home"&&floor.visible):renderer.render(scene,cam));$('poster').style.opacity=0;requestAnimationFrame(frame)
 }
 if(mini){
  let greet=()=>{state('home');$('scene').value=49;t0=performance.now();setTimeout(()=>{if(mode==='home')$('scene').value=9},1800)}
